@@ -1,0 +1,7 @@
+CC PlayerController enabled=True active=True layer=Player pos=(0.60, -3.20, 4.46) center=(0.00, -0.25, 0.00) h=1.5 r=0.1 step=0.3
+BNG minElev=-100 maxElev=5000 grounded=1281
+Gravity enabled=True gravityEnabled=True
+COL XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber type=CapsuleCollider enabled=True active=True trigger=True layer=Ignore Raycast center=(-2.67, -4.88, 20.03) size=(5.14, 2.95, 19.44)
+COL XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber type=CapsuleCollider enabled=True active=True trigger=True layer=Ignore Raycast center=(3.87, -4.88, 20.03) size=(5.14, 2.95, 19.44)
+COL ExamRoom_FloorCollider type=BoxCollider enabled=True active=True trigger=False layer=Default center=(0.00, -3.27, 6.11) size=(5.20, 0.15, 4.70)
+player ignores layer Grabbable

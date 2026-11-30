@@ -28,6 +28,10 @@
   - Signage_Decor
   - Waiting_Area
 - Lobby_Interior_Lights
+- LobbyCrowd  [LobbyCrowdManager]
+  - Seats
+  - Points
+  - People
 
 UI text: ปิงปอง 7 สี ระบบประเมินความเสี่ยงของโรค | เข้าสู่ระบบ | สมัครสมาชิก | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Login -> GoToLogin | Btn_GoRegister -> GoToRegister
@@ -114,9 +118,10 @@ Grabbables: 6, Lights: 8, floor y -2.00, rig (0.00, 0.00, 0.00)
   - HeadCollision  [SphereCollider, Rigidbody, FixedJoint, HeadCollisionFade, IgnoreColliders, HeadCollisionMove]
   - Inventory  [RotateWithHMD]
   - (off) BodyIK  [Animator, CharacterIK, RotateWithHMD]
-- Canvas  [Canvas, CanvasScaler, GraphicRaycaster, CanvasFollowCamera]
+- Canvas  [Canvas, CanvasScaler, GraphicRaycaster, CanvasFollowCamera, CanvasZoomOnClick]
   - Background_Image  [Image]
   - Tutorial_Panel  [Image]
+  - ZoomHint  [ThaiTextNurse, TextMeshProUGUI]
 - SceneManager  [SceneLoader]
 - EventSystem  [EventSystem, StandaloneInputModule]
 - exam_room
@@ -231,6 +236,7 @@ Grabbables: 6, Lights: 8, floor y -2.00, rig (0.00, 0.00, 0.00)
   - Window_Sill  [MeshRenderer]
   - XRay_Film  [MeshRenderer]
   - XRay_Viewer_Frame  [MeshRenderer]
+  - Wall_Front  [MeshRenderer]
 - Medical_Equipment
   - Station_1_Weight_Height
   - Station_2_BP_EMR_Desk
@@ -241,9 +247,9 @@ Grabbables: 6, Lights: 8, floor y -2.00, rig (0.00, 0.00, 0.00)
   - Realtime_Fill
 - ExamRoom_FloorCollider  [BoxCollider]
 
-UI text: วิธีการเล่น | ย้อนกลับ | เริ่มเล่น | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: วิธีการเล่น | ชี้เลเซอร์ที่หน้าจอแล้วกดไกเพื่อขยาย · กดอีกครั้งเพื่อย่อกลับ | ย้อนกลับ | เริ่มเล่น | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Back -> LoadSceneByName | Btn_Start -> LoadSceneByName
-Grabbables: 6, Lights: 12, floor y -3.20, rig (0.02, -3.20, 4.33)
+Grabbables: 6, Lights: 12, floor y -3.20, rig (0.60, -3.20, 4.46)
 
 ## Scene_04_PhysicalExam
 
@@ -445,7 +451,7 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
 
 - Directional Light  [Light]
 - (off) Plane  [MeshRenderer, MeshCollider]
-- Canvas  [Canvas, CanvasScaler, GraphicRaycaster, CanvasFollowCamera]
+- (off) Canvas  [Canvas, CanvasScaler, GraphicRaycaster, CanvasFollowCamera]
   - (off) Background_Image  [Image]
   - Result_Panel  [Image]
 - EventSystem  [EventSystem, StandaloneInputModule]
@@ -459,7 +465,7 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
   - (off) BodyIK  [Animator, CharacterIK, RotateWithHMD]
 - Medical_Equipment
   - Station_1_Weight_Height
-  - Station_2_BP_EMR_Desk
+  - (off) Station_2_BP_EMR_Desk
   - Station_3_Blood_Draw
 - Lighting_Rig
   - Ceiling_Panels
@@ -494,14 +500,14 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
   - Curtain_Pleat_6  [MeshRenderer]
   - Curtain_Pleat_7  [MeshRenderer]
   - Curtain_Rail  [MeshRenderer]
-  - Desk_Foot_1  [MeshRenderer]
-  - Desk_Foot_2  [MeshRenderer]
-  - Desk_Leg_1  [MeshRenderer]
-  - Desk_Leg_2  [MeshRenderer]
-  - Desk_Pedestal  [MeshRenderer]
-  - Desk_Rail  [MeshRenderer]
-  - Desk_Top  [MeshRenderer]
-  - Desk_Top_Bend  [MeshRenderer]
+  - (off) Desk_Foot_1  [MeshRenderer]
+  - (off) Desk_Foot_2  [MeshRenderer]
+  - (off) Desk_Leg_1  [MeshRenderer]
+  - (off) Desk_Leg_2  [MeshRenderer]
+  - (off) Desk_Pedestal  [MeshRenderer]
+  - (off) Desk_Rail  [MeshRenderer]
+  - (off) Desk_Top  [MeshRenderer]
+  - (off) Desk_Top_Bend  [MeshRenderer]
   - DocChair_Arm_L  [MeshRenderer]
   - DocChair_Arm_R  [MeshRenderer]
   - DocChair_Back  [MeshRenderer]
@@ -524,12 +530,12 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
   - Feature_Panel  [MeshRenderer]
   - Feature_Panel_Side  [MeshRenderer]
   - Floor  [MeshRenderer]
-  - Keyboard  [MeshRenderer]
-  - Monitor_Body  [MeshRenderer]
-  - Monitor_Foot  [MeshRenderer]
-  - Monitor_Screen  [MeshRenderer]
-  - Monitor_Stand  [MeshRenderer]
-  - Mouse  [MeshRenderer]
+  - (off) Keyboard  [MeshRenderer]
+  - (off) Monitor_Body  [MeshRenderer]
+  - (off) Monitor_Foot  [MeshRenderer]
+  - (off) Monitor_Screen  [MeshRenderer]
+  - (off) Monitor_Stand  [MeshRenderer]
+  - (off) Mouse  [MeshRenderer]
   - Patient Chair 1_Arm_L  [MeshRenderer]
   - Patient Chair 1_Arm_R  [MeshRenderer]
   - Patient Chair 1_Back  [MeshRenderer]
@@ -550,9 +556,9 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
   - PatientChair2_Leg_2  [MeshRenderer]
   - PatientChair2_Leg_3  [MeshRenderer]
   - PatientChair2_Leg_4  [MeshRenderer]
-  - Pedestal_Line_1  [MeshRenderer]
-  - Pedestal_Line_2  [MeshRenderer]
-  - Pedestal_Line_3  [MeshRenderer]
+  - (off) Pedestal_Line_1  [MeshRenderer]
+  - (off) Pedestal_Line_2  [MeshRenderer]
+  - (off) Pedestal_Line_3  [MeshRenderer]
   - Sheer_Curtain_1  [MeshRenderer]
   - Sheer_Curtain_2  [MeshRenderer]
   - Sheer_Curtain_3  [MeshRenderer]
@@ -577,9 +583,22 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
   - Window_Sill  [MeshRenderer]
   - XRay_Film  [MeshRenderer]
   - XRay_Viewer_Frame  [MeshRenderer]
+  - Wall_Front  [MeshRenderer]
 - ExamRoom_FloorCollider  [BoxCollider]
+- ResultTablet
+  - Body  [MeshRenderer]
+  - Glass  [MeshRenderer]
+  - FrontCamera  [MeshRenderer]
+  - PowerButton  [MeshRenderer]
+  - VolumeUp  [MeshRenderer]
+  - VolumeDown  [MeshRenderer]
+  - DropShadow  [MeshRenderer]
+  - Screen  [Canvas, CanvasScaler, GraphicRaycaster, VRCanvas]
+- ResultController  [ResultCaseController]
+- PatientSpot  [CasePatientSwitcher]
+  - PatientPlaceholder
 
-UI text: หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก "3อ. 3ลด" แก่ผู้ป่วยไม่ถูกต้อง | วิธีการเล่น | ออกจากเกม | เริ่มเกมใหม่ | 89% | การประเมินไม่ผ่าน | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
-Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Exit -> QuitGame | Btn_Back -> GoToTutorial | Btn_start -> GoToTutorial
-Grabbables: 6, Lights: 12, floor y -3.20, rig (0.00, -3.20, 8.00)
+UI text: ควบคุมโรคไม่ได้ เสี่ยงสูงต่อความเสียหายของอวัยวะเป้าหมาย <size=80%><color=#9AA4B… | <color=#FF8C1A>สีส้ม</color> | <color=#5B8DEF>•</color> ส่วนสูง: 168 cm <color=#5B8DEF>•</color> น้ำหนัก: 87.5 … | ควรปรับปรุง  (ได้ 75%) | ความดันโลหิตเฉลี่ย 166/104 mmHg อยู่ในช่วง 160-179/100-109 รับประทานยาไม่สม่ำเสม… | หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก "3อ. 3ลด" แก่ผู้ป่วยไม่ถูกต้อง | วิธีการเล่น | <color=#2F7DE1><b>อาหาร</b></color>  คุมอาหารเคร่งครัดร่วมกับนักกำหนดอาหาร <colo… | การประเมินของคุณ | คะแนน | <b>เพิ่มเติมสำหรับผู้ป่วยรายนี้</b> • งดสูบบุหรี่ ขอรับคำปรึกษาคลินิกเลิกบุหรี่ … | 75<size=55%>%</size> | นายนรินทร์ ตั้งมั่น | <b>สรุปผลการประเมิน</b> | ยังไม่ถูกต้อง | สีที่คุณเลือก <size=120%><b>สีเหลือง</b></size> | HT05 | ผู้ป่วย | ออกจากเกม | • ประเมินต่ำกว่าความเป็นจริง 1 ระดับ ควรดูค่าที่สูงที่สุดของผู้ป่วยเทียบกับเกณฑ์… | เริ่มเกมใหม่ | วางโมเดลผู้ป่วยไว้ใต้ PatientSpot | ค่าที่ตรวจ | 100% | 89% | สีปิงปองที่สรุปผล | กลุ่มผู้ป่วยอันตราย (ระดับ 2) | ชี้เลเซอร์ที่ปุ่มแล้วกดไก หรือแตะปุ่มด้วยนิ้ว | การประเมินไม่ผ่าน | 15:02 | <b>ผู้ป่วยรายถัดไป  →</b> | ผลการวิเคราะห์ | เพศชาย  ·  อายุ 55 ปี | คำแนะนำ 3อ. 3ลด | แฟ้มผลประเมินผู้ป่วย | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player
+Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Exit -> QuitGame | Btn_NextPatient ->  | Btn_Back -> GoToTutorial | Btn_start -> GoToTutorial
+Grabbables: 6, Lights: 12, floor y -3.20, rig (0.60, -3.20, 4.46)
 
