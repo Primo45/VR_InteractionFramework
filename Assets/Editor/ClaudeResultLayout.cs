@@ -13,9 +13,11 @@ using UnityEngine;
 public static class ClaudeResultLayout
 {
     // player-local layout (x = right, z = forward, metres)
-    public static readonly Vector2 PatientSeat = new Vector2(-0.42f, 1.40f);
-    public static readonly Vector2 CompanionSeat = new Vector2(-1.05f, 1.45f);
-    public static readonly Vector3 Tablet = new Vector3(0.36f, 1.38f, 0.78f);   // x, height above floor, z
+    public static readonly Vector2 PatientSeat = new Vector2(-0.32f, 1.00f);     // face to face, no desk in between
+    public static readonly Vector2 CompanionSeat = new Vector2(-1.00f, 1.15f);
+    public static readonly Vector3 Tablet = new Vector3(0.34f, 1.12f, 0.56f);   // x, height above floor, z (right hand, still)
+    public const float TabletScale = 0.85f;
+    public const float SeatedEye = 1.20f;                                       // doctor sitting: eye level with the patient
 
     [MenuItem("Tools/Claude/Result Scene 06: Layout like sketch")]
     public static void Run()
@@ -44,10 +46,25 @@ public static class ClaudeResultLayout
         Vector3 L(Vector3 w) { var d = w - stand; return new Vector3(Vector3.Dot(d, right), d.y, Vector3.Dot(d, fwd)); }
 
         // nothing between the player and the patient
-        foreach (var n in new[] { "Monitor_Body", "Monitor_Screen", "Monitor_Stand", "Monitor_Foot", "Keyboard", "Mouse" })
+        foreach (Transform t in room.transform)
         {
-            var t = room.transform.Find(n);
-            if (t) { Undo.RecordObject(t.gameObject, "hide"); t.gameObject.SetActive(false); }
+            string n = t.name;
+            if (n.StartsWith("Monitor_") || n == "Keyboard" || n == "Mouse" || n.StartsWith("Desk_") || n.StartsWith("Pedestal_Line"))
+            { Undo.RecordObject(t.gameObject, "hide"); t.gameObject.SetActive(false); }
+        }
+        var equip = R("Medical_Equipment");
+        var deskSet = equip ? equip.transform.Find("Station_2_BP_EMR_Desk") : null;
+        if (deskSet) deskSet.gameObject.SetActive(false);
+
+        // desktop test (no headset): seated doctor eye height
+        if (pc)
+        {
+            foreach (var mb in pc.GetComponents<MonoBehaviour>())
+            {
+                var so = new SerializedObject(mb);
+                var hp = so.FindProperty("ElevateCameraHeight");
+                if (hp != null) { hp.floatValue = SeatedEye; so.ApplyModifiedProperties(); }
+            }
         }
 
         // patient chairs across the desk, patient chair on the left
@@ -62,7 +79,20 @@ public static class ClaudeResultLayout
             Vector3 lc = L(sb.center);
             Vector3 delta = right * (target.x - lc.x) + fwd * (target.y - lc.z);
             foreach (var t in parts) { Undo.RecordObject(t, "move chair"); t.position += delta; }
-            if (k == "1") { seat1 = sb; seat1.center += delta; haveSeat = true; }
+            // turn the chair to face the player (front = from backrest toward seat)
+            Vector3 seatC = sb.center + delta;
+            var back = room.transform.Find("Patient Chair " + k + "_Back");
+            if (back)
+            {
+                Vector3 chairFwd = seatC - back.GetComponent<Renderer>().bounds.center; chairFwd.y = 0;
+                Vector3 want = stand - seatC; want.y = 0;
+                if (chairFwd.sqrMagnitude > 1e-4f && want.sqrMagnitude > 1e-4f)
+                {
+                    float ang = Vector3.SignedAngle(chairFwd, want, Vector3.up);
+                    if (Mathf.Abs(ang) > 1f) foreach (var t in parts) t.RotateAround(seatC, Vector3.up, ang);
+                }
+            }
+            if (k == "1") { seat1 = sb; seat1.center = seatC; haveSeat = true; }
         }
         float seatH = haveSeat ? seat1.max.y - floorY : 0.46f;
 
@@ -83,9 +113,11 @@ public static class ClaudeResultLayout
         var tablet = R("ResultTablet");
         if (tablet)
         {
-            Vector3 eye = stand + Vector3.up * 1.6f;
+            Vector3 eye = stand + Vector3.up * SeatedEye;
             Vector3 tp = W(Tablet.x, Tablet.z, Tablet.y);
             tablet.transform.SetPositionAndRotation(tp, Quaternion.LookRotation(tp - eye, Vector3.up));
+            tablet.transform.localScale = Vector3.one * TabletScale;
+            var fl = tablet.GetComponent<TabletFloat>(); if (fl) Object.DestroyImmediate(fl);   // stays still
         }
     }
 
@@ -139,10 +171,10 @@ public static class ClaudeResultLayout
         var floorCol = R("ExamRoom_FloorCollider");
         Vector3 stand = pc ? pc.position : rig.transform.position;
         stand.y = floorCol ? floorCol.GetComponent<Collider>().bounds.max.y : stand.y;
-        Vector3 eye = stand + Vector3.up * 1.6f;
-        Vector3 head = spot.transform.position + Vector3.up * 1.15f;
-        Vector3 mid = Vector3.Lerp(head, tablet.transform.position, 0.5f) + Vector3.down * 0.05f;
+        Vector3 eye = stand + Vector3.up * SeatedEye;
+        Vector3 head = spot.transform.position + Vector3.up * 1.12f;
+        Vector3 mid = Vector3.Lerp(head, tablet.transform.position, 0.5f);
         string outDir = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "SceneCaptures");
-        ClaudeSceneCapture.Capture(Path.Combine(outDir, "Result_layout_sketch.png"), eye, Quaternion.LookRotation(mid - eye), 70f, rig);
+        ClaudeSceneCapture.Capture(Path.Combine(outDir, "Result_layout_sketch.png"), eye, Quaternion.LookRotation(mid - eye), 80f, rig);
     }
 }
