@@ -39,7 +39,10 @@ public static class ClaudeThaiLocalizeScenes
         { "Start New Game", "เริ่มเกมใหม่" },
         { "Exit", "ออกจากเกม" },
         { "Note : Incorrect \"3E 3R\" health advice provided to the patient",
-          "หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก \"3อ. 2ส.\" แก่ผู้ป่วยไม่ถูกต้อง" },
+          "หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก \"3อ. 3ลด\" แก่ผู้ป่วยไม่ถูกต้อง" },
+        // previous translation (3อ. 2ส.) -> corrected (3อ. 3ลด)
+        { "หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก \"3อ. 2ส.\" แก่ผู้ป่วยไม่ถูกต้อง",
+          "หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก \"3อ. 3ลด\" แก่ผู้ป่วยไม่ถูกต้อง" },
     };
 
     [MenuItem("Tools/Claude/Thai Text: Translate Scenes to Thai")]
@@ -100,7 +103,7 @@ public static class ClaudeThaiLocalizeScenes
                     }
                     else if (nurse == null) Undo.AddComponent<ThaiTextNurse>(t.gameObject);
 
-                    if (t.name == "Title_Text" && (key.StartsWith("ระบบประเมิน") || key.StartsWith("ปิงปอง 7 สี") || key.StartsWith("PingPong 7 Colors")))
+                    if (t.name == "Title_Text" && scene.name == "Scene_00_Launcher")
                     {
                         // Launcher title: two fixed lines, shrink to fit instead of wrapping into 3 lines
                         t.text = "ปิงปอง 7 สี\nระบบประเมินความเสี่ยงของโรค";
