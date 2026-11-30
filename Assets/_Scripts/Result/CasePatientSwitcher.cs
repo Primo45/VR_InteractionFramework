@@ -22,6 +22,9 @@ public class CasePatientSwitcher : MonoBehaviour
 
     public List<Entry> patients = new List<Entry>();
 
+    [Tooltip("Editor-only silhouette that marks the seat until a patient model is assigned")]
+    public GameObject placeholder;
+
     public GameObject Active { get; private set; }
 
     public void Show(PatientRecordDatabase.PatientRecord p)
@@ -37,6 +40,7 @@ public class CasePatientSwitcher : MonoBehaviour
         Active = bestScore > 0 ? best.patient : null;
         foreach (var e in patients)
             if (e != null && e.patient != null) e.patient.SetActive(e.patient == Active);
+        if (placeholder != null) placeholder.SetActive(Active == null);
     }
 
     // 3 = exact code, 2 = prefix, 1 = "*", 0 = no match

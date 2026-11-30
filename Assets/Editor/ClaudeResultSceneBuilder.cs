@@ -135,6 +135,8 @@ public static class ClaudeResultSceneBuilder
         ctrl.patients = switcher;
         var snd = R("SoundManager"); if (snd) ctrl.clickSound = snd.GetComponent<AudioSource>();
         BuildTabletScreen(tablet.transform, ctrl);
+        ClaudeResultLayout.Apply(scene);   // final placement from the sketch (patient left, tablet right)
+        tpos = tablet.transform.position;
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
