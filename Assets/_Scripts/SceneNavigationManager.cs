@@ -15,11 +15,9 @@ public class SceneNavigationManager : MonoBehaviour
         "Scene_01_Login",
         "Scene_02_Register",
         "Scene_03_Tutorial",
-        "Scene_04_PatientInfo",
-        "Scene_05_PhysicalExam",
-        "Scene_06_SelectPingPong",
-        "Scene_07_HealthAdvice"
-        // Scene_08 and Scene_09 are result screens, navigated to by PingPongSelector
+        "Scene_04_PhysicalExam",
+        "Scene_05_SelectPingPong",
+        "Scene_06_Result"
     };
 
     [Header("Audio Settings")]

@@ -11,7 +11,7 @@ public class ResultFailManager : MonoBehaviour
 
     [Header("Scene Navigation")]
     [Tooltip("Scene สำหรับกดย้อนกลับไปลองทำใหม่")]
-    public string retrySceneName = "Scene_06_SelectPingPong";
+    public string retrySceneName = "Scene_05_SelectPingPong";
     [Tooltip("Scene สำหรับกลับสู่หน้าแรก")]
     public string menuSceneName = "Scene_01_Login";
 

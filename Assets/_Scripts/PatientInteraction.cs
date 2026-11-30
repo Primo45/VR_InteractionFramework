@@ -19,7 +19,7 @@ public class PatientInteraction : MonoBehaviour
 
     [Header("Scene Navigation")]
     [Tooltip("Next scene name")]
-    public string nextSceneName = "Scene_05_PhysicalExam";
+    public string nextSceneName = "Scene_04_PhysicalExam";
     [Tooltip("Previous scene name")]
     public string previousSceneName = "Scene_03_Tutorial";
 

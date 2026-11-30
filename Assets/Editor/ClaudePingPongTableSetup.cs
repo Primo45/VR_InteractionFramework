@@ -39,7 +39,7 @@ public static class ClaudePingPongTableSetup
     public static void Run()
     {
         var scene = EditorSceneManager.GetActiveScene();
-        if (!scene.name.Contains("06")) { if (!EditorUtility.DisplayDialog("PingPong", "ซีนที่เปิดอยู่คือ " + scene.name + "\nทำต่อหรือไม่?", "ทำต่อ", "ยกเลิก")) return; }
+        if (!scene.name.Contains("SelectPingPong")) { if (!EditorUtility.DisplayDialog("PingPong", "ซีนที่เปิดอยู่คือ " + scene.name + "\nทำต่อหรือไม่?", "ทำต่อ", "ยกเลิก")) return; }
         EditorSceneManager.SaveScene(scene);
         string bak = scene.path.Replace(".unity", "_backup_before_pingpong_table.unity");
         if (!File.Exists(bak)) AssetDatabase.CopyAsset(scene.path, bak);
@@ -69,7 +69,10 @@ public static class ClaudePingPongTableSetup
         if (fwd.sqrMagnitude < 0.01f) { fwd = rig ? rig.transform.forward : Vector3.forward; fwd.y = 0; }
         fwd.Normalize();
         Vector3 tablePos = rigPos + fwd * 0.85f;
-        float floorY = FloorAt(tablePos, rigPos.y, balls);
+        Physics.SyncTransforms();
+        var floorCol = roots.FirstOrDefault(g => g.name == "CozyRoom_FloorCollider");
+        float floorY = floorCol && floorCol.GetComponent<Collider>() ? floorCol.GetComponent<Collider>().bounds.max.y : FloorAt(tablePos, rigPos.y, balls);
+        Debug.Log($"[PingPongTable] rig {rigPos}, floor y {floorY:F3}");
         tablePos.y = floorY;
 
         var old = roots.FirstOrDefault(g => g.name == RootName);

@@ -210,12 +210,12 @@ public class PingPongSelector : MonoBehaviour
         if (isCorrect)
         {
             Debug.Log("Correct selection! Navigating to ResultSuccess.");
-            SceneManager.LoadScene("Scene_09_ResultSuccess");
+            SceneManager.LoadScene("Scene_06_Result");
         }
         else
         {
             Debug.Log("Incorrect selection! Navigating to ResultFail.");
-            SceneManager.LoadScene("Scene_08_ResultFail");
+            SceneManager.LoadScene("Scene_06_Result");
         }
     }
 }

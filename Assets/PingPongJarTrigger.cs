@@ -32,8 +32,8 @@ public class PingPongJarTrigger : MonoBehaviour
 
     [Tooltip("Automatically load ResultSuccess or ResultFail after a ball is placed in the jar")]
     public bool loadResultScene = true;
-    public string successSceneName = "Scene_09_ResultSuccess";
-    public string failSceneName = "Scene_08_ResultFail";
+    public string successSceneName = "Scene_06_Result";
+    public string failSceneName = "Scene_06_Result";
     public float sceneLoadDelay = 0.6f;
 
     [Header("Events")]
