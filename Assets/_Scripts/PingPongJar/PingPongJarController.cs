@@ -72,6 +72,7 @@ public class PingPongJarController : MonoBehaviour
             if (b == null || b.IsHeld || settled.Contains(b)) continue;
             settled.Add(b);
             LastDroppedColor = b.color;
+            AssessmentSession.SetSelected(b.color);
             if (notifySelector && selector != null) selector.SelectColor(b.color);
             onBallDropped?.Invoke();
         }

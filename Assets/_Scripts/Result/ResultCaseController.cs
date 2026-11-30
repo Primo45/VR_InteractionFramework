@@ -1,0 +1,163 @@
+using System.Collections;
+using System.Text;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using JarColor = PingPongJarTrigger.JarColor;
+
+/// <summary>
+/// Scene 06 (result): reads the current patient + the colour the player chose, builds the patient avatar
+/// and fills the diegetic tablet ("สรุปผลการประเมิน"). Everything follows the case automatically.
+/// </summary>
+public class ResultCaseController : MonoBehaviour
+{
+    [Header("Patient")]
+    public PatientAvatar avatar;
+
+    [Header("Tablet texts")]
+    public TextMeshProUGUI txtClock;
+    public TextMeshProUGUI txtName, txtCode, txtInfo;
+    public TextMeshProUGUI txtValues, txtAnalysis;
+    public TextMeshProUGUI txtBallName, txtBallGroup, txtBallReason;
+    public TextMeshProUGUI txtChosen, txtVerdict, txtScore;
+    public TextMeshProUGUI txtAdvice, txtExtra;
+    public TextMeshProUGUI txtImprove, txtImproveTitle;
+
+    [Header("Tablet graphics")]
+    public Image imgBallBig, imgBallChosen, imgVerdict, imgScoreRing, imgImprovePanel, imgHeaderAccent;
+    public Button btnNext;
+
+    [Header("Flow")]
+    public string nextCaseScene = "Scene_04_PhysicalExam";
+    public AudioSource clickSound;
+    public float soundDelay = 0.2f;
+
+    [Header("Editor test (used only in the Editor when no colour was chosen)")]
+    public string editorPreviewCode = "HT05";
+    public bool editorPreviewHasChoice = true;
+    public JarColor editorPreviewChoice = JarColor.Yellow;
+
+    public CaseResultData.Result Current { get; private set; }
+
+    void Start()
+    {
+        if (btnNext != null) btnNext.onClick.AddListener(NextPatient);
+
+        var p = PatientRecordDatabase.GetOrSelectCurrentPatient();
+        bool has = AssessmentSession.TryGetSelectionFor(p, out var chosen);
+#if UNITY_EDITOR
+        if (!has && !string.IsNullOrEmpty(editorPreviewCode))
+        {
+            var pp = PatientRecordDatabase.FindByCode(editorPreviewCode);
+            if (pp != null) { PatientRecordDatabase.SelectPatient(pp); p = pp; }
+            has = editorPreviewHasChoice; chosen = editorPreviewChoice;
+        }
+#endif
+        Show(p, has, chosen);
+    }
+
+    void Update()
+    {
+        if (txtClock != null && Time.frameCount % 30 == 0) txtClock.text = System.DateTime.Now.ToString("HH:mm");
+    }
+
+    /// <summary>Fill the tablet and rebuild the patient for this case (also used by the editor preview).</summary>
+    public void Show(PatientRecordDatabase.PatientRecord p, bool hasChoice, JarColor chosen)
+    {
+        if (p == null) return;
+        var r = CaseResultData.Evaluate(p, hasChoice, chosen);
+        Current = r;
+        string correctHex = CaseResultData.Hex(r.Correct.Color);
+
+        Set(txtClock, System.DateTime.Now.ToString("HH:mm"));
+        Set(txtName, p.FullName);
+        Set(txtCode, p.Code);
+        Set(txtInfo, $"เพศ{p.Gender}  ·  อายุ {p.AgeText}");
+
+        var sb = new StringBuilder();
+        foreach (var m in r.Measurements) sb.Append("<color=#5B8DEF>•</color> ").Append(m).Append('\n');
+        Set(txtValues, sb.ToString().TrimEnd());
+        Set(txtAnalysis, r.Analysis);
+
+        // the big ball = the assessed colour of this patient
+        if (imgBallBig) imgBallBig.color = r.Correct.Color;
+        string nameCol = p.CorrectColor == JarColor.White ? "#8A93A0" : p.CorrectColor == JarColor.Black ? "#22252B" : correctHex;
+        if (txtBallGroup != null)
+        {
+            Set(txtBallName, $"<color={nameCol}>{r.Correct.Name}</color>");
+            Set(txtBallGroup, r.Correct.Group);
+        }
+        else Set(txtBallName, $"<color={nameCol}>{r.Correct.Name}</color>\n<size=62%>{r.Correct.Group}</size>");
+        Set(txtBallReason, r.ColorReason);
+        if (imgHeaderAccent) imgHeaderAccent.color = p.CorrectColor == JarColor.White ? new Color(0.75f, 0.78f, 0.82f) : r.Correct.Color;
+
+        // what the player chose
+        if (r.HasChoice)
+        {
+            if (imgBallChosen) { imgBallChosen.enabled = true; imgBallChosen.color = r.Chosen.Color; }
+            Set(txtChosen, $"สีที่คุณเลือก\n<size=120%><b>{r.Chosen.Name}</b></size>");
+            Set(txtVerdict, r.IsCorrect ? "ถูกต้อง" : "ยังไม่ถูกต้อง");
+            if (imgVerdict) imgVerdict.color = r.IsCorrect ? new Color(0.16f, 0.66f, 0.38f) : new Color(0.89f, 0.36f, 0.22f);
+            Set(txtScore, $"{r.Score}<size=55%>%</size>");
+        }
+        else
+        {
+            if (imgBallChosen) imgBallChosen.enabled = false;
+            Set(txtChosen, "สีที่คุณเลือก\n<size=120%><b>ยังไม่ได้เลือก</b></size>");
+            Set(txtVerdict, "ไม่มีคำตอบ");
+            if (imgVerdict) imgVerdict.color = new Color(0.55f, 0.58f, 0.63f);
+            Set(txtScore, "–");
+        }
+        if (imgScoreRing)
+        {
+            imgScoreRing.fillAmount = Mathf.Max(0, r.Score) / 100f;
+            imgScoreRing.color = r.Score >= 100 ? new Color(0.16f, 0.66f, 0.38f) : r.Score >= 50 ? new Color(0.98f, 0.66f, 0.15f) : new Color(0.89f, 0.36f, 0.22f);
+        }
+
+        // 3อ. 3ลด
+        sb.Clear();
+        for (int i = 0; i < r.Advice.Count; i++)
+        {
+            string badge = i < 3 ? "#2F7DE1" : "#E07A1F";
+            sb.Append($"<color={badge}><b>{r.Advice[i].head}</b></color>  {r.Advice[i].body}");
+            if (i < r.Advice.Count - 1) sb.Append('\n');
+        }
+        Set(txtAdvice, sb.ToString());
+        Set(txtExtra, r.ExtraAdvice.Count > 0 ? "<b>เพิ่มเติมสำหรับผู้ป่วยรายนี้</b>\n" + string.Join("\n", r.ExtraAdvice.ConvertAll(x => "• " + x)) : "");
+
+        // improvement (or praise) box
+        if (r.HasChoice && r.IsCorrect)
+        {
+            Set(txtImproveTitle, "ยอดเยี่ยม! ประเมินได้ถูกต้อง 100%");
+            Set(txtImprove, "คุณจัดกลุ่มสีได้ตรงกับข้อมูลของผู้ป่วย\n\n<b>สิ่งที่ทำได้ดี</b>\n• ใช้ข้อมูลที่ถูกต้องในการตัดสิน: " + r.Analysis +
+                "\n• ขั้นต่อไป: ให้คำแนะนำ 3อ. 3ลด กับผู้ป่วย และนัดติดตามตามกลุ่ม" + r.Correct.Name);
+            if (imgImprovePanel) imgImprovePanel.color = new Color(0.90f, 0.97f, 0.92f);
+        }
+        else
+        {
+            Set(txtImproveTitle, r.HasChoice ? $"ควรปรับปรุง  (ได้ {r.Score}%)" : "ยังไม่มีผลการประเมิน");
+            Set(txtImprove, string.Join("\n", r.Improvements.ConvertAll(x => "• " + x)));
+            if (imgImprovePanel) imgImprovePanel.color = new Color(1f, 0.95f, 0.88f);
+        }
+
+        if (avatar != null) avatar.Build(p);
+    }
+
+    public void NextPatient()
+    {
+        var cur = PatientRecordDatabase.CurrentPatient;
+        PatientRecordDatabase.SelectRandomPatientExcept(cur != null ? cur.Code : null);
+        AssessmentSession.Clear();
+        AssessmentSession.KeepPatientForNextExam();
+        StartCoroutine(Load(nextCaseScene));
+    }
+
+    IEnumerator Load(string scene)
+    {
+        if (clickSound != null) { clickSound.Play(); yield return new WaitForSeconds(soundDelay); }
+        SceneManager.LoadScene(scene);
+    }
+
+    static void Set(TextMeshProUGUI t, string s) { if (t != null) t.text = s; }
+}

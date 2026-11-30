@@ -45,7 +45,7 @@ public class ClipboardPatientPopup : GrabbableEvents
             FindVRCamera();
         }
 
-        selectedPatient = selectNewRandomPatientOnStart
+        selectedPatient = selectNewRandomPatientOnStart && !AssessmentSession.ConsumeKeepPatient()
             ? PatientRecordDatabase.SelectRandomPatient()
             : PatientRecordDatabase.GetOrSelectCurrentPatient();
 

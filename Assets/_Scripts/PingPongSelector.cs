@@ -154,6 +154,7 @@ public class PingPongSelector : MonoBehaviour
     public void SelectColor(PingPongColor color)
     {
         selectedColor = color;
+        AssessmentSession.SetSelected(color);
 
         if (clickAudioSource != null)
         {

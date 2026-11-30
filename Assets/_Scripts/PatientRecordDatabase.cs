@@ -205,7 +205,7 @@ public static class PatientRecordDatabase
         new PatientRecord
         {
             Code = "DL01",
-            FullName = "นายกฤตภัทร วงศ์สวัสดิ์",
+            FullName = "นายกฤตภาส วงศ์สวัสดิ์",
             Gender = "ชาย",
             AgeText = "32 ปี",
             ChiefComplaint = "ตรวจสุขภาพประจำปี ไม่มีอาการผิดปกติ",
@@ -519,6 +519,29 @@ public static class PatientRecordDatabase
     /// <summary>
     /// Returns CurrentPatient, or selects one randomly if none has been chosen yet.
     /// </summary>
+    /// <summary>Finds a patient by case code (e.g. "HT05"), or null.</summary>
+    public static PatientRecord FindByCode(string code)
+    {
+        foreach (var p in AllPatients) if (p.Code == code) return p;
+        return null;
+    }
+
+    /// <summary>Makes the given patient the current case.</summary>
+    public static void SelectPatient(PatientRecord p)
+    {
+        if (p != null) CurrentPatient = p;
+    }
+
+    /// <summary>Random patient that is not the given case (used by "ผู้ป่วยรายถัดไป").</summary>
+    public static PatientRecord SelectRandomPatientExcept(string code)
+    {
+        if (AllPatients.Length < 2) return SelectRandomPatient();
+        PatientRecord p;
+        do { p = AllPatients[Random.Range(0, AllPatients.Length)]; } while (p.Code == code);
+        CurrentPatient = p;
+        return p;
+    }
+
     public static PatientRecord GetOrSelectCurrentPatient()
     {
         if (CurrentPatient == null)

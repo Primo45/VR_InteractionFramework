@@ -100,6 +100,7 @@ public class PingPongJarTrigger : MonoBehaviour
         }
 
         bool isCorrect = (thisJarColor == expectedColor);
+        AssessmentSession.SetSelected(thisJarColor);
 
         if (isCorrect)
         {
