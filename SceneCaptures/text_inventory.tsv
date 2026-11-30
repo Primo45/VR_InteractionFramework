@@ -1,0 +1,126 @@
+scene	path	type	font	active	fontSize	rectW	rectH	text
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_00_Launcher	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_00_Launcher	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_00_Launcher	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_00_Launcher	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_00_Launcher	Canvas/Login_Panel/Title_Text	TMPUGUI	LiberationSans SDF	1	45	200	50	PingPong 7 Colors\nDisease Risk Assessment System
+Scene_00_Launcher	Canvas/Login_Panel/Btn_Login/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	250	30	Log in
+Scene_00_Launcher	Canvas/Login_Panel/Btn_GoRegister/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	250	30	Create Account
+Scene_01_Login	Canvas/Login	TMPUGUI	LiberationSans SDF	1	36	200	50	Login
+Scene_01_Login	Canvas/Input_Username/Text Area/Placeholder	TMPUGUI	LiberationSans SDF	1	14	140	17	Input Username...
+Scene_01_Login	Canvas/Input_Username/Text Area/Text	TMPUGUI	LiberationSans SDF	1	14	140	17	​
+Scene_01_Login	Canvas/Input_Password/Text Area/Placeholder	TMPUGUI	LiberationSans SDF	1	14	140	17	Input Password...
+Scene_01_Login	Canvas/Input_Password/Text Area/Text	TMPUGUI	LiberationSans SDF	1	14	140	17	​
+Scene_01_Login	Canvas/Btn_Submit/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	160	30	Submit
+Scene_01_Login	Canvas/Btn_Back/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	160	30	Back
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_01_Login	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_01_Login	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_01_Login	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_01_Login	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_02_Register	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_02_Register	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_02_Register	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_02_Register	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_02_Register	Canvas/Register	TMPUGUI	LiberationSans SDF	1	36	200	50	Register\n
+Scene_02_Register	Canvas/Input_Username/Text Area/Placeholder	TMPUGUI	LiberationSans SDF	1	14	140	17	Create Username...
+Scene_02_Register	Canvas/Input_Username/Text Area/Text	TMPUGUI	LiberationSans SDF	1	14	140	17	​
+Scene_02_Register	Canvas/Input_Password/Text Area/Placeholder	TMPUGUI	LiberationSans SDF	1	14	140	17	Create Password...
+Scene_02_Register	Canvas/Input_Password/Text Area/Text	TMPUGUI	LiberationSans SDF	1	14	140	17	​
+Scene_02_Register	Canvas/Btn_Submit/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	160	30	Submit
+Scene_02_Register	Canvas/Btn_Back/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	160	30	Back
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_03_Tutorial	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_03_Tutorial	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_03_Tutorial	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_03_Tutorial	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_03_Tutorial	Canvas/Tutorial_Panel/Title_Text	TMPUGUI	LiberationSans SDF	1	45	200	50	Tutorial
+Scene_03_Tutorial	Canvas/Tutorial_Panel/Btn_Start/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	160	30	Start
+Scene_03_Tutorial	Canvas/Tutorial_Panel/Btn_Back/Text (TMP)	TMPUGUI	LiberationSans SDF	0	24	160	30	Back\n
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_04_PhysicalExam	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_04_PhysicalExam	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_04_PhysicalExam	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_04_PhysicalExam	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_05_SelectPingPong	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_05_SelectPingPong	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_05_SelectPingPong	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_05_SelectPingPong	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_05_SelectPingPong	Canvas/Background/PatientData_Text	TMPUGUI	LiberationSans SDF	0	34	200	50	"Select the Patient's Ping Pong Color Category"
+Scene_05_SelectPingPong	Canvas/Background/Btn_Next/Text (TMP)	TMPUGUI	LiberationSans SDF	0	24	160	30	Next\n
+Scene_05_SelectPingPong	Canvas/Background/Btn_Back/Text (TMP)	TMPUGUI	LiberationSans SDF	0	24	160	30	Back\n
+Scene_05_SelectPingPong	Canvas/Background/Btn_White/Text (TMP)	TMPUGUI	LiberationSans SDF	0	24	200	500	Button
+Scene_05_SelectPingPong	Canvas/Background/ColorCardGroup/Card_01_White/Text (TMP)	TMPUGUI	LiberationSans SDF	0	24	131	320	Button
+Scene_05_SelectPingPong	Canvas/Background/ColorDescription_Panel/Desc_Title	TMPUGUI	LiberationSans SDF	0	40	1040	45	<color=#AAAAAA><b>[ SELECT A COLOR BALL ]</b></color>
+Scene_05_SelectPingPong	Canvas/Background/ColorDescription_Panel/Desc_Content	TMPUGUI	LiberationSans SDF	0	33	1040	125	Click on any color ball above to view its category criteria, clinical status, and health advice.
+Scene_05_SelectPingPong	PatientInfoCanvas/Background/PatientData_Text	TMPUGUI	LiberationSans SDF	0	35	1200	790	[ PATIENT MEDICAL HISTORY ]
+Scene_06_Result	Canvas/Result_Panel/Title_Text	TMPUGUI	LiberationSans SDF	1	45	200	50	Assessment Failed
+Scene_06_Result	Canvas/Result_Panel/Title_Text	TMPUGUI	LiberationSans SDF	1	45	200	50	89%
+Scene_06_Result	Canvas/Result_Panel/Btn_Back/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	180	40	Tutorial\n
+Scene_06_Result	Canvas/Result_Panel/Btn_start/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	250	40	Start New Game
+Scene_06_Result	Canvas/Result_Panel/Btn_Exit/Text (TMP)	TMPUGUI	LiberationSans SDF	1	24	180	40	Exit
+Scene_06_Result	Canvas/Result_Panel/Text (TMP)	TMPUGUI	LiberationSans SDF	1	32	200	50	Note : Incorrect "3E 3R" health advice provided to the patient
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/DebugText	UIText	LegacyRuntime	0	1	16	30	
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/FPSText	UIText	Montserrat-Light	0	24	0	0	72 FPS
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/Scroll View/Viewport/Content/SampleText	UIText	LegacyRuntime	0	32	1260	36	Output text here by using VRUtils.Log("Message Here");
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Text (1)	UIText	Montserrat-Light	0	32	241	59	Load Scene :
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button/Text	UIText	Montserrat-Light	0	24	160	64	XR Demo
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands/Text	UIText	Montserrat-Light	0	24	160	64	Physics Hands
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player/Text	UIText	Montserrat-Light	0	24	160	64	Rigidbody Player
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example/Text	UIText	Montserrat-Light	0	15	160	64	Vehicle Example (Disabled)
+Scene_06_Result	XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right/LaserEnd/Canvas/Text	UIText	Montserrat-Light	0	300	1	1	o
+Scene_06_Result	XR Rig Advanced/Inventory/AmmoDispenser/AmmoHolster/Text	UIText	Montserrat-Light	1	22	1	1	AMMO
+Scene_06_Result	XR Rig Advanced/Inventory/HolsterLeft/Ring	UIText	Montserrat-Light	1	22	1	1	O
+Scene_06_Result	XR Rig Advanced/Inventory/HolsterRight/Ring	UIText	Montserrat-Light	1	22	1	1	O

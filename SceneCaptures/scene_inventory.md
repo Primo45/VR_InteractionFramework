@@ -29,7 +29,7 @@
   - Waiting_Area
 - Lobby_Interior_Lights
 
-UI text: PingPong 7 Colors Disease Risk Assessment System | Log in | Create Account | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: ปิงปอง 7 สี ระบบประเมินความเสี่ยงของโรค | เข้าสู่ระบบ | สมัครสมาชิก | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Login -> GoToLogin | Btn_GoRegister -> GoToRegister
 Grabbables: 6, Lights: 8, floor y -2.00, rig (0.00, 0.00, 0.00)
 
@@ -41,7 +41,7 @@ Grabbables: 6, Lights: 8, floor y -2.00, rig (0.00, 0.00, 0.00)
 - Plane  [MeshRenderer, MeshCollider]
 - Canvas  [Canvas, CanvasScaler, GraphicRaycaster, CanvasFollowCamera]
   - Login_Panel  [Image]
-  - Login  [TextMeshProUGUI]
+  - Login  [ThaiTextNurse, TextMeshProUGUI]
   - Input_Username  [Image, TMP_InputField]
   - Input_Password  [Image, TMP_InputField]
   - Btn_Submit  [Image, Button]
@@ -56,7 +56,7 @@ Grabbables: 6, Lights: 8, floor y -2.00, rig (0.00, 0.00, 0.00)
   - Inventory  [RotateWithHMD]
   - (off) BodyIK  [Animator, CharacterIK, RotateWithHMD]
 
-UI text: Back | ​ | Input Password... | Input Username... | Submit | Login | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: ย้อนกลับ | ​ | กรอกรหัสผ่าน... | กรอกชื่อผู้ใช้... | ยืนยัน | เข้าสู่ระบบ | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Back -> LoadSceneByName | Btn_Submit -> LoadSceneByName
 Grabbables: 6, Lights: 4, floor y -1.66, rig (0.00, 0.00, 0.00)
 
@@ -71,7 +71,7 @@ Grabbables: 6, Lights: 4, floor y -1.66, rig (0.00, 0.00, 0.00)
   - (off) BodyIK  [Animator, CharacterIK, RotateWithHMD]
 - Canvas  [Canvas, CanvasScaler, GraphicRaycaster, CanvasFollowCamera]
   - Register_Panel  [Image]
-  - Register  [TextMeshProUGUI]
+  - Register  [ThaiTextNurse, TextMeshProUGUI]
   - Input_Username  [Image, TMP_InputField]
   - Input_Password  [Image, TMP_InputField]
   - Btn_Submit  [Image, Button]
@@ -81,7 +81,7 @@ Grabbables: 6, Lights: 4, floor y -1.66, rig (0.00, 0.00, 0.00)
 - SceneManager  [SceneLoader]
 - SoundManager  [AudioSource, AudioListener]
 
-UI text: Create Username... | Register | Back | Create Password... | Submit | ​ | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: ตั้งชื่อผู้ใช้... | สมัครสมาชิก | ย้อนกลับ | ตั้งรหัสผ่าน... | ยืนยัน | ​ | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Back -> LoadSceneByName | Btn_Submit -> LoadSceneByName
 Grabbables: 6, Lights: 3, floor y -1.66, rig (0.00, 0.00, 0.00)
 
@@ -101,7 +101,7 @@ Grabbables: 6, Lights: 3, floor y -1.66, rig (0.00, 0.00, 0.00)
 - SceneManager  [SceneLoader]
 - EventSystem  [EventSystem, StandaloneInputModule]
 
-UI text: Tutorial | Back | Start | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: วิธีการเล่น | ย้อนกลับ | เริ่มเล่น | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Back -> LoadSceneByName | Btn_Start -> LoadSceneByName
 Grabbables: 6, Lights: 3, floor y -1.57, rig (0.00, 0.00, 0.00)
 
@@ -297,7 +297,7 @@ Grabbables: 6, Lights: 12, floor y -3.20, rig (0.00, -3.20, 8.00)
   - Room_Shell
   - Room_Lights
 
-UI text: Button | Back | Next | "Select the Patient's Ping Pong Color Category" | <color=#AAAAAA><b>[ SELECT A COLOR BALL ]</b></color> | Click on any color ball above to view its category criteria, clinical status, an… | [ PATIENT MEDICAL HISTORY ] | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: สีขาว | ย้อนกลับ | ถัดไป | เลือกกลุ่มสีปิงปองของผู้ป่วย | <color=#AAAAAA><b>[ เลือกลูกปิงปอง ]</b></color> | แตะลูกปิงปองสีใดก็ได้ด้านบน เพื่อดูเกณฑ์ของกลุ่ม สถานะทางคลินิก และคำแนะนำด้านสุ… | [ ประวัติผู้ป่วย ] | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Back -> LoadSceneByName | Btn_Next -> LoadSceneByName | Btn_PickAgain -> ResetJar | Card_01_White ->  | Btn_White ->  | Circle_White -> PickWhite | Circle_LightGreen -> PickLightGreen | Circle_DarkGreen -> PickDarkGreen | Circle_Yellow -> PickYellow | Circle_Orange -> PickOrange | Circle_Red -> PickRed | Circle_Black -> PickBlack
 Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
 
@@ -439,7 +439,7 @@ Grabbables: 112, Lights: 17, floor y -1.38, rig (0.00, 0.00, 1.19)
   - XRay_Viewer_Frame  [MeshRenderer]
 - ExamRoom_FloorCollider  [BoxCollider]
 
-UI text: Note : Incorrect "3E 3R" health advice provided to the patient | Tutorial | Exit | Start New Game | 89% | Assessment Failed | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
+UI text: หมายเหตุ : ให้คำแนะนำด้านสุขภาพตามหลัก "3อ. 2ส." แก่ผู้ป่วยไม่ถูกต้อง | วิธีการเล่น | ออกจากเกม | เริ่มเกมใหม่ | 89% | การประเมินไม่ผ่าน | O | AMMO | o | Vehicle Example (Disabled) | Rigidbody Player | Physics Hands | XR Demo | Load Scene : | Output text here by using VRUtils.Log("Message Here"); | 72 FPS
 Buttons: Vehicle Example -> LoadScene | Rigidbody Player -> LoadScene | Physics Hands -> LoadScene | Load XR Demo Scene Button -> LoadScene | Btn_Exit -> QuitGame | Btn_Back -> GoToTutorial | Btn_start -> GoToTutorial
 Grabbables: 6, Lights: 12, floor y -3.20, rig (0.00, -3.20, 8.00)
 

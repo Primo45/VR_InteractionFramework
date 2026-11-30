@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -56,71 +56,71 @@ public class PingPongSelector : MonoBehaviour
             {
                 PingPongColor.White,
                 (
-                    "WHITE : Normal Group",
+                    "สีขาว : กลุ่มผู้ป่วยปกติ",
                     "#FFFFFF",
-                    "<b>Criteria:</b> FBS < 100 mg/dL | Blood Pressure < 120/80 mmHg\n" +
-                    "<b>Status:</b> Normal health parameters. No chronic disease risk.\n" +
-                    "<b>Action:</b> Maintain healthy lifestyle, balanced nutrition, regular exercise, and annual check-ups."
+                    "<b>เกณฑ์:</b> FBS < 100 mg/dL | ความดันโลหิต < 120/80 mmHg\n" +
+                    "<b>สถานะ:</b> ค่าทางสุขภาพอยู่ในเกณฑ์ปกติ ไม่มีความเสี่ยงต่อโรคเรื้อรัง\n" +
+                    "<b>คำแนะนำ:</b> คงพฤติกรรมสุขภาพที่ดี รับประทานอาหารให้สมดุล ออกกำลังกายสม่ำเสมอ และตรวจสุขภาพประจำปี"
                 )
             },
             {
                 PingPongColor.LightGreen,
                 (
-                    "LIGHT GREEN : At-Risk Group",
+                    "สีเขียวอ่อน : กลุ่มผู้ป่วยเสี่ยง",
                     "#88FF88",
-                    "<b>Criteria:</b> FBS 100 - 125 mg/dL | Blood Pressure 120-139 / 80-89 mmHg\n" +
-                    "<b>Status:</b> Pre-diabetes or pre-hypertension state (high risk of developing chronic disease).\n" +
-                    "<b>Action:</b> Intensive lifestyle modification (3E 3R: diet control, exercise, stress management)."
+                    "<b>เกณฑ์:</b> FBS 100 - 125 mg/dL | ความดันโลหิต 120-139 / 80-89 mmHg\n" +
+                    "<b>สถานะ:</b> อยู่ในภาวะก่อนเบาหวานหรือก่อนความดันโลหิตสูง (เสี่ยงสูงต่อการเกิดโรคเรื้อรัง)\n" +
+                    "<b>คำแนะนำ:</b> ปรับเปลี่ยนพฤติกรรมอย่างเข้มข้นตามหลัก 3อ. 2ส. (ควบคุมอาหาร ออกกำลังกาย จัดการอารมณ์ งดสูบบุหรี่ และงดดื่มสุรา)"
                 )
             },
             {
                 PingPongColor.DarkGreen,
                 (
-                    "DARK GREEN : Stage 0 - Well Controlled",
+                    "สีเขียวเข้ม : กลุ่มผู้ป่วยคุมได้ดี (ระดับ 0)",
                     "#33DD55",
-                    "<b>Criteria:</b> FBS < 126 mg/dL | Blood Pressure < 140/90 mmHg (with medication)\n" +
-                    "<b>Status:</b> Diagnosed chronic patient with well-controlled levels and no organ complications.\n" +
-                    "<b>Action:</b> Continue prescribed medical treatment, healthy habits, and routine check-ups."
+                    "<b>เกณฑ์:</b> FBS < 126 mg/dL | ความดันโลหิต < 140/90 mmHg (ขณะรับประทานยา)\n" +
+                    "<b>สถานะ:</b> ผู้ป่วยโรคเรื้อรังที่ควบคุมระดับได้ดี และยังไม่มีภาวะแทรกซ้อนต่ออวัยวะ\n" +
+                    "<b>คำแนะนำ:</b> รักษาและรับประทานยาตามแพทย์สั่งต่อเนื่อง คงพฤติกรรมสุขภาพที่ดี และตรวจติดตามตามนัด"
                 )
             },
             {
                 PingPongColor.Yellow,
                 (
-                    "YELLOW : Stage 1 - Mild Risk",
+                    "สีเหลือง : กลุ่มผู้ป่วยเฝ้าระวัง (ระดับ 1)",
                     "#FFEE33",
-                    "<b>Criteria:</b> FBS 126 - 154 mg/dL | Blood Pressure 140-159 / 90-99 mmHg\n" +
-                    "<b>Status:</b> Moderately controlled chronic illness. Early risk of developing complications.\n" +
-                    "<b>Action:</b> Re-evaluate medication regimen, enforce dietary compliance, and follow up every 1-2 months."
+                    "<b>เกณฑ์:</b> FBS 126 - 154 mg/dL | ความดันโลหิต 140-159 / 90-99 mmHg\n" +
+                    "<b>สถานะ:</b> ควบคุมโรคเรื้อรังได้ปานกลาง เริ่มมีความเสี่ยงต่อการเกิดภาวะแทรกซ้อน\n" +
+                    "<b>คำแนะนำ:</b> ทบทวนแผนการใช้ยา ควบคุมอาหารอย่างเคร่งครัด และนัดติดตามทุก 1-2 เดือน"
                 )
             },
             {
                 PingPongColor.Orange,
                 (
-                    "ORANGE : Stage 2 - High Risk",
+                    "สีส้ม : กลุ่มผู้ป่วยอันตราย (ระดับ 2)",
                     "#FFAA22",
-                    "<b>Criteria:</b> FBS 155 - 182 mg/dL | Blood Pressure 160-179 / 100-109 mmHg\n" +
-                    "<b>Status:</b> Uncontrolled chronic disease with high risk of target organ damage.\n" +
-                    "<b>Action:</b> Strict medical intervention, medication adjustment, and close clinical monitoring."
+                    "<b>เกณฑ์:</b> FBS 155 - 182 mg/dL | ความดันโลหิต 160-179 / 100-109 mmHg\n" +
+                    "<b>สถานะ:</b> ควบคุมโรคเรื้อรังไม่ได้ เสี่ยงสูงต่อการเกิดความเสียหายของอวัยวะเป้าหมาย\n" +
+                    "<b>คำแนะนำ:</b> รับการรักษาทางการแพทย์อย่างเข้มงวด ปรับยา และติดตามอาการทางคลินิกอย่างใกล้ชิด"
                 )
             },
             {
                 PingPongColor.Red,
                 (
-                    "RED : Stage 3 - Severe / Critical",
+                    "สีแดง : กลุ่มผู้ป่วยวิกฤต (ระดับ 3)",
                     "#FF4444",
-                    "<b>Criteria:</b> FBS >= 183 mg/dL | Blood Pressure >= 180/110 mmHg\n" +
-                    "<b>Status:</b> Dangerously high levels with imminent risk of acute cardiovascular events or stroke.\n" +
-                    "<b>Action:</b> Immediate medical attention, urgent specialist care, and aggressive symptom control."
+                    "<b>เกณฑ์:</b> FBS >= 183 mg/dL | ความดันโลหิต >= 180/110 mmHg\n" +
+                    "<b>สถานะ:</b> ระดับสูงจนเป็นอันตราย เสี่ยงต่อภาวะหัวใจและหลอดเลือดเฉียบพลันหรือโรคหลอดเลือดสมองได้ทุกเมื่อ\n" +
+                    "<b>คำแนะนำ:</b> พบแพทย์ทันที รับการดูแลจากแพทย์เฉพาะทางอย่างเร่งด่วน และควบคุมอาการอย่างเข้มงวด"
                 )
             },
             {
                 PingPongColor.Black,
                 (
-                    "BLACK : Complications Group",
+                    "สีดำ : กลุ่มผู้ป่วยโรคแทรกซ้อน",
                     "#B0B0B0",
-                    "<b>Criteria:</b> Established Chronic Complications (e.g. Kidney Disease, Retinopathy, Stroke, Foot Ulcers)\n" +
-                    "<b>Status:</b> Patients with established chronic organ damage or vascular complications.\n" +
-                    "<b>Action:</b> Specialized multidisciplinary care, complication management, and disability prevention."
+                    "<b>เกณฑ์:</b> มีภาวะแทรกซ้อนเรื้อรังแล้ว (เช่น โรคไต โรคจอประสาทตา โรคหลอดเลือดสมอง แผลที่เท้า)\n" +
+                    "<b>สถานะ:</b> ผู้ป่วยที่มีความเสียหายของอวัยวะเรื้อรังหรือภาวะแทรกซ้อนทางหลอดเลือดแล้ว\n" +
+                    "<b>คำแนะนำ:</b> ดูแลโดยทีมสหวิชาชีพเฉพาะทาง จัดการภาวะแทรกซ้อน และป้องกันความพิการ"
                 )
             }
         };
@@ -130,12 +130,12 @@ public class PingPongSelector : MonoBehaviour
     {
         if (titleText != null)
         {
-            titleText.text = "<color=#AAAAAA><b>[ SELECT A COLOR BALL ]</b></color>";
+            titleText.text = "<color=#AAAAAA><b>[ เลือกลูกปิงปอง ]</b></color>";
         }
 
         if (descriptionText != null)
         {
-            descriptionText.text = "Click on any color ball above to view its category criteria, clinical status, and health advice.";
+            descriptionText.text = "แตะลูกปิงปองสีใดก็ได้ด้านบน เพื่อดูเกณฑ์ของกลุ่ม สถานะทางคลินิก และคำแนะนำด้านสุขภาพ";
         }
     }
 
