@@ -1,6 +1,6 @@
 // Builds Scene_06_Result as the "result review" in the exam room:
 //  - same room / player spot as Scene_03 (behind the doctor's desk, locked), 4th wall closed
-//  - LEFT: the current case's patient (PatientAvatar) sitting on the patient chair, facing the player
+//  - LEFT: PatientSpot on the patient chair; the project's own patient models are switched by case (CasePatientSwitcher)
 //  - RIGHT: a large floating tablet (real 3D body, glass, camera, buttons, drop shadow) whose screen is a
 //           world-space UI "สรุปผลการประเมิน", filled at runtime by ResultCaseController
 //  - previews for P02 / HT05 / DL01 in SceneCaptures/
@@ -116,14 +116,13 @@ public static class ClaudeResultSceneBuilder
         }
         else patientSeat = new Bounds(stand + fwd * 1.45f - right * 1.0f + Vector3.up * 0.45f, new Vector3(0.5f, 0.05f, 0.5f));
 
-        // ---------- patient avatar
-        var patientGo = new GameObject("ResultPatient");
+        // ---------- spot for the project's own patient models (on the patient chair, facing the player)
+        var patientGo = R("PatientSpot") ?? new GameObject("PatientSpot");
         Vector3 pp = new Vector3(patientSeat.center.x, floorY, patientSeat.center.z);
         Vector3 toPlayer = stand - pp; toPlayer.y = 0;
         patientGo.transform.SetPositionAndRotation(pp, Quaternion.LookRotation(toPlayer.normalized, Vector3.up));
-        var avatar = patientGo.AddComponent<PatientAvatar>();
-        avatar.baseMaterial = AssetDatabase.LoadAssetAtPath<Material>(Dir + "/Materials/Patient_Base.mat");
-        avatar.seatHeight = patientSeat.max.y - floorY;
+        var switcher = patientGo.GetComponent<CasePatientSwitcher>();
+        if (switcher == null) switcher = patientGo.AddComponent<CasePatientSwitcher>();
 
         // ---------- tablet (diegetic): floating to the player's right, facing the eyes
         var tablet = new GameObject("ResultTablet");
@@ -133,7 +132,7 @@ public static class ClaudeResultSceneBuilder
         BuildTabletBody(tablet.transform);
         var ctrlGo = new GameObject("ResultController");
         var ctrl = ctrlGo.AddComponent<ResultCaseController>();
-        ctrl.avatar = avatar;
+        ctrl.patients = switcher;
         var snd = R("SoundManager"); if (snd) ctrl.clickSound = snd.GetComponent<AudioSource>();
         BuildTabletScreen(tablet.transform, ctrl);
 
@@ -141,7 +140,6 @@ public static class ClaudeResultSceneBuilder
         EditorSceneManager.SaveScene(scene);
 
         // ---------- previews (patient looks at the camera)
-        var look = new GameObject("__look").transform; look.position = eye; avatar.lookTarget = look;
         string outDir = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "SceneCaptures");
         var cases = new (string code, bool has, JarColor ch)[] { ("P02", true, JarColor.DarkGreen), ("HT05", true, JarColor.Yellow), ("DL01", true, JarColor.White) };
         foreach (var c in cases)
@@ -152,11 +150,10 @@ public static class ClaudeResultSceneBuilder
             foreach (var t in tablet.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
             Vector3 mid = Vector3.Lerp(patientGo.transform.position + Vector3.up * 1.0f, tpos, 0.5f);
             ClaudeSceneCapture.Capture(Path.Combine(outDir, $"Result_{c.code}_view.png"), eye, Quaternion.LookRotation(mid - eye), 95f, rig);
-            Vector3 headPt = patientGo.transform.position + Vector3.up * (avatar.seatHeight + 0.55f);
+            Vector3 headPt = patientGo.transform.position + Vector3.up * 1.0f;
             ClaudeSceneCapture.Capture(Path.Combine(outDir, $"Result_{c.code}_patient.png"), eye, Quaternion.LookRotation(headPt + Vector3.down * 0.15f - eye), 30f, rig);
             ClaudeSceneCapture.Capture(Path.Combine(outDir, $"Result_{c.code}_tablet.png"), eye, Quaternion.LookRotation(tpos - eye), 36f, rig);
         }
-        avatar.lookTarget = null; Object.DestroyImmediate(look.gameObject);
         ctrl.Show(PatientRecordDatabase.FindByCode("HT05"), true, JarColor.Yellow); // scene default (runtime replaces it)
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -407,8 +404,7 @@ public static class ClaudeResultSceneBuilder
         }, Vector4.zero, false).texture;
         var shMat = MatAsset("Tablet_Shadow", Shader.Find("Unlit/Transparent"));
         shMat.mainTexture = shadowTex;
-        var pb = MatAsset("Patient_Base", Shader.Find("Standard")); pb.color = Color.white; pb.SetFloat("_Glossiness", 0.25f);
-        AssetDatabase.SaveAssets();
+                AssetDatabase.SaveAssets();
     }
 
     static float RoundRectAlpha(int x, int y, int s, float r)

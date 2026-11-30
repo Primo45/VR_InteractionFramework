@@ -1,0 +1,2 @@
+Assets/patient_obj/41c242be-ad46-4e9c-b95c-fd01542b92ef.obj: not loadable
+Assets/3d-410.fbx: bounds c(0.01, 0.59, 0.02) size(0.39, 1.18, 0.22), renderers 1, skinned 0, animator no, animType Generic, clips 0

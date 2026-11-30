@@ -12,8 +12,8 @@ using JarColor = PingPongJarTrigger.JarColor;
 /// </summary>
 public class ResultCaseController : MonoBehaviour
 {
-    [Header("Patient")]
-    public PatientAvatar avatar;
+    [Header("Patient (the project's own patient models, switched by case code)")]
+    public CasePatientSwitcher patients;
 
     [Header("Tablet texts")]
     public TextMeshProUGUI txtClock;
@@ -141,7 +141,7 @@ public class ResultCaseController : MonoBehaviour
             if (imgImprovePanel) imgImprovePanel.color = new Color(1f, 0.95f, 0.88f);
         }
 
-        if (avatar != null) avatar.Build(p);
+        if (patients != null) patients.Show(p);
     }
 
     public void NextPatient()
