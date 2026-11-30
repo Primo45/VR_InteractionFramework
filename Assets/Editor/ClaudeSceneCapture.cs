@@ -33,7 +33,9 @@ public static class ClaudeSceneCapture
                 Vector3 fwd = rig ? rig.transform.forward : Vector3.forward; fwd.y = 0; if (fwd.sqrMagnitude < 0.01f) fwd = Vector3.forward; fwd.Normalize();
                 Physics.SyncTransforms();
                 float floorY = rp.y;
-                if (Physics.Raycast(rp + Vector3.up * 0.5f, Vector3.down, out var hit, 20f, ~0, QueryTriggerInteraction.Ignore)) floorY = hit.point.y;
+                var hits = Physics.RaycastAll(rp + Vector3.up * 0.5f, Vector3.down, 20f, ~0, QueryTriggerInteraction.Ignore)
+                    .Where(h => !rig || !h.collider.transform.IsChildOf(rig.transform)).OrderBy(h => h.distance).ToList();
+                if (hits.Count > 0) floorY = hits[0].point.y;
 
                 // player eye view
                 Capture(Path.Combine(outDir, name + "_1_player.png"), new Vector3(rp.x, floorY + 1.6f, rp.z), Quaternion.LookRotation(fwd + Vector3.down * 0.15f), 75f, rig);
@@ -86,7 +88,7 @@ public static class ClaudeSceneCapture
 
     static string Clean(string s) => s.Replace("\n", " ").Replace("\r", " ").Trim().Length > 80 ? s.Replace("\n", " ").Trim().Substring(0, 80) + "…" : s.Replace("\n", " ").Trim();
 
-    static void Capture(string file, Vector3 pos, Quaternion rot, float fov, GameObject hideRig)
+    public static void Capture(string file, Vector3 pos, Quaternion rot, float fov, GameObject hideRig)
     {
         var go = new GameObject("__capcam") { hideFlags = HideFlags.HideAndDontSave };
         var cam = go.AddComponent<Camera>();
