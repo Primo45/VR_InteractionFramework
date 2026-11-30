@@ -1,0 +1,20 @@
+Monitor_Screen: pos (0.60, -2.04, 5.24) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.60, -2.04, 5.24) s(0.57, 0.33, 0.00) localMesh c(0.00, 0.00, 0.00) s(0.57, 0.00, 0.33) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Monitor_Body: pos (0.60, -2.07, 5.26) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.60, -2.07, 5.26) s(0.62, 0.50, 0.04) localMesh c(0.00, 0.00, 0.00) s(0.62, 0.04, 0.50) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+DocChair_Seat: pos (0.10, -2.73, 4.46) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.10, -2.73, 4.46) s(0.52, 0.10, 0.50) localMesh c(0.00, 0.00, 0.00) s(0.52, 0.50, 0.10) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Desk_Top: pos (0.45, -2.47, 5.21) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.45, -2.47, 5.21) s(1.60, 0.04, 0.80) localMesh c(0.00, 0.00, 0.00) s(1.60, 0.80, 0.04) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Floor: pos (0.00, -3.22, 6.11) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.00, -3.22, 6.11) s(5.20, 0.05, 4.70) localMesh c(0.00, 0.00, 0.00) s(5.20, 4.70, 0.05) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Wall_Back: pos (0.00, -1.80, 3.71) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.00, -1.80, 3.71) s(5.20, 2.80, 0.10) localMesh c(0.00, 0.00, 0.00) s(5.20, 0.10, 2.80) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Wall_Left: pos (2.65, -1.80, 6.11) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(2.65, -1.80, 6.11) s(0.10, 2.80, 4.70) localMesh c(0.00, 0.00, 0.00) s(0.10, 4.70, 2.80) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Wall_Right: pos (-2.65, -1.80, 6.11) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(-2.65, -1.80, 6.11) s(0.10, 2.80, 4.70) localMesh c(0.00, 0.00, 0.00) s(0.10, 4.70, 2.80) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Ceiling: pos (0.00, -0.37, 6.11) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.00, -0.37, 6.11) s(5.20, 0.05, 4.70) localMesh c(0.00, 0.00, 0.00) s(5.20, 4.70, 0.05) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Keyboard: pos (0.55, -2.44, 5.06) rot (270.02, 0.00, 0.00) scale (1.00, 1.00, 1.00) worldBounds c(0.55, -2.44, 5.06) s(0.42, 0.01, 0.13) localMesh c(0.00, 0.00, 0.00) s(0.42, 0.13, 0.01) right(1.00, 0.00, 0.00) up(0.00, 0.00, -1.00) fwd(0.00, 1.00, 0.00)
+Rig: pos (0.02, -3.20, 4.33) rot (0.00, 32.61, 0.00)
+PlayerController: pos (0.02, -3.20, 4.33)
+Camera LeftEyeAnchor: pos (0.02, -3.20, 4.33) fwd (0.54, 0.00, 0.84)
+Canvas active True mode WorldSpace pos (0.00, -0.18, 5.24) rot (0.00, 0.00, 0.00) scale (0.00, 0.00, 0.00) size (1200.00, 800.00) layer UI
+  comp Canvas enabled True
+  comp CanvasScaler enabled True
+  comp GraphicRaycaster enabled True
+  comp CanvasFollowCamera enabled False
+  child Background_Image active True anchoredPos (0.00, 20.00) size (1980.00, 1080.00) anchors (0.50, 0.50)-(0.50, 0.50) scale (1.00, 1.00, 1.00)
+  child Tutorial_Panel active True anchoredPos (0.00, 61.00) size (1200.00, 800.00) anchors (0.50, 0.50)-(0.50, 0.50) scale (0.96, 1.13, 1.00)
