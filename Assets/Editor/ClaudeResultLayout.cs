@@ -15,8 +15,8 @@ public static class ClaudeResultLayout
     // player-local layout (x = right, z = forward, metres)
     public static readonly Vector2 PatientSeat = new Vector2(-0.32f, 1.00f);     // face to face, no desk in between
     public static readonly Vector2 CompanionSeat = new Vector2(-1.00f, 1.15f);
-    public static readonly Vector3 Tablet = new Vector3(0.34f, 1.12f, 0.56f);   // x, height above floor, z (right hand, still)
-    public const float TabletScale = 0.85f;
+    public static readonly Vector3 Tablet = new Vector3(0.40f, 1.10f, 0.55f);   // x, height above floor, z (right half of the view, still)
+    public const float TabletScale = 1.7f;                                      // ~80 cm wide: easy to read
     public const float SeatedEye = 1.20f;                                       // doctor sitting: eye level with the patient
 
     [MenuItem("Tools/Claude/Result Scene 06: Layout like sketch")]
