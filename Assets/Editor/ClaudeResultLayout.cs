@@ -115,7 +115,8 @@ public static class ClaudeResultLayout
         {
             Vector3 eye = stand + Vector3.up * SeatedEye;
             Vector3 tp = W(Tablet.x, Tablet.z, Tablet.y);
-            tablet.transform.SetPositionAndRotation(tp, Quaternion.LookRotation(tp - eye, Vector3.up));
+            // upright and square to the player (same facing as the player, no tilt)
+            tablet.transform.SetPositionAndRotation(tp, Quaternion.LookRotation(fwd, Vector3.up));
             tablet.transform.localScale = Vector3.one * TabletScale;
             var fl = tablet.GetComponent<TabletFloat>(); if (fl) Object.DestroyImmediate(fl);   // stays still
         }
@@ -173,7 +174,8 @@ public static class ClaudeResultLayout
         stand.y = floorCol ? floorCol.GetComponent<Collider>().bounds.max.y : stand.y;
         Vector3 eye = stand + Vector3.up * SeatedEye;
         Vector3 head = spot.transform.position + Vector3.up * 1.12f;
-        Vector3 mid = Vector3.Lerp(head, tablet.transform.position, 0.5f);
+        Vector3 fwd = rig.transform.forward; fwd.y = 0; fwd.Normalize();
+        Vector3 mid = eye + fwd * 2f + Vector3.down * 0.15f;   // look straight ahead like the player
         string outDir = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "SceneCaptures");
         ClaudeSceneCapture.Capture(Path.Combine(outDir, "Result_layout_sketch.png"), eye, Quaternion.LookRotation(mid - eye), 80f, rig);
     }
