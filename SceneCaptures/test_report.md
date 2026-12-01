@@ -1,24 +1,24 @@
-# Game test report  2026-12-01 14:32
+# Game test report  2026-12-01 15:56
 quality level: Quest (render numbers approximate Quest settings)
 
 ## Scene_00_Launcher
 - player start (0.00,-1.50,0.00) after 6 s (0.00,-1.50,0.00)  | eye 0.73 m above floor, under a ceiling
 - audio listeners 1, event systems 1, cameras 1, missing scripts 0
-- player view (est.): ~197 draw calls (83 skinned meshes, ~24 UI), 128k tris
+- player view (est.): ~192 draw calls (77 skinned meshes, ~24 UI), 109k tris
 - load: 0 errors/falls, 1 distinct warnings
   - WARN: No subsystems detected. Unable to set Tracking Origin to Floor  (x2)
 - buttons: 2
-  - (hidden) [Rigidbody Player] XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player calls: SceneLoader.LoadScene(DebugMenu)
+  - (hidden) [Physics Hands] XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands calls: SceneLoader.LoadScene(DebugMenu)
   - (hidden) [Vehicle Example (Disabled)] XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Vehicle Example calls: SceneLoader.LoadScene(DebugMenu)
   - (hidden) [XR Demo] XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Load XR Demo Scene Button calls: SceneLoader.LoadScene(DebugMenu)
-  - (hidden) [Physics Hands] XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Physics Hands calls: SceneLoader.LoadScene(DebugMenu)
+  - (hidden) [Rigidbody Player] XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/MenuHolder/DebugMenu/LoadSceneButtons/Rigidbody Player calls: SceneLoader.LoadScene(DebugMenu)
   - [สมัครสมาชิก] (Btn_GoRegister) -> **Scene_02_Register**  calls: SceneLoader.GoToRegister
   - [เข้าสู่ระบบ] (Btn_Login) -> **Scene_01_Login**  calls: SceneLoader.GoToLogin
 
 ## Scene_01_Login
 - player start (0.00,-1.50,0.00) after 6 s (0.00,-1.50,0.00)  | eye 0.73 m above floor, under a ceiling
 - audio listeners 1, event systems 1, cameras 1, missing scripts 0
-- player view (est.): ~72 draw calls (2 skinned meshes, ~24 UI), 7k tris
+- player view (est.): ~64 draw calls (2 skinned meshes, ~16 UI), 7k tris
 - load: 0 errors/falls, 1 distinct warnings
   - WARN: No subsystems detected. Unable to set Tracking Origin to Floor
 - buttons: 2
@@ -32,7 +32,7 @@ quality level: Quest (render numbers approximate Quest settings)
 ## Scene_02_Register
 - player start (0.00,-1.50,0.00) after 6 s (0.00,-1.50,0.00)  | eye 0.73 m above floor, under a ceiling
 - audio listeners 1, event systems 1, cameras 1, missing scripts 0
-- player view (est.): ~72 draw calls (2 skinned meshes, ~24 UI), 7k tris
+- player view (est.): ~64 draw calls (2 skinned meshes, ~16 UI), 7k tris
 - load: 0 errors/falls, 1 distinct warnings
   - WARN: No subsystems detected. Unable to set Tracking Origin to Floor
 - buttons: 2
@@ -73,7 +73,7 @@ quality level: Quest (render numbers approximate Quest settings)
 ## Scene_05_SelectPingPong
 - player start (0.00,-0.88,1.19) after 6 s (0.00,-0.88,1.19)  | eye 0.73 m above floor, under a ceiling
 - audio listeners 1, event systems 1, cameras 1, missing scripts 0
-- player view (est.): ~171 draw calls (2 skinned meshes, ~12 UI), 51k tris
+- player view (est.): ~171 draw calls (2 skinned meshes, ~12 UI), 50k tris
 - load: 0 errors/falls, 1 distinct warnings
   - WARN: No subsystems detected. Unable to set Tracking Origin to Floor
 - buttons: 1
@@ -118,8 +118,8 @@ quality level: Quest (render numbers approximate Quest settings)
   - drop White ball into jar -> jar saw: White, balls in jar 1, active scene Scene_05_SelectPingPong
   - pick White -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)
   - pick LightGreen -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)
-  - pick DarkGreen -> Scene_06_Result (tablet texts 28, empty 1, ยอดเยี่ยม! ประเมินได้ถูกต้อง 100%)
-  - pick Yellow -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)
+  - pick DarkGreen -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)
+  - pick Yellow -> Scene_06_Result (tablet texts 28, empty 1, ยอดเยี่ยม! ประเมินได้ถูกต้อง 100%)
   - pick Orange -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)
   - pick Red -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)
   - pick Black -> Scene_06_Result (tablet texts 28, empty 1, คะแนน)

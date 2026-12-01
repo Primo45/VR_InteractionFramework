@@ -249,14 +249,14 @@ public static class ClaudePingPongTableSetup
     }
 
     // ---------------- ball setup ----------------
-    static PhysicMaterial ballPhys;
+    static PhysicsMaterial ballPhys;
     static void SetupBall(GameObject b, string color)
     {
         if (ballPhys == null)
         {
             string p = MatDir + "/PingPongBall.physicMaterial";
-            ballPhys = AssetDatabase.LoadAssetAtPath<PhysicMaterial>(p);
-            if (ballPhys == null) { ballPhys = new PhysicMaterial("PingPongBall") { bounciness = 0.45f, dynamicFriction = 0.4f, staticFriction = 0.5f, bounceCombine = PhysicMaterialCombine.Average }; AssetDatabase.CreateAsset(ballPhys, p); }
+            ballPhys = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(p);
+            if (ballPhys == null) { ballPhys = new PhysicsMaterial("PingPongBall") { bounciness = 0.45f, dynamicFriction = 0.4f, staticFriction = 0.5f, bounceCombine = PhysicsMaterialCombine.Average }; AssetDatabase.CreateAsset(ballPhys, p); }
         }
         b.tag = "PingPongBall";
         b.layer = LayerMask.NameToLayer("Grabbable") >= 0 ? LayerMask.NameToLayer("Grabbable") : 0;
@@ -264,7 +264,7 @@ public static class ClaudePingPongTableSetup
         var sc = GetOrAdd<SphereCollider>(b);
         sc.isTrigger = false; sc.sharedMaterial = ballPhys;
         var rb = GetOrAdd<Rigidbody>(b);
-        rb.mass = 0.03f; rb.drag = 0.3f; rb.angularDrag = 0.5f; rb.useGravity = true;
+        rb.mass = 0.03f; rb.linearDamping = 0.3f; rb.angularDamping = 0.5f; rb.useGravity = true;
         rb.isKinematic = true;                                       // piles stay put until picked up
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;

@@ -136,7 +136,7 @@ public class ClaudeGameTester : MonoBehaviour
             if (trig) top = trig.bounds.center + Vector3.up * (trig.bounds.extents.y * 0.5f);
             ball.transform.SetParent(null, true);
             ball.rb.isKinematic = false; ball.rb.useGravity = true;
-            ball.rb.position = top; ball.transform.position = top; ball.rb.velocity = Vector3.zero;
+            ball.rb.position = top; ball.transform.position = top; ball.rb.linearVelocity = Vector3.zero;
             report.AppendLine($"  - ball placed at {top}");
             yield return new WaitForSeconds(2.5f);
             report.AppendLine($"  - ball now at {ball.transform.position}");
