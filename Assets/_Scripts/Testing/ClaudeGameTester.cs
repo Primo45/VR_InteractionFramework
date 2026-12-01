@@ -54,6 +54,9 @@ public class ClaudeGameTester : MonoBehaviour
         Directory.CreateDirectory(dir);
         foreach (var f in Directory.GetFiles(dir)) File.Delete(f);
         report.AppendLine("# Game test report  " + System.DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+        int prevQ = QualitySettings.GetQualityLevel();
+        int questQ = System.Array.FindIndex(QualitySettings.names, n => n.Contains("Quest"));
+        if (questQ >= 0) { QualitySettings.SetQualityLevel(questQ, true); report.AppendLine("quality level: " + QualitySettings.names[questQ] + " (render numbers approximate Quest settings)"); }
         var scenes = Enumerable.Range(0, SceneManager.sceneCountInBuildSettings)
             .Select(i => Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i))).ToList();
         var only = UnityEditor.EditorPrefs.GetString("ClaudeGameTest.Only", "");
@@ -71,7 +74,7 @@ public class ClaudeGameTester : MonoBehaviour
             var p2 = PlayerPos();
             report.AppendLine($"- player start {Fmt(p1)} after 6 s {Fmt(p2)}  {RoomCheck()}");
             report.AppendLine($"- {Counts()}");
-            report.AppendLine($"- render: {UnityEditor.UnityStats.triangles / 1000}k tris, {UnityEditor.UnityStats.batches} batches, {UnityEditor.UnityStats.setPassCalls} setpass (editor view)");
+            report.AppendLine("- " + Estimate());
             Shot(Path.Combine(dir, sc + ".png"));
             Logs("load", TakeLogs());
 
@@ -107,6 +110,7 @@ public class ClaudeGameTester : MonoBehaviour
 
         report.AppendLine("\n_done_");
         Flush();
+        QualitySettings.SetQualityLevel(prevQ, true);
         Debug.Log("[GameTest] finished: SceneCaptures/test_report.md");
         UnityEditor.EditorApplication.isPlaying = false;
     }
@@ -251,6 +255,69 @@ public class ClaudeGameTester : MonoBehaviour
         RenderTexture.active = null;
         File.WriteAllBytes(file, tex.EncodeToPNG());
         cam.targetTexture = null; Destroy(rt); Destroy(tex); Destroy(go);
+    }
+
+
+    /// Draw calls / triangles the player's camera would submit: frustum-culled, one LOD level per LODGroup
+    /// (respecting the quality level's LOD bias and max LOD), static-batched scenery grouped by material.
+    string Estimate()
+    {
+        var cam = Camera.main;
+        if (cam == null) return "no camera";
+        var planes = GeometryUtility.CalculateFrustumPlanes(cam);
+        var excluded = new HashSet<Renderer>();
+        foreach (var g in FindObjectsOfType<LODGroup>())
+        {
+            if (!g.enabled) continue;
+            var lods = g.GetLODs();
+            if (lods.Length == 0) continue;
+            float dist = Vector3.Distance(cam.transform.position, g.transform.TransformPoint(g.localReferencePoint));
+            float size = g.size * Mathf.Max(g.transform.lossyScale.x, g.transform.lossyScale.y, g.transform.lossyScale.z);
+            float rel = size / (2f * Mathf.Max(0.01f, dist) * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad)) * QualitySettings.lodBias;
+            int pick = lods.Length;
+            for (int i = 0; i < lods.Length; i++) if (rel >= lods[i].screenRelativeTransitionHeight) { pick = i; break; }
+            pick = Mathf.Max(pick, Mathf.Min(QualitySettings.maximumLODLevel, lods.Length - 1));
+            for (int i = 0; i < lods.Length; i++)
+                foreach (var r in lods[i].renderers) if (r && i != pick) excluded.Add(r);
+            if (pick < lods.Length) foreach (var r in lods[pick].renderers) if (r) excluded.Remove(r);
+        }
+        int draws = 0, skinned = 0; long tris = 0;
+        var staticGroups = new HashSet<string>();
+        var countedSubs = new HashSet<string>();
+        foreach (var r in FindObjectsOfType<Renderer>())
+        {
+            if (!r.enabled || !r.gameObject.activeInHierarchy || excluded.Contains(r)) continue;
+            if (r is ParticleSystemRenderer) continue;
+            if (!GeometryUtility.TestPlanesAABB(planes, r.bounds)) continue;
+            Mesh mesh = r is SkinnedMeshRenderer sm ? sm.sharedMesh : r.GetComponent<MeshFilter>() ? r.GetComponent<MeshFilter>().sharedMesh : null;
+            var mats = r.sharedMaterials;
+            int subs = mesh ? Mathf.Min(mesh.subMeshCount, Mathf.Max(1, mats.Length)) : 1;
+            if (mesh && !r.isPartOfStaticBatch) for (int s = 0; s < mesh.subMeshCount; s++) tris += (long)mesh.GetIndexCount(s) / 3;
+            else if (mesh)
+            {
+                int start = Mathf.Max(0, SubStart(r));
+                for (int s = 0; s < mats.Length && start + s < mesh.subMeshCount; s++)
+                    if (countedSubs.Add(mesh.GetInstanceID() + "/" + (start + s))) tris += (long)mesh.GetIndexCount(start + s) / 3;
+                subs = Mathf.Max(1, mats.Length);
+            }
+            if (r is SkinnedMeshRenderer) skinned++;
+            for (int s = 0; s < subs; s++)
+            {
+                var m = s < mats.Length ? mats[s] : null;
+                if (r.isPartOfStaticBatch) { if (staticGroups.Add((m ? m.GetInstanceID() : 0) + "/" + r.lightmapIndex)) draws++; }
+                else draws++;
+            }
+        }
+        int ui = FindObjectsOfType<Canvas>().Count(c => c.isActiveAndEnabled && c.isRootCanvas) * 4;
+        return $"player view (est.): ~{draws + ui} draw calls ({skinned} skinned meshes, ~{ui} UI), {tris / 1000}k tris";
+    }
+
+
+    static System.Reflection.PropertyInfo subStartProp;
+    static int SubStart(Renderer r)
+    {
+        if (subStartProp == null) subStartProp = typeof(Renderer).GetProperty("subMeshStartIndex", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+        try { return subStartProp != null ? (int)subStartProp.GetValue(r) : -1; } catch { return -1; }
     }
 
     void Flush() => File.WriteAllText(System.IO.Path.Combine(Directory.GetParent(Application.dataPath).FullName, "SceneCaptures", "test_report.md"), report.ToString());
