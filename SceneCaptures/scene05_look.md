@@ -1,0 +1,25 @@
+# Scene 05 look
+
+- cozy room renderers set to static GI: 35
+- floor -> walnut tint of M_Floor_Oak_Planks
+- rug -> blue-grey
+- light Room_Lights/Point Point -> Baked int 0.9
+- light CozyRoom_Lights/Fill_Right Point -> Baked int 0.35
+- disabled stray 'Spot Light' above the ceiling (washed the room out)
+- light CozyRoom_Lights/Fill_Left Point -> Baked int 0.35
+- light Room_Lights/Point Point -> Baked int 0.9
+- light CozyRoom_Lights/Window_Bounce Point -> Baked int 0.45
+- light Ceiling_Panels/CeilingArea Rectangle -> Baked int 2.2
+- light CozyRoom_Lights/FloorLamp_Warm Point -> Baked int 0.5
+- light Room_Lights/Point Point -> Baked int 0.9
+- light CozyRoom_Lights/Pendant_Warm Point -> Baked int 0.7
+- light Ceiling_Panels/CeilingArea Rectangle -> Baked int 2.2
+- light Room_Lights/Point Point -> Baked int 0.9
+- light Room_Lights/Point Point -> Baked int 0.9
+- light Room_Lights/Point Point -> Baked int 0.9
+- light Directional Light Directional -> Baked int 1.1
+- light Room_Lights/Point Point -> Baked int 0.9
+- light Room_Lights/Point Point -> Baked int 0.9
+- added 2 baked ceiling area lights at y 1.39
+- cozy room light probes: 90
+- bake ok=True in 11s, lightmaps 1

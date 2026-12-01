@@ -1,0 +1,243 @@
+# Assets/_Scenes/Scene_05_SelectPingPong.unity
+
+## RenderSettings
+ambientMode Trilight sky RGBA(0.930, 0.920, 0.900, 1.000) eq RGBA(0.800, 0.770, 0.720, 1.000) ground RGBA(0.500, 0.460, 0.420, 1.000) light RGBA(0.930, 0.920, 0.900, 1.000) intensity 1
+skybox Default-Skybox sun Directional Light fog False reflMode Skybox reflInt 1
+lightingSettings: none
+lightmaps in scene: 0
+
+## Lights
+- Spot Light active=True type=Spot mode=Realtime int=5 range=5.682087 col=RGBA(1.000, 1.000, 1.000, 1.000) shadows=None render=Auto pos=(0.16, 3.70, 3.05) rot=(90.00, 0.00, 0.00)
+- CozyRoom_Lights/Pendant_Warm active=True type=Point mode=Realtime int=0.7 range=4.5 col=RGBA(1.000, 0.860, 0.680, 1.000) shadows=None render=Auto pos=(0.00, 0.77, 1.82) rot=(0.00, 0.00, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(-2.99, 1.07, -5.99) rot=(0.00, 184.54, 0.00)
+- CozyRoom_Lights/FloorLamp_Warm active=True type=Point mode=Realtime int=0.5 range=3 col=RGBA(1.000, 0.850, 0.650, 1.000) shadows=None render=Auto pos=(-2.25, 0.07, -1.03) rot=(0.00, 0.00, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(-3.46, 1.07, -11.93) rot=(0.00, 184.54, 0.00)
+- CozyRoom_Lights/Fill_Right active=True type=Point mode=Realtime int=0.55 range=6 col=RGBA(1.000, 0.960, 0.900, 1.000) shadows=None render=Auto pos=(1.10, 1.07, 1.97) rot=(0.00, 0.00, 0.00)
+- Directional Light active=True type=Directional mode=Realtime int=0.9 range=10 col=RGBA(1.000, 0.950, 0.860, 1.000) shadows=Soft render=Auto pos=(0.00, 3.00, 0.00) rot=(40.79, 168.66, 0.00)
+- XR Rig Advanced/Locomotion/TeleportMarker/Point light active=True type=Point mode=Baked int=2 range=2.5 col=RGBA(1.000, 1.000, 1.000, 1.000) shadows=Soft render=Auto pos=(0.00, 0.50, 1.19) rot=(0.00, 0.00, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(1.80, 1.07, -3.39) rot=(0.00, 184.54, 0.00)
+- CozyRoom_Lights/Fill_Left active=True type=Point mode=Realtime int=0.55 range=6 col=RGBA(1.000, 0.960, 0.900, 1.000) shadows=None render=Auto pos=(-1.30, 1.07, 1.97) rot=(0.00, 0.00, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(-2.76, 1.07, -3.02) rot=(0.00, 184.54, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(1.09, 1.07, -12.29) rot=(0.00, 184.54, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(1.33, 1.07, -9.32) rot=(0.00, 184.54, 0.00)
+- XR Rig Advanced/Locomotion/TeleportMarker/Cylinder/Point light active=True type=Point mode=Baked int=2 range=2.5 col=RGBA(1.000, 1.000, 1.000, 1.000) shadows=Soft render=Auto pos=(0.00, -0.98, 1.19) rot=(0.00, 256.38, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(1.56, 1.07, -6.35) rot=(0.00, 184.54, 0.00)
+- CozyRoom_Lights/Window_Bounce active=True type=Point mode=Realtime int=0.45 range=4 col=RGBA(0.920, 0.960, 1.000, 1.000) shadows=None render=Auto pos=(0.10, 0.22, 4.07) rot=(0.00, 0.00, 0.00)
+- HealthChoice_Room/Room_Lights/Point active=True type=Point mode=Realtime int=0.9 range=5.5 col=RGBA(1.000, 0.970, 0.920, 1.000) shadows=None render=Auto pos=(-3.23, 1.07, -8.96) rot=(0.00, 184.54, 0.00)
+
+## Probes
+- refl CozyRoom_Lights/CozyRoom_ReflectionProbe mode=Baked size=(5.20, 3.00, 6.20)
+- lpg HealthChoice_Room/Room_Lights/LightProbes n=54
+
+## Rig (0.00, 0.00, 1.19)
+- floor hit at (0.00, -1.38, 1.19) by CozyRoom_FloorCollider mat=no renderer
+- floor hit at (0.00, -1.38, 1.19) by BrightCozyRoom/Architecture/Floor mat=M_Floor_Oak_Planks[Standard]
+- floor hit at (1.00, -1.38, 1.19) by CozyRoom_FloorCollider mat=no renderer
+- floor hit at (1.00, -1.38, 1.19) by BrightCozyRoom/Architecture/Floor mat=M_Floor_Oak_Planks[Standard]
+- floor hit at (-1.00, -1.38, 2.19) by CozyRoom_FloorCollider mat=no renderer
+- floor hit at (-1.00, -1.38, 2.19) by BrightCozyRoom/Architecture/Floor mat=M_Floor_Oak_Planks[Standard]
+- floor hit at (0.00, -1.38, -0.31) by BrightCozyRoom/Architecture/Floor mat=M_Floor_Oak_Planks[Standard]
+- floor hit at (0.00, -1.38, -0.31) by CozyRoom_FloorCollider mat=no renderer
+
+## Renderers (bounds > 1.5 m)
+- BrightCozyRoom/Plants/Plant_Big_Corner size=(1.38, 1.41, 1.65) c=(-2.17, -0.68, 3.94) GI=False uv2=False mesh=Plant_Big_Corner (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Ceramic_White[Standard] col=RGBA(0.978, 0.973, 0.964, 1.000) tex=-,M_Plant_Stem[Standard] col=RGBA(0.584, 0.735, 0.537, 1.000) tex=-,M_Soil[Standard] col=RGBA(0.506, 0.424, 0.349, 1.000) tex=-,M_Leaf_Big[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=leaf_big_basecolor
+- BrightCozyRoom/Decor/Rug size=(2.44, 0.01, 3.03) c=(0.00, -1.38, 1.82) GI=False uv2=False mesh=Rug (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Rug_Berber[Standard] col=RGBA(0.360, 0.230, 0.150, 1.000) tex=rug_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/Mat_carbs size=(0.93, 0.00, 1.18) c=(1.95, -0.62, -10.76) GI=False uv2=False mesh=Mat_carbs (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/Mat_snack size=(0.93, 0.00, 1.18) c=(2.29, -0.62, -6.54) GI=False uv2=False mesh=Mat_snack (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/Mat_salty size=(0.93, 0.00, 1.18) c=(2.38, -0.62, -5.38) GI=False uv2=False mesh=Mat_salty (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/Room_Shell/Wall_Right size=(1.06, 2.80, 12.08) c=(3.77, 0.02, -8.02) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Wall[Standard] col=RGBA(0.960, 0.950, 0.920, 1.000) tex=-
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Table_01_Carbs_Protein_Table size=(1.09, 0.76, 2.46) c=(1.91, -1.00, -11.34) GI=False uv2=False mesh=Table_01_Carbs_Protein_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/Room_Shell/Wall_Near_L size=(5.51, 2.80, 0.54) c=(-2.16, 0.02, -1.53) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Wall[Standard] col=RGBA(0.960, 0.950, 0.920, 1.000) tex=-
+- HealthChoice_Room/Room_Shell/Floor size=(10.27, 0.10, 12.81) c=(-0.83, -1.43, -7.66) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Floor[Standard] col=RGBA(0.800, 0.780, 0.740, 1.000) tex=-
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/Mat_diet size=(0.93, 0.00, 1.18) c=(-4.03, -0.62, -10.29) GI=False uv2=False mesh=Mat_diet (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/Mat_alcohol size=(0.93, 0.00, 1.18) c=(-3.91, -0.62, -8.75) GI=False uv2=False mesh=Mat_alcohol (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- BrightCozyRoom/Furniture/Bench_Oak_FrontWall size=(1.30, 0.77, 0.42) c=(-0.48, -1.00, -1.18) GI=False uv2=False mesh=Bench_Oak_FrontWall (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Wicker[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=wicker_basecolor,M_Oak_Light[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=oak_basecolor,M_Fabric_Sage[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_sage_basecolor,M_Fabric_Peach[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_peach_basecolor,M_Fabric_SkyBlue[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_skyblue_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Table_02_FruitVeg_Fat_Table size=(1.09, 0.76, 2.46) c=(2.12, -1.00, -8.65) GI=False uv2=False mesh=Table_02_FruitVeg_Fat_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- BrightCozyRoom/Furniture/Armchair_Sage size=(1.30, 1.03, 1.25) c=(-1.86, -0.87, -0.49) GI=False uv2=False mesh=Armchair_Sage (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Oak_Light[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=oak_basecolor,M_Fabric_Peach[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_peach_basecolor,M_Fabric_Sage[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_sage_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Table_05_Alcohol_Smoke_Table size=(1.09, 0.76, 2.46) c=(-3.86, -1.00, -8.17) GI=False uv2=False mesh=Table_05_Alcohol_Smoke_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- CozyRoom_WindowSky size=(8.97, 4.50, 0.71) c=(0.25, -0.39, 5.93) GI=False uv2=False mesh=Quad (Library/unity default resources) mats=M_Window_SkyGarden[Unlit/Texture] col=- tex=Window_SkyGarden
+- BrightCozyRoom/Plants/Plant_Pothos_Wardrobe size=(1.03, 0.58, 1.05) c=(2.12, 0.31, 2.54) GI=False uv2=False mesh=Plant_Pothos_Wardrobe (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Ceramic_White[Standard] col=RGBA(0.978, 0.973, 0.964, 1.000) tex=-,M_Plant_Stem[Standard] col=RGBA(0.584, 0.735, 0.537, 1.000) tex=-,M_Soil[Standard] col=RGBA(0.506, 0.424, 0.349, 1.000) tex=-,M_Leaf_Heart[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=leaf_heart_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Table_06_Stress_Table size=(1.09, 0.76, 2.46) c=(-3.65, -1.00, -5.48) GI=False uv2=False mesh=Table_06_Stress_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- BrightCozyRoom/Architecture/Floor size=(5.07, 0.00, 6.06) c=(-0.10, -1.38, 1.57) GI=False uv2=False mesh=Floor (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Floor_Oak_Planks[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=floor_wood_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Table_04_Drink_Diet_Table size=(1.09, 0.76, 2.46) c=(-4.08, -1.00, -10.87) GI=False uv2=False mesh=Table_04_Drink_Diet_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/Room_Shell/Wall_Far size=(9.32, 2.80, 0.84) c=(-1.31, 0.02, -13.65) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Wall[Standard] col=RGBA(0.960, 0.950, 0.920, 1.000) tex=-
+- HealthChoice_Room/Room_Shell/Skirting_Far size=(9.11, 0.10, 0.74) c=(-1.30, -1.33, -13.59) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Trim[Standard] col=RGBA(0.550, 0.420, 0.300, 1.000) tex=-
+- PingPongTable_Setup/Table/Rail_Back size=(1.64, 0.06, 0.02) c=(0.00, -0.70, 2.34) GI=False uv2=True mesh=Cube (Library/unity default resources) mats=Mat_TableLeg[Standard] col=RGBA(0.930, 0.920, 0.900, 1.000) tex=-
+- BrightCozyRoom/Furniture/Wardrobe_Shelving size=(0.64, 2.39, 2.67) c=(2.12, -0.19, 3.19) GI=False uv2=False mesh=Wardrobe_Shelving (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Paint_White[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=ceiling_white_basecolor,M_Oak_Light[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=oak_basecolor,M_Metal_Black[Standard] col=RGBA(0.248, 0.248, 0.260, 1.000) tex=-,M_Book_4[Standard] col=RGBA(0.854, 0.906, 0.832, 1.000) tex=-,M_Book_5[Standard] col=RGBA(0.936, 0.886, 0.955, 1.000) tex=-,M_Book_6[Standard] col=RGBA(0.982, 0.978, 0.955, 1.000) tex=-,M_Book_1[Standard] col=RGBA(0.978, 0.865, 0.832, 1.000) tex=-,M_Book_3[Standard] col=RGBA(0.991, 0.945, 0.809, 1.000) tex=-,M_Book_2[Standard] col=RGBA(0.809, 0.896, 0.936, 1.000) tex=-,M_Ceramic_White[Standard] col=RGBA(0.978, 0.973, 0.964, 1.000) tex=-,M_Wicker[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=wicker_basecolor
+- BrightCozyRoom/Architecture/Walls size=(5.48, 2.85, 6.46) c=(-0.10, 0.04, 1.57) GI=False uv2=False mesh=Walls (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Wall_Cream[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=wall_cream_basecolor,M_Wall_Sage[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=wall_sage_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/Mat_drink size=(0.93, 0.00, 1.18) c=(-4.12, -0.62, -11.44) GI=False uv2=False mesh=Mat_drink (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/Mat_stress size=(1.02, 0.00, 2.34) c=(-3.65, -0.62, -5.48) GI=False uv2=False mesh=Mat_stress (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Table_07_Exercise_Table size=(2.46, 0.76, 1.09) c=(-0.51, -1.00, -3.83) GI=False uv2=False mesh=Table_07_Exercise_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/Mat_exercise size=(2.34, 0.00, 1.02) c=(-0.51, -0.62, -3.83) GI=False uv2=False mesh=Mat_exercise (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- BrightCozyRoom/Architecture/Ceiling size=(5.07, 0.00, 6.06) c=(-0.10, 1.42, 1.57) GI=False uv2=False mesh=Ceiling (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Paint_White[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=ceiling_white_basecolor
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/Mat_fruitveg size=(0.93, 0.00, 1.18) c=(2.17, -0.62, -8.07) GI=False uv2=False mesh=Mat_fruitveg (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/Room_Shell/Ceiling size=(10.27, 0.10, 12.81) c=(-0.83, 1.47, -7.66) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Ceiling[Standard] col=RGBA(0.980, 0.980, 0.970, 1.000) tex=-
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/Mat_protein size=(0.93, 0.00, 1.18) c=(1.86, -0.62, -11.92) GI=False uv2=False mesh=Mat_protein (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/Room_Shell/Wall_Near_R size=(2.62, 2.80, 0.31) c=(2.89, 0.02, -1.93) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Wall[Standard] col=RGBA(0.960, 0.950, 0.920, 1.000) tex=-
+- BrightCozyRoom/Decor/Wall_Stars size=(4.44, 1.04, 5.60) c=(-0.41, 0.52, 1.80) GI=False uv2=False mesh=Wall_Stars (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Oak_Light[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=oak_basecolor,M_String[Standard] col=RGBA(0.955, 0.945, 0.926, 1.000) tex=-
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Table_03_Salty_Snack_Table size=(1.09, 0.76, 2.46) c=(2.33, -1.00, -5.96) GI=False uv2=False mesh=Table_03_Salty_Snack_Table (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=table_wood_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=table_wood_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/WhiteBoard size=(3.12, 1.27, 0.40) c=(-1.22, 0.11, -12.78) GI=False uv2=False mesh=WhiteBoard (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=whiteboard_basecolor[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=whiteboard_basecolor,palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- BrightCozyRoom/Lighting_Fixtures/Floor_Lamp size=(0.45, 1.62, 0.45) c=(-2.28, -0.57, -1.01) GI=False uv2=False mesh=Floor_Lamp (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Lampshade_Linen[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_cream_basecolor,M_Oak_Light[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=oak_basecolor,M_Bulb_Warm[Standard] col=RGBA(1.000, 0.955, 0.881, 1.000) tex=-
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/Mat_smoke size=(0.93, 0.00, 1.18) c=(-3.82, -0.62, -7.60) GI=False uv2=False mesh=Mat_smoke (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- HealthChoice_Room/Room_Shell/Wall_Left size=(1.06, 2.80, 12.08) c=(-5.44, 0.02, -7.29) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Wall[Standard] col=RGBA(0.960, 0.950, 0.920, 1.000) tex=-
+- HealthChoice_Room/Room_Shell/Skirting_Right size=(0.96, 0.10, 11.88) c=(3.71, -1.33, -8.02) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Trim[Standard] col=RGBA(0.550, 0.420, 0.300, 1.000) tex=-
+- PingPongTable_Setup/Table/Top size=(1.77, 0.04, 0.72) c=(0.00, -0.64, 2.04) GI=False uv2=True mesh=Cube (Library/unity default resources) mats=Mat_TableWood[Standard] col=RGBA(0.800, 0.630, 0.440, 1.000) tex=-
+- HealthChoice_Room/Room_Shell/Skirting_Left size=(0.96, 0.10, 11.88) c=(-5.38, -1.33, -7.30) GI=True uv2=True mesh=Cube (Library/unity default resources) mats=M_HealthRoom_Trim[Standard] col=RGBA(0.550, 0.420, 0.300, 1.000) tex=-
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/Mat_fat size=(0.93, 0.00, 1.18) c=(2.07, -0.62, -9.23) GI=False uv2=False mesh=Mat_fat (Assets/HealthChoice_Props/HealthChoice_All.fbx) mats=palette[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=palette
+- BrightCozyRoom/Furniture/Dresser size=(0.56, 1.39, 1.35) c=(2.10, -0.70, -0.26) GI=False uv2=False mesh=Dresser (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Oak_Light[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=oak_basecolor,M_Metal_Black[Standard] col=RGBA(0.248, 0.248, 0.260, 1.000) tex=-,M_Ceramic_White[Standard] col=RGBA(0.978, 0.973, 0.964, 1.000) tex=-,M_Lampshade_Linen[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=fabric_cream_basecolor,M_Bulb_Warm[Standard] col=RGBA(1.000, 0.955, 0.881, 1.000) tex=-,M_Poster_Whale[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=Poster_Muscles_Whale,M_Walnut_Painted[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=walnut_basecolor,M_Book_1[Standard] col=RGBA(0.978, 0.865, 0.832, 1.000) tex=-,M_Book_2[Standard] col=RGBA(0.809, 0.896, 0.936, 1.000) tex=-,M_Book_3[Standard] col=RGBA(0.991, 0.945, 0.809, 1.000) tex=-
+- BrightCozyRoom/Architecture/Trim_Skirting_Crown size=(5.07, 2.80, 6.06) c=(-0.10, 0.02, 1.57) GI=False uv2=False mesh=Trim_Skirting_Crown (Assets/CozyRoom_FBX/BrightCozyRoom.fbx) mats=M_Paint_White[Standard] col=RGBA(1.000, 1.000, 1.000, 1.000) tex=ceiling_white_basecolor
+
+static(GI) renderers 20, without uv2 0
+
+## Emissive or 'light' named objects
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/white_liquor/white_liquor_Label c=(-4.11, -0.35, -8.72) size=(0.01, 0.03, 0.11) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/green_tea/green_tea_Label c=(-4.17, -0.37, -11.58) size=(0.01, 0.03, 0.12) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/sweet_drink/sweet_drink_Label c=(-4.14, -0.37, -11.23) size=(0.02, 0.03, 0.22) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/liquor_glass/liquor_glass_Label c=(-4.08, -0.49, -8.26) size=(0.01, 0.03, 0.08) em=True
+- BrightCozyRoom/Lighting_Fixtures/Pendant_Rattan c=(0.00, 1.02, 1.82) size=(0.67, 0.80, 0.67) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/pickles/pickles_Label c=(2.28, -0.47, -5.50) size=(0.01, 0.03, 0.11) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/tv_remote/tv_remote_Label c=(0.58, -0.56, -3.75) size=(0.08, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/small_oil/small_oil_Label c=(2.14, -0.41, -8.95) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/headphones/headphones_Label c=(-3.81, -0.40, -5.64) size=(0.01, 0.03, 0.10) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/jump_rope/jump_rope_Label c=(-0.21, -0.55, -3.68) size=(0.11, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/sausage/sausage_Label c=(1.77, -0.55, -11.87) size=(0.01, 0.03, 0.12) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_01 c=(-0.51, -0.59, 2.10) size=(0.04, 0.06, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/lighter c=(-3.95, -0.58, -7.14) size=(0.01, 0.08, 0.03) em=False
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_late_eating/postit_late_eating_Label c=(-0.04, -0.16, -12.88) size=(0.12, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/Group_alcohol_Sign_alcohol c=(-3.53, -0.59, -8.78) size=(0.05, 0.06, 0.16) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/nutrition_label/nutrition_label_Label c=(-3.89, -0.43, -10.29) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/beer_can/beer_can_Label c=(-4.10, -0.45, -8.60) size=(0.01, 0.03, 0.11) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/family_photo/family_photo_Label c=(-3.76, -0.42, -5.01) size=(0.01, 0.03, 0.10) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/water/water_Label c=(-4.19, -0.36, -11.81) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/msg/msg_Label c=(2.51, -0.47, -5.83) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/ashtray/ashtray_Label c=(-3.73, -0.55, -7.64) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/Group_fat_Sign_fat c=(1.70, -0.59, -9.20) size=(0.05, 0.06, 0.16) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_phone_late/postit_phone_late_Label c=(-0.61, 0.25, -12.83) size=(0.12, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/donut/donut_Label c=(2.47, -0.54, -6.60) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/herbal_drink/herbal_drink_Label c=(-4.15, -0.37, -9.22) size=(0.01, 0.03, 0.16) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_13 c=(-0.48, -0.55, 2.13) size=(0.07, 0.06, 0.07) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/sports_drink/sports_drink_Label c=(-0.24, -0.37, -3.99) size=(0.19, 0.03, 0.02) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/alarm_clock/alarm_clock_Label c=(-3.73, -0.44, -4.71) size=(0.01, 0.03, 0.10) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/longan/longan_Label c=(2.06, -0.53, -8.20) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/paper_pile/paper_pile_Label c=(-3.72, -0.52, -4.49) size=(0.02, 0.03, 0.23) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/soda/soda_Label c=(-4.16, -0.34, -11.47) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_sofa_tv/postit_sofa_tv_Label c=(-1.19, 0.66, -12.79) size=(0.13, 0.03, 0.01) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_08 c=(-0.46, -0.59, 2.22) size=(0.06, 0.04, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/phone_call/phone_call_Label c=(-3.74, -0.57, -4.84) size=(0.02, 0.03, 0.19) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_dark_room/postit_dark_room_Label c=(-2.42, 0.25, -12.69) size=(0.20, 0.03, 0.02) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/steamed_fish/steamed_fish_Label c=(2.10, -0.53, -11.59) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/sport_bottle/sport_bottle_Label c=(0.48, -0.33, -3.74) size=(0.13, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/candied_fruit/candied_fruit_Label c=(2.05, -0.48, -8.35) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/white_bread_butter/white_bread_butter_Label c=(1.96, -0.55, -11.16) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/tape_measure/tape_measure_Label c=(-4.23, -0.51, -10.35) size=(0.01, 0.03, 0.12) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/apple/apple_Label c=(2.35, -0.50, -8.26) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/vape/vape_Label c=(-3.73, -0.47, -7.52) size=(0.01, 0.03, 0.09) em=True
+- BrightCozyRoom/Lighting_Fixtures/Cloud_Lamp_2 c=(1.13, 0.89, 2.46) size=(0.76, 1.06, 0.52) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/Group_protein_Sign_protein c=(1.48, -0.59, -11.89) size=(0.05, 0.06, 0.16) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/Group_carbs_Sign_carbs c=(1.57, -0.59, -10.73) size=(0.06, 0.06, 0.19) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/phone_game/phone_game_Label c=(-0.79, -0.57, -3.95) size=(0.11, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/chips/chips_Label c=(2.45, -0.34, -6.90) size=(0.01, 0.03, 0.12) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_10 c=(-0.51, -0.59, 2.28) size=(0.05, 0.04, 0.05) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/sticky_rice/sticky_rice_Label c=(1.99, -0.48, -10.77) size=(0.01, 0.03, 0.15) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/Group_drink_Sign_drink c=(-3.74, -0.59, -11.47) size=(0.05, 0.06, 0.17) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_07 c=(-0.51, -0.59, 2.22) size=(0.07, 0.05, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/instant_noodles/instant_noodles_Label c=(1.97, -0.47, -10.99) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/buffet_plate/buffet_plate_Label c=(-3.88, -0.48, -10.08) size=(0.01, 0.03, 0.12) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_05 c=(-0.46, -0.59, 2.16) size=(0.06, 0.04, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/thong_yip/thong_yip_Label c=(2.19, -0.54, -6.53) size=(0.01, 0.03, 0.15) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_06 c=(-0.40, -0.59, 2.16) size=(0.07, 0.05, 0.07) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/bubble_tea/bubble_tea_Label c=(-4.15, -0.35, -11.35) size=(0.01, 0.03, 0.10) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_guitar/postit_guitar_Label c=(-1.78, 0.25, -12.74) size=(0.08, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/ball/ball_Label c=(0.10, -0.37, -3.71) size=(0.08, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/sofa_snack/sofa_snack_Label c=(-0.38, -0.42, -3.98) size=(0.16, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/Group_snack_Sign_snack c=(1.91, -0.59, -6.51) size=(0.05, 0.06, 0.16) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_02 c=(-0.46, -0.59, 2.10) size=(0.06, 0.06, 0.07) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/small_plate/small_plate_Label c=(-4.21, -0.56, -10.11) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/gum/gum_Label c=(-4.01, -0.53, -7.80) size=(0.01, 0.03, 0.16) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/running_shoes/running_shoes_Label c=(-1.55, -0.48, -3.58) size=(0.09, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/skim_milk/skim_milk_Label c=(-4.18, -0.38, -11.69) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_stress_drink/postit_stress_drink_Label c=(-1.81, -0.14, -12.74) size=(0.18, 0.03, 0.02) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_03 c=(-0.40, -0.59, 2.10) size=(0.06, 0.05, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/Group_diet_Sign_diet c=(-3.65, -0.59, -10.32) size=(0.05, 0.06, 0.16) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/tofu/tofu_Label c=(2.05, -0.51, -12.21) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/cigarette/cigarette_Label c=(-3.97, -0.57, -7.34) size=(0.01, 0.03, 0.08) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_04 c=(-0.51, -0.59, 2.16) size=(0.06, 0.05, 0.05) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/ice_cream/ice_cream_Label c=(2.46, -0.41, -6.74) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/food_diary/food_diary_Label c=(-4.20, -0.56, -9.91) size=(0.01, 0.03, 0.12) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/cig_pack/cig_pack_Label c=(-3.96, -0.49, -7.22) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/herbs/herbs_Label c=(2.55, -0.56, -5.30) size=(0.02, 0.03, 0.21) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_bike/postit_bike_Label c=(-0.03, 0.66, -12.88) size=(0.09, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/fish_sauce/fish_sauce_Label c=(2.53, -0.33, -5.51) size=(0.01, 0.03, 0.10) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_11 c=(-0.46, -0.59, 2.28) size=(0.04, 0.06, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/coconut_milk/coconut_milk_Label c=(2.09, -0.48, -9.50) size=(0.01, 0.03, 0.08) em=True
+- BrightCozyRoom/Lighting_Fixtures/Cloud_Lamp_1 c=(-1.18, 0.90, 0.88) size=(0.75, 1.03, 0.50) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/coffee_3in1/coffee_3in1_Label c=(-4.13, -0.47, -11.10) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/no_alcohol_sign/no_alcohol_sign_Label c=(-4.14, -0.38, -9.06) size=(0.01, 0.03, 0.10) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/car_key/car_key_Label c=(-0.51, -0.56, -3.97) size=(0.08, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/yogurt/yogurt_Label c=(2.51, -0.50, -6.15) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/cake/cake_Label c=(2.49, -0.49, -6.43) size=(0.01, 0.03, 0.08) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_15 c=(-0.48, -0.55, 2.25) size=(0.05, 0.05, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/guava/guava_Label c=(2.36, -0.49, -8.14) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_stairs/postit_stairs_Label c=(-0.63, 0.66, -12.83) size=(0.10, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/scale/scale_Label c=(-4.25, -0.54, -10.58) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/morning_glory/morning_glory_Label c=(2.38, -0.56, -7.93) size=(0.01, 0.03, 0.08) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_12 c=(-0.40, -0.59, 2.28) size=(0.05, 0.05, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/coffee_cups/coffee_cups_Label c=(-3.48, -0.46, -5.45) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/nicotine_patch/nicotine_patch_Label c=(-4.00, -0.50, -7.66) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_hotline/postit_hotline_Label c=(-1.20, -0.14, -12.79) size=(0.18, 0.03, 0.02) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/boiled_egg/boiled_egg_Label c=(2.07, -0.53, -12.05) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/pillow/pillow_Label c=(-3.86, -0.52, -6.35) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/Group_salty_Sign_salty c=(2.00, -0.59, -5.35) size=(0.06, 0.06, 0.26) em=True
+- BrightCozyRoom/Lighting_Fixtures/Cloud_Lamp_3 c=(-0.95, 0.92, 3.68) size=(0.74, 0.99, 0.45) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/beer_bottle/beer_bottle_Label c=(-4.10, -0.35, -8.50) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/no_smoking_sign/no_smoking_sign_Label c=(-4.02, -0.38, -7.96) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/potted_plant/potted_plant_Label c=(-3.77, -0.25, -5.24) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/lime/lime_Label c=(2.57, -0.53, -5.09) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/Group_fruitveg_Sign_fruitveg c=(1.79, -0.59, -8.04) size=(0.06, 0.06, 0.19) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/brown_rice/brown_rice_Label c=(2.02, -0.52, -10.39) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_no_warmup/postit_no_warmup_Label c=(-2.41, 0.64, -12.69) size=(0.26, 0.03, 0.02) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/seasoning/seasoning_Label c=(2.52, -0.36, -5.62) size=(0.01, 0.03, 0.09) em=True
+- BrightCozyRoom/Lighting_Fixtures/Floor_Lamp c=(-2.28, -0.57, -1.01) size=(0.45, 1.62, 0.45) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/game_controller/game_controller_Label c=(-0.64, -0.54, -3.96) size=(0.08, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/salted_fish/salted_fish_Label c=(2.29, -0.55, -5.33) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/butter/butter_Label c=(2.13, -0.54, -9.07) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/pork_belly/pork_belly_Label c=(2.04, -0.53, -12.36) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/moo_kratha/moo_kratha_Label c=(1.75, -0.50, -12.10) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/fried_snack/fried_snack_Label c=(-3.83, -0.55, -8.76) size=(0.01, 0.03, 0.11) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_09 c=(-0.40, -0.59, 2.22) size=(0.07, 0.06, 0.07) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/meditation_cushion/meditation_cushion_Label c=(-3.83, -0.47, -5.93) size=(0.01, 0.03, 0.11) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_elevator/postit_elevator_Label c=(-1.84, 0.68, -12.73) size=(0.16, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/chili/chili_Label c=(2.58, -0.56, -4.96) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/yoga_mat/yoga_mat_Label c=(-1.16, -0.45, -3.61) size=(0.08, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/energy_drink/energy_drink_Label c=(-3.49, -0.44, -5.60) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/nuts/nuts_Label c=(2.14, -0.49, -8.84) size=(0.01, 0.03, 0.10) em=True
+- PingPong7Colors_Props/PingPongBalls_7Colors_x105/Balls_LightGreen/PingPong_LightGreen_14 c=(-0.43, -0.55, 2.19) size=(0.06, 0.05, 0.06) em=False
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/hotline_1413/hotline_1413_Label c=(-4.13, -0.49, -8.87) size=(0.02, 0.03, 0.21) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/durian/durian_Label c=(2.09, -0.38, -7.84) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/health_plate/health_plate_Label c=(-3.91, -0.54, -10.50) size=(0.01, 0.03, 0.14) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/broccoli/broccoli_Label c=(2.39, -0.47, -7.71) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/wholewheat_bread/wholewheat_bread_Label c=(2.01, -0.55, -10.55) size=(0.01, 0.03, 0.12) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/dumbbell/dumbbell_Label c=(-0.73, -0.51, -3.64) size=(0.09, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/Group_exercise_Sign_exercise c=(-0.54, -0.59, -4.20) size=(0.23, 0.06, 0.06) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/margarine/margarine_Label c=(2.11, -0.52, -9.23) size=(0.01, 0.03, 0.09) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/hotline_1600/hotline_1600_Label c=(-3.98, -0.49, -7.49) size=(0.02, 0.03, 0.20) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/salt/salt_Label c=(2.52, -0.48, -5.72) size=(0.01, 0.03, 0.10) em=True
+- BrightCozyRoom/Furniture/Dresser c=(2.10, -0.70, -0.26) size=(0.56, 1.39, 1.35) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/papaya/papaya_Label c=(2.34, -0.50, -8.42) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/lard/lard_Label c=(2.10, -0.47, -9.38) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/lighter/lighter_Label c=(-3.95, -0.49, -7.14) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_breathing/postit_breathing_Label c=(-1.25, 0.24, -12.78) size=(0.13, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/Group_stress_Sign_stress c=(-3.27, -0.59, -5.51) size=(0.07, 0.06, 0.34) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/book/book_Label c=(-3.79, -0.54, -5.43) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/wine/wine_Label c=(-4.09, -0.27, -8.38) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_buffet/postit_buffet_Label c=(-0.59, -0.14, -12.83) size=(0.09, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/fruit_cup/fruit_cup_Label c=(2.50, -0.46, -6.27) size=(0.01, 0.03, 0.13) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/fried_chicken/fried_chicken_Label c=(1.78, -0.52, -11.68) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/mango/mango_Label c=(2.07, -0.51, -8.04) size=(0.01, 0.03, 0.08) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/smartwatch/smartwatch_Label c=(0.38, -0.56, -3.73) size=(0.11, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Board_PostIts/postit_sleep/postit_sleep_Label c=(-0.04, 0.28, -12.88) size=(0.14, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/fries/fries_Label c=(2.08, -0.44, -9.62) size=(0.01, 0.03, 0.11) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/Group_smoke_Sign_smoke c=(-3.44, -0.59, -7.63) size=(0.05, 0.06, 0.16) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/resistance_band/resistance_band_Label c=(-0.52, -0.57, -3.66) size=(0.16, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/stopwatch/stopwatch_Label c=(0.28, -0.48, -3.72) size=(0.12, 0.03, 0.01) em=True
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/boiled_chicken/boiled_chicken_Label c=(2.08, -0.55, -11.85) size=(0.01, 0.03, 0.08) em=True
