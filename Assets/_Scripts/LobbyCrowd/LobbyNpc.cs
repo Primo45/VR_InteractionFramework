@@ -30,6 +30,7 @@ public class LobbyNpc : MonoBehaviour
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
         anim.applyRootMotion = false;
+        agent.enabled = false; // turned on in Start, once the lobby navmesh is loaded
         hips = anim.GetBoneTransform(HumanBodyBones.Hips);
         rHand = anim.GetBoneTransform(HumanBodyBones.RightHand);
         rMiddle = anim.GetBoneTransform(HumanBodyBones.RightMiddleProximal);
@@ -68,8 +69,7 @@ public class LobbyNpc : MonoBehaviour
         if (startSeated && (seat = manager.ReserveRandomSeat(this)) != null)
         {
             standRoot = manager.SeatApproachPoint(seat);
-            agent.Warp(standRoot);
-            agent.enabled = false;
+            transform.position = standRoot;
             transform.rotation = Quaternion.LookRotation(Flat(seat.forward));
             Play("Sit", 0f);
             anim.Update(Random.value * 3f);
@@ -80,7 +80,10 @@ public class LobbyNpc : MonoBehaviour
         else
         {
             var w = manager.RandomWanderPoint();
-            if (w != null && NavMesh.SamplePosition(w.position, out var hit, 2f, NavMesh.AllAreas)) agent.Warp(hit.position);
+            var p = w != null ? w.position : transform.position;
+            if (NavMesh.SamplePosition(p, out var hit, 2f, NavMesh.AllAreas)) transform.position = hit.position;
+            agent.enabled = true;
+            agent.Warp(transform.position);
             locomotion = true;
             Play("Idle", 0f);
             yield return new WaitForSeconds(Random.Range(0.5f, 6f));
