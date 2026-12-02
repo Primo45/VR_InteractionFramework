@@ -1,0 +1,24 @@
+# Health room look
+
+- Table_01_Carbs_Protein/Group_carbs: 5 items in 2 rows
+- Table_01_Carbs_Protein/Group_protein: 8 items in 3 rows
+- Table_01_Carbs_Protein: length 2.44 -> 1.63 m
+- Table_02_FruitVeg_Fat/Group_fat: 7 items in 3 rows
+- Table_02_FruitVeg_Fat/Group_fruitveg: 9 items in 3 rows
+- Table_02_FruitVeg_Fat: length 2.30 -> 1.81 m
+- Table_03_Salty_Snack/Group_salty: 9 items in 3 rows
+- Table_03_Salty_Snack/Group_snack: 7 items in 3 rows
+- Table_03_Salty_Snack: length 2.22 -> 1.51 m
+- Table_04_Drink_Diet/Group_diet: 7 items in 3 rows
+- Table_04_Drink_Diet/Group_drink: 7 items in 3 rows
+- Table_04_Drink_Diet: length 2.36 -> 1.88 m
+- Table_05_Alcohol_Smoke/Group_alcohol: 9 items in 3 rows
+- Table_05_Alcohol_Smoke/Group_smoke: 9 items in 3 rows
+- Table_05_Alcohol_Smoke: length 2.20 -> 1.49 m
+- Table_06_Stress/Group_stress: 11 items in 3 rows
+- Table_06_Stress: length 1.89 -> 1.25 m
+- Table_07_Exercise/Group_exercise: 15 items in 3 rows
+- Table_07_Exercise: length 2.14 -> 1.49 m
+- floor -> pale sage-grey vinyl
+- 8 baked ceiling area lights (4.2) added, fill points 0.45
+- bake ok=True in 18s, lightmaps 1
