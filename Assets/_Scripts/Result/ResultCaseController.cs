@@ -37,6 +37,8 @@ public class ResultCaseController : MonoBehaviour
     public string editorPreviewCode = "HT05";
     public bool editorPreviewHasChoice = true;
     public JarColor editorPreviewChoice = JarColor.Yellow;
+    [Tooltip("Editor only: items 'put in the crate' when Scene 06 is played directly (comma separated keys)")]
+    public string editorPreviewHealthItems = "brown_rice,steamed_fish,water,running_shoes,fried_chicken,soda";
 
     public CaseResultData.Result Current { get; private set; }
 
@@ -53,6 +55,8 @@ public class ResultCaseController : MonoBehaviour
             if (pp != null) { PatientRecordDatabase.SelectPatient(pp); p = pp; }
             has = editorPreviewHasChoice; chosen = editorPreviewChoice;
         }
+        if (!HealthChoiceSession.HasResult && !string.IsNullOrEmpty(editorPreviewHealthItems))
+            HealthChoiceSession.Set(editorPreviewHealthItems.Split(','));
 #endif
         Show(p, has, chosen);
     }
@@ -124,7 +128,10 @@ public class ResultCaseController : MonoBehaviour
             if (i < r.Advice.Count - 1) sb.Append('\n');
         }
         Set(txtAdvice, sb.ToString());
-        Set(txtExtra, r.ExtraAdvice.Count > 0 ? "<b>เพิ่มเติมสำหรับผู้ป่วยรายนี้</b>\n" + string.Join("\n", r.ExtraAdvice.ConvertAll(x => "• " + x)) : "");
+        string extra = r.ExtraAdvice.Count > 0 ? "<b>เพิ่มเติมสำหรับผู้ป่วยรายนี้</b>\n" + string.Join("\n", r.ExtraAdvice.ConvertAll(x => "• " + x)) : "";
+        string hc = HealthChoiceText();
+        if (hc.Length > 0) extra = extra.Length > 0 ? extra + "\n\n" + hc : hc;
+        Set(txtExtra, extra);
 
         // improvement (or praise) box
         if (r.HasChoice && r.IsCorrect)
@@ -144,8 +151,22 @@ public class ResultCaseController : MonoBehaviour
         if (patients != null) patients.Show(p);
     }
 
+    /// <summary>Summary of the items the player put in the crate in the 3อ. 3ส. room (empty if that step was skipped).</summary>
+    static string HealthChoiceText()
+    {
+        if (!HealthChoiceSession.HasResult) return "";
+        var h = HealthChoiceSession.Evaluate();
+        string col = h.Score >= 80 ? "#28A862" : h.Score >= 50 ? "#E0901F" : "#E05A38";
+        var t = new StringBuilder();
+        t.Append($"<b>ผลการเลือกสิ่งของ 3อ. 3ส.</b>  <color={col}><b>{h.Score}%</b></color>  (เหมาะสม {h.Good} / ควรหลีกเลี่ยง {h.Bad})");
+        if (h.GoodNames.Count > 0) t.Append("\n<color=#28A862><b>เหมาะสม:</b></color> ").Append(string.Join(", ", h.GoodNames));
+        if (h.BadNames.Count > 0) t.Append("\n<color=#E05A38><b>ควรหลีกเลี่ยง:</b></color> ").Append(string.Join(", ", h.BadNames));
+        return t.ToString();
+    }
+
     public void NextPatient()
     {
+        HealthChoiceSession.Clear();
         var cur = PatientRecordDatabase.CurrentPatient;
         PatientRecordDatabase.SelectRandomPatientExcept(cur != null ? cur.Code : null);
         AssessmentSession.Clear();
