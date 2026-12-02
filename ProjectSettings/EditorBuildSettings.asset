@@ -27,7 +27,7 @@ EditorBuildSettings:
     path: Assets/_Scenes/Scene_06_Result.unity
     guid: fe3b66bc4ac57ae40b71004ab406bb8c
   m_configObjects:
-    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 95738646979e66347937d1a88ead7f33,
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: eedc8d60f3e094639a8e7946a2849b0e,
       type: 2}
     Unity.XR.OpenVR.Settings: {fileID: 11400000, guid: 2ec24d39f7b5ac84aad7e5df7b4fd3ea,
       type: 2}
@@ -40,3 +40,4 @@ EditorBuildSettings:
       type: 2}
     xr.sdk.mock-hmd.settings: {fileID: 11400000, guid: 2ae0a4a226e8d9e4aba56d1e2eb3977b,
       type: 2}
+  m_UseUCBPForAssetBundles: 0
