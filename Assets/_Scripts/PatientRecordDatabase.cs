@@ -511,6 +511,11 @@ public static class PatientRecordDatabase
     /// </summary>
     public static PatientRecord SelectRandomPatient()
     {
+        if (CaseRound.Active)   // a 10-case round is running: always its current case
+        {
+            CaseRound.SelectCurrent();
+            if (CurrentPatient != null && CurrentPatient.Code == CaseRound.CurrentCode) return CurrentPatient;
+        }
         int index = Random.Range(0, AllPatients.Length);
         CurrentPatient = AllPatients[index];
         return CurrentPatient;
@@ -544,6 +549,8 @@ public static class PatientRecordDatabase
 
     public static PatientRecord GetOrSelectCurrentPatient()
     {
+        if (CaseRound.Active && (CurrentPatient == null || CurrentPatient.Code != CaseRound.CurrentCode))
+            CaseRound.SelectCurrent();
         if (CurrentPatient == null)
         {
             SelectRandomPatient();

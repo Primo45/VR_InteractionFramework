@@ -27,6 +27,11 @@ public class ResultCaseController : MonoBehaviour
     [Header("Tablet graphics")]
     public Image imgBallBig, imgBallChosen, imgVerdict, imgScoreRing, imgImprovePanel, imgHeaderAccent;
     public Button btnNext;
+    [Tooltip("Header text 'สรุปผลการประเมิน' (gets the case number of the round)")]
+    public TextMeshProUGUI txtTitle;
+
+    [Header("10-case round")]
+    public RoundSummaryPanel roundSummary;
 
     [Header("Flow")]
     public string nextCaseScene = "Scene_04_PhysicalExam";
@@ -41,6 +46,7 @@ public class ResultCaseController : MonoBehaviour
     public string editorPreviewHealthItems = "brown_rice,steamed_fish,water,running_shoes,fried_chicken,soda";
 
     public CaseResultData.Result Current { get; private set; }
+    bool leaving;
 
     void Start()
     {
@@ -58,7 +64,29 @@ public class ResultCaseController : MonoBehaviour
         if (!HealthChoiceSession.HasResult && !string.IsNullOrEmpty(editorPreviewHealthItems))
             HealthChoiceSession.Set(editorPreviewHealthItems.Split(','));
 #endif
+        if (!CaseRound.Active && p != null) CaseRound.StartNew(CaseRound.DefaultCaseCount, p.Code);   // scene played on its own
         Show(p, has, chosen);
+        RecordRound(p);
+        UpdateRoundUi();
+        if (roundSummary != null) roundSummary.gameObject.SetActive(false);
+    }
+
+    /// <summary>Stores this case in the round (colour + 3อ. 3ส. score).</summary>
+    void RecordRound(PatientRecordDatabase.PatientRecord p)
+    {
+        if (Current == null || p == null || !CaseRound.Active || CaseRound.CurrentCode != p.Code) return;
+        bool hasHealth = HealthChoiceSession.HasResult;
+        CaseRound.RecordCurrent(p, Current, hasHealth, hasHealth ? HealthChoiceSession.Evaluate() : default);
+    }
+
+    public void UpdateRoundUi()
+    {
+        if (!CaseRound.Active) return;
+        Set(txtTitle, $"<b>สรุปผลการประเมิน</b>  <size=70%><color=#6B7685>เคสที่ {CaseRound.Number} / {CaseRound.Total}</color></size>");
+        var label = btnNext != null ? btnNext.GetComponentInChildren<TextMeshProUGUI>(true) : null;
+        if (label != null)
+            label.text = CaseRound.IsLastCase ? "<b>ดูสรุปผลรวม 10 เคส  →</b>"
+                                              : $"<b>เคสถัดไป ({CaseRound.Number + 1}/{CaseRound.Total})  →</b>";
     }
 
     void Update()
@@ -166,9 +194,21 @@ public class ResultCaseController : MonoBehaviour
 
     public void NextPatient()
     {
+        if (CaseRound.Active && CaseRound.IsLastCase)
+        {
+            if (clickSound != null) clickSound.Play();
+            if (roundSummary != null) roundSummary.Show();
+            return;
+        }
+        if (leaving) return;
+        leaving = true;
         HealthChoiceSession.Clear();
-        var cur = PatientRecordDatabase.CurrentPatient;
-        PatientRecordDatabase.SelectRandomPatientExcept(cur != null ? cur.Code : null);
+        if (CaseRound.Active) CaseRound.Advance();
+        else
+        {
+            var cur = PatientRecordDatabase.CurrentPatient;
+            PatientRecordDatabase.SelectRandomPatientExcept(cur != null ? cur.Code : null);
+        }
         AssessmentSession.Clear();
         AssessmentSession.KeepPatientForNextExam();
         StartCoroutine(Load(nextCaseScene));

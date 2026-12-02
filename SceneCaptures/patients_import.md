@@ -1,0 +1,139 @@
+# Patients import + Quest optimise
+
+- patient prefabs: 31: DL 01_Prefab, DL 02_Prefab, DL 03_Prefab, DL 04_Prefab, DL 05_Prefab, DL 06_Prefab, DL 07_Prefab, DL 08_Prefab, DL 09_Prefab, DL10_Prefab, Doctor_Prefab, HT01_Prefab, HT02_Prefab, HT03_Prefab, HT04_Prefab, HT05_Prefab, HT06_Prefab, HT07_Prefab, HT08_Prefab, HT09_Prefab, HT10_Prefab, P01_Prefab, P02_Prefab, P03_Prefab, P04_Prefab, P05_Prefab, P06_Prefab, P07_Prefab, P08_Prefab, P09_Prefab, P10_Prefab
+- missing guids: 54
+  - 9fc239dc3b7597d4e92b53af56e9dd13 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Afro_Short_01_Base_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT03/Materials/M_Afro_Short_01_Base_Copy.mat
+  - d0353a89b1f911e48b9e16bdc9f2e058 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Afro_Short_01_Base_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Boots_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Cargo_Pants_Copy.mat …
+  - 639247ca83abc874e893eb93af2b5e44 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Afro_Short_01_Base_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Boots_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Cargo_Pants_Copy.mat …
+  - 1c19b3efafa4ade45b18fd5db90d5006 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Boots_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Boots_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/Doctor/Materials/M_Boots_Copy.mat …
+  - da9b2062fb7638d4ea08608f02b30c67 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Boots_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Boots_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/Doctor/Materials/M_Boots_Copy.mat …
+  - 9d7e664cc5cfdc547aabd191874590e6 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Cargo_Pants_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Cargo_Pants_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT07/Materials/M_Cargo_Pants_Copy.mat …
+  - cd24d431b25c92e408b3d30da4846361 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Body_Copy.mat …
+  - 3b4616deb89f3c14bbd4795892e83892 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Body_Copy.mat …
+  - e6cff1560c8541d4b8edeb1e5efb614c used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat …
+  - 811e9e1dd5f47224ab2dc6c322cafd08 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Body_Copy.mat …
+  - 63eb12658e5ac624a96c824a635659e8 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat …
+  - 4bf71c39d859e2c4f87c604928fe041d used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat …
+  - d1f708c769f4f3140afc870ff15bb21a used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat …
+  - 3b3178b0b93665e45bb66bdce37a9878 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat …
+  - 177f42a8ef331544eb2078ac6157daa0 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Body_Copy.mat …
+  - 4e3cf0ce2dcfff64aa2b869cb0fe99b5 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Head_Copy.mat …
+  - 7fb1f5b5a1dd2284a9967e81c47ba80b used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Head_Copy.mat …
+  - b31551e1555a3d9479a24d185c554bba used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Head_Copy.mat …
+  - d8cfe3349048fdf4b8e0c84923630839 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_CC_Head_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_CC_Head_Copy.mat …
+  - 9f39c9021e22c3c47925a6d95c86f4f8 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Eyes_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Eyes_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Eyes_Copy.mat …
+  - 12c2920ff1100854cb21f2aeefac2a63 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Eyes_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Eyes_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Eyes_Copy.mat …
+  - 8b57c7e34856e59408c42dfea2c98ee2 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Afro2_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT03/Materials/M_Hair_Afro2_Copy.mat
+  - dcc9631fa46a9a14fa6605e8574ba6db used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Strands_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 07/Materials/M_Hair_Strands_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat …
+  - c374ac648d8927f4997431b3a097f0c3 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Strands_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Strands_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Hair_Short_Copy.mat …
+  - 7d5d86426bdba414ab017ded309ca736 used by Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Strands_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Strands_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/Materials/M_Hair_Strands_Copy.mat …
+  - 736764ca901479d459a35aeae1c4ce69 used by Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Casual_Shirt_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 05/Materials/M_Casual_Shirt_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 09/Materials/M_Casual_Shirt_Copy.mat …
+  - b4a92ff6d2e88614fa18249241fee1cc used by Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Hair_Short_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Hair_Long_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 05/Materials/M_Hair_Short_Copy.mat …
+  - 5238c239b7c8cb449bafbddc709bb6b5 used by Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Sneaker_01_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 08/Materials/M_Sneaker_01_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 09/Materials/M_Sneaker_01_Copy.mat …
+  - 0b647fd3e090b2a4db319f8e6f8e038d used by Assets/CharacterCustomizer/CustomPrefabs/DL 03/Materials/M_Sneaker_01_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 08/Materials/M_Sneaker_01_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 09/Materials/M_Sneaker_01_Copy.mat …
+  - 3b14e3b22a18ce24f9cba14e17f7d749 used by Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_JoggingPants_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT06/Materials/M_JoggingPants_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/P02/Materials/M_JoggingPants_Copy.mat …
+  - 93b18b8805345f949b2b816b36367cea used by Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Sleeveless_01_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Sleeveless_01_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Sneaker_02_Copy.mat …
+  - c9a3fe33b9fad7242a2003c0f222a58b used by Assets/CharacterCustomizer/CustomPrefabs/DL 04/Materials/M_Sneaker_02_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 07/Materials/M_Sneaker_02_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT03/Materials/M_Sneaker_02_Copy.mat …
+  - d67bfbfc8b2fe954d857e69c878003d2 used by Assets/CharacterCustomizer/CustomPrefabs/DL 05/Materials/M_Jeans_01_M_Gray_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 06/Materials/M_Jeans_01_M_Gray_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 08/Materials/M_Jeans_01_M_Gray_Copy.mat …
+  - 6ff0952151a969847b2f51ce9157c0b0 used by Assets/CharacterCustomizer/CustomPrefabs/DL 05/Materials/M_Sandals_M_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT05/Materials/M_Sandals_M_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT10/Materials/M_Sandals_M_Copy.mat …
+  - d65547bc5dc206a48a9f014fdd527e3a used by Assets/CharacterCustomizer/CustomPrefabs/DL 05/Materials/M_Sandals_M_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT05/Materials/M_Sandals_M_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT10/Materials/M_Sandals_M_Copy.mat …
+  - dfe833662c0520a4cb2917a782481402 used by Assets/CharacterCustomizer/CustomPrefabs/DL 06/Materials/M_Sandals_F_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT04/Materials/M_Sandals_F_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT06/Materials/M_Sandals_F_Copy.mat …
+  - 6a7828070df5ca54ea2388877591f725 used by Assets/CharacterCustomizer/CustomPrefabs/DL 06/Materials/M_Sandals_F_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT04/Materials/M_Sandals_F_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT06/Materials/M_Sandals_F_Copy.mat …
+  - 4f910464cf12d564e898a295666779bb used by Assets/CharacterCustomizer/CustomPrefabs/DL 07/Materials/M_Jacket_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT07/Materials/M_Jacket_Copy.mat
+  - e3c49a3bdaa51244a979d38ffdb16c4d used by Assets/CharacterCustomizer/CustomPrefabs/DL 07/Materials/M_Jacket_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT07/Materials/M_Jacket_Copy.mat
+  - 2d18db130ed44a34ab2627740e10b07a used by Assets/CharacterCustomizer/CustomPrefabs/DL 08/Materials/M_Turtleneck_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 08/Materials/M_Vest_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT02/Materials/M_Turtleneck_Copy.mat …
+  - 6c163a2cf45fb8146bfa125e3001fe5c used by Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat
+  - 348c4a1ec6a229b4f928df7cbf708228 used by Assets/CharacterCustomizer/CustomPrefabs/Doctor/Materials/M_Shirt_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT01/Materials/M_Shirt_Copy.mat
+  - 19dd76c2bf6684a40aee9037e85f18f5 used by Assets/CharacterCustomizer/CustomPrefabs/Doctor/Materials/M_Suit_Pants_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT01/Materials/M_Suit_Pants_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/P08/Materials/M_Suit_Pants_Copy.mat
+  - 700f4c09d66ab0d4a96309b396208b71 used by Assets/CharacterCustomizer/CustomPrefabs/HT01/Materials/M_Suit_Jacket_Copy.mat
+  - 055dc76aee3a2684e875048341fcac8c used by Assets/CharacterCustomizer/CustomPrefabs/HT02/Materials/M_Jeans_Black_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT04/Materials/M_Jeans_Blue_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT08/Materials/M_Jeans_Black_Copy.mat
+  - db61f4e92eab76b4b89724a756243b0c used by Assets/CharacterCustomizer/CustomPrefabs/HT02/Materials/M_Jeans_Black_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT04/Materials/M_Jeans_Blue_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT08/Materials/M_Jeans_Black_Copy.mat
+  - db85b024a58f523419ad327a7bf5e9c4 used by Assets/CharacterCustomizer/CustomPrefabs/HT08/Materials/M_Denim_Jacket_Blue_Copy.mat
+  - 84ec3b8201fa75e49907b0d1f847dc10 used by Assets/CharacterCustomizer/CustomPrefabs/HT08/Materials/M_Denim_Jacket_Blue_Copy.mat
+  - 2dc0e1574397d9a4c8047593f079c386 used by Assets/CharacterCustomizer/CustomPrefabs/HT08/Materials/M_High_Heels_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/HT09/Materials/M_High_Heels_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/DL 01/DL 02/Materials/M_High_Heels_Copy.mat
+  - 3b7d818ec6fdecc4cb010554947d9d2e used by Assets/CharacterCustomizer/CustomPrefabs/P01/Materials/M_Hoodie_01_M_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/P02/Materials/M_Hoodie_01_M_Copy.mat
+  - e130358d2f296dd4782ef65bba00d65a used by Assets/CharacterCustomizer/CustomPrefabs/P01/Materials/M_Hoodie_01_M_Copy.mat | Assets/CharacterCustomizer/CustomPrefabs/P02/Materials/M_Hoodie_01_M_Copy.mat
+  - 0270b05f3d8e1394580331d137d1a262 used by Assets/CharacterCustomizer/CustomPrefabs/P08/Materials/M_Glasses_Aviator_Copy.mat
+  - b588e5413deac6b428d40b08491096c2 used by Assets/CharacterCustomizer/CustomPrefabs/P08/Materials/M_Glasses_Aviator_Copy.mat
+  - 7ef205c5755625442a0e35eda1122cf2 used by Assets/CharacterCustomizer/CustomPrefabs/P10/Materials/M_Sweater_01_Copy.mat
+- materials converted: 0
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Boots_Copy.mat: _Metallic -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Boots_Copy.mat: _Roughness -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _AO_Map -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _AO_Map_Breasts -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _BaseMap -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _BumpMap -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _MainTex -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _Roughness_Noise -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _SampleTexture2D_09093e43735f4c9b8d82ce7b64ec7c3f_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _SampleTexture2D_189c152fa8d043a8ae62b858ef7256f6_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _SampleTexture2D_a4034aa4602d47dcba4f00dbfdc183b5_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _SampleTexture2D_bb6d712f1e8844288baf70a5e827a67f_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _SampleTexture2D_d122f9107e0f4ad6bef93f2c839c7cdc_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Body_Copy.mat: _Texture -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _AO_Map -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _AO_Map_Neck -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _BaseMap -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _BumpMap -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _Eyebrows -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _MainTex -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _Neck_Shadow -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _Roughness_Noise -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _SampleTexture2D_09093e43735f4c9b8d82ce7b64ec7c3f_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _SampleTexture2D_189c152fa8d043a8ae62b858ef7256f6_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _SampleTexture2D_a4034aa4602d47dcba4f00dbfdc183b5_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _SampleTexture2D_bb6d712f1e8844288baf70a5e827a67f_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _SampleTexture2D_d122f9107e0f4ad6bef93f2c839c7cdc_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_CC_Head_Copy.mat: _Texture -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Eyes_Copy.mat: _BaseMap -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Eyes_Copy.mat: _Eye_Texture -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _Alpha -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _Highlight_Mask -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _SampleTexture2D_2b66403ec50c47f296d077117688ea9f_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _SampleTexture2D_2b66403ec50c47f296d077117688ea9f_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _SampleTexture2D_befc2bec0748473ea6e7e08242d960bd_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _SampleTexture2D_befc2bec0748473ea6e7e08242d960bd_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Long_Copy.mat: _SampleTexture2D_d9be928b3a6343acb970fd68e06d1ea8_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _Alpha -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _Highlight_Mask -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _SampleTexture2D_2b66403ec50c47f296d077117688ea9f_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _SampleTexture2D_2b66403ec50c47f296d077117688ea9f_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _SampleTexture2D_befc2bec0748473ea6e7e08242d960bd_Texture_1 -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _SampleTexture2D_befc2bec0748473ea6e7e08242d960bd_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Hair_Strands_Copy.mat: _SampleTexture2D_d9be928b3a6343acb970fd68e06d1ea8_Texture_1_Texture2D -> (none)
+  - Assets/CharacterCustomizer/CustomPrefabs/DL10/Materials/M_Jeans_01_M_Blue_Copy.mat: _Metallic -> (none)
+- broken texture slots repaired: 45
+- textures set for Quest: 187 (ASTC 6x6; skin 1024, clothes/hair 512, eyes 256)
+- est. texture memory on Quest: 33 MB -> 30 MB
+- models compressed (mesh compression Medium): 1
+  - DL 01_Prefab: 107,780 tris, 91,459 verts, 92 bones
+  - DL 02_Prefab: 77,943 tris, 50,527 verts, 129 bones
+  - DL 03_Prefab: 81,710 tris, 50,873 verts, 92 bones
+  - DL 04_Prefab: 79,197 tris, 51,545 verts, 129 bones
+  - DL 05_Prefab: 81,450 tris, 51,641 verts, 92 bones
+  - DL 06_Prefab: 78,481 tris, 50,702 verts, 129 bones
+  - DL 07_Prefab: 81,550 tris, 56,566 verts, 92 bones
+  - DL 08_Prefab: 82,704 tris, 52,175 verts, 129 bones
+  - DL 09_Prefab: 79,724 tris, 50,089 verts, 92 bones
+  - DL10_Prefab: 94,379 tris, 61,948 verts, 92 bones
+  - Doctor_Prefab: 78,498 tris, 48,877 verts, 92 bones
+  - HT01_Prefab: 82,335 tris, 51,327 verts, 92 bones
+  - HT02_Prefab: 87,591 tris, 55,806 verts, 129 bones
+  - HT03_Prefab: 92,759 tris, 75,455 verts, 92 bones
+  - HT04_Prefab: 75,265 tris, 49,480 verts, 129 bones
+  - HT05_Prefab: 76,086 tris, 48,805 verts, 92 bones
+  - HT06_Prefab: 81,965 tris, 55,060 verts, 129 bones
+  - HT07_Prefab: 94,685 tris, 58,356 verts, 92 bones
+  - HT08_Prefab: 86,451 tris, 55,043 verts, 129 bones
+  - HT09_Prefab: 86,222 tris, 54,159 verts, 129 bones
+  - HT10_Prefab: 71,528 tris, 45,363 verts, 92 bones
+  - P01_Prefab: 133,631 tris, 93,581 verts, 92 bones
+  - P02_Prefab: 92,440 tris, 60,647 verts, 129 bones
+  - P03_Prefab: 79,724 tris, 50,089 verts, 92 bones
+  - P04_Prefab: 85,412 tris, 55,388 verts, 129 bones
+  - P05_Prefab: 91,875 tris, 62,444 verts, 92 bones
+  - P06_Prefab: 78,772 tris, 50,492 verts, 129 bones
+  - P07_Prefab: 89,731 tris, 58,306 verts, 129 bones
+  - P08_Prefab: 86,222 tris, 54,257 verts, 92 bones
+  - P09_Prefab: 95,643 tris, 60,594 verts, 129 bones
+  - P10_Prefab: 94,414 tris, 62,026 verts, 129 bones

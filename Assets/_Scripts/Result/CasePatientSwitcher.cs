@@ -25,6 +25,9 @@ public class CasePatientSwitcher : MonoBehaviour
     [Tooltip("Editor-only silhouette that marks the seat until a patient model is assigned")]
     public GameObject placeholder;
 
+    [Tooltip("Loads the case's model from Resources/Patients when no listed model matches")]
+    public CasePatientSpawner spawner;
+
     public GameObject Active { get; private set; }
 
     public void Show(PatientRecordDatabase.PatientRecord p)
@@ -40,6 +43,8 @@ public class CasePatientSwitcher : MonoBehaviour
         Active = bestScore > 0 ? best.patient : null;
         foreach (var e in patients)
             if (e != null && e.patient != null) e.patient.SetActive(e.patient == Active);
+        if (Active == null && spawner != null) Active = spawner.Show(p);
+        else if (spawner != null) spawner.Clear();
         if (placeholder != null) placeholder.SetActive(Active == null);
     }
 
