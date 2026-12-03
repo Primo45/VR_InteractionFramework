@@ -66,15 +66,17 @@ public static class ClaudeHistoryBuilder
         var cv = WorldCanvas("HistoryFolder", null, pos, Quaternion.LookRotation(look.normalized, Vector3.up), W, H);
         var panel = cv.gameObject.AddComponent<HistoryTakingPanel>();
         BuildFolder(cv.transform, panel);
+        var follow = cv.gameObject.AddComponent<GazeFollowPanel>();     // follows the player's gaze, upright, zoomable
+        follow.distance = 1.3f; follow.heightOffset = -0.12f; follow.keepClear = spawner.seatPoint;
 
-        // ---------- speech bubble above the patient
-        var sp = WorldCanvas("PatientSpeech", spawner.transform, seat + Vector3.up * 1.32f, Quaternion.LookRotation(-spawner.seatPoint.forward), 900, 190);
-        sp.transform.localScale = Vector3.one * 0.0008f;
-        var bub = Img(sp.transform, "Bubble", 0, 0, 900, 190, Color.white);
-        var tail = Img(sp.transform, "Tail", 420, 178, 60, 40, Color.white); tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+        // ---------- speech bubble just above the patient's head (big text, typed out at runtime)
+        var sp = WorldCanvas("PatientSpeech", spawner.transform, seat + Vector3.up * 0.98f, Quaternion.LookRotation(-spawner.seatPoint.forward), 1100, 250);
+        sp.transform.localScale = Vector3.one * 0.0009f;
+        var bub = Img(sp.transform, "Bubble", 0, 0, 1100, 250, Color.white);
+        var tail = Img(sp.transform, "Tail", 515, 232, 70, 46, Color.white); tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
         tail.rectTransform.SetAsFirstSibling();
-        panel.speechText = Txt(bub.transform, "Text", 30, 18, 840, 154, "", 40, Ink, TextAlignmentOptions.Center);
-        panel.speechText.enableAutoSizing = true; panel.speechText.fontSizeMax = 40; panel.speechText.fontSizeMin = 20;
+        panel.speechText = Txt(bub.transform, "Text", 34, 16, 1032, 218, "", 62, Ink, TextAlignmentOptions.Center);
+        panel.speechText.enableAutoSizing = true; panel.speechText.fontSizeMax = 62; panel.speechText.fontSizeMin = 40;
         panel.speechRoot = sp.gameObject;
         var ga = sp.gameObject.AddComponent<GuideArrow>(); ga.faceCamera = true; ga.bob = 0f;
 
@@ -118,7 +120,12 @@ public static class ClaudeHistoryBuilder
         bg.transform.SetAsLastSibling();
         var head = Img(bg.transform, "Header", 0, 0, W, 104, Blue);
         Txt(head.transform, "Title", 36, 14, 900, 76, "<b>แฟ้มประวัติผู้ป่วย</b>", 52, Color.white, TextAlignmentOptions.Left);
-        p.txtCase = Txt(head.transform, "Case", W - 436, 20, 400, 64, "เคสที่ 1 / 10", 40, Color.white, TextAlignmentOptions.Right);
+        p.txtCase = Txt(head.transform, "Case", W - 676, 20, 380, 64, "เคสที่ 1 / 10", 40, Color.white, TextAlignmentOptions.Right);
+        // size buttons (player can make the folder bigger / smaller)
+        p.btnZoomOut = MakeButton(head.transform, "Btn_ZoomOut", W - 262, 14, 110, 76, Hex("1B5FB8"), Hex("9CCBFF"), out _);
+        Txt(p.btnZoomOut.transform, "Label", 0, 0, 110, 76, "<b>A−</b>", 40, Color.white, TextAlignmentOptions.Center);
+        p.btnZoomIn = MakeButton(head.transform, "Btn_ZoomIn", W - 136, 14, 110, 76, Hex("1B5FB8"), Hex("9CCBFF"), out _);
+        Txt(p.btnZoomIn.transform, "Label", 0, 0, 110, 76, "<b>A+</b>", 46, Color.white, TextAlignmentOptions.Center);
 
         // basic info: 3 items only
         var info = Img(bg.transform, "Info", 24, 120, W - 48, 110, Card);

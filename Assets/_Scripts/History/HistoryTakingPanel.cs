@@ -36,7 +36,13 @@ public class HistoryTakingPanel : MonoBehaviour
     [Header("Patient speech bubble (optional)")]
     public GameObject speechRoot;
     public TextMeshProUGUI speechText;
-    public float speechSeconds = 7f;
+    [Tooltip("Seconds the bubble stays after the answer has been typed out")]
+    public float speechSeconds = 5f;
+    [Tooltip("Typing speed of the patient's answer (characters per second)")]
+    public float typeCharsPerSecond = 16f;
+
+    [Header("Folder size (player can change it)")]
+    public Button btnZoomIn, btnZoomOut;
 
     [Header("After all 6 topics")]
     public GameObject readyBanner;
@@ -69,6 +75,9 @@ public class HistoryTakingPanel : MonoBehaviour
         for (int i = 0; i < topicButtons.Length; i++) { int k = i; topicButtons[i].onClick.AddListener(() => Select(k)); }
         for (int q = 0; q < questionButtons.Length; q++) { int k = q; questionButtons[q].onClick.AddListener(() => Ask(k)); }
         btnSave.onClick.AddListener(SaveTopic);
+        var follow = GetComponent<GazeFollowPanel>();
+        if (btnZoomIn && follow) btnZoomIn.onClick.AddListener(() => { follow.ZoomIn(); Click(); });
+        if (btnZoomOut && follow) btnZoomOut.onClick.AddListener(() => { follow.ZoomOut(); Click(); });
 
         if (speechRoot) speechRoot.SetActive(false);
         if (readyBanner) readyBanner.SetActive(false);
@@ -110,6 +119,8 @@ public class HistoryTakingPanel : MonoBehaviour
     IEnumerator Finish()
     {
         if (readyBanner) readyBanner.SetActive(true);
+        var follow = GetComponent<GazeFollowPanel>();
+        if (follow) follow.follow = false;          // history done: the folder stays put during the exam
         yield return new WaitForSeconds(bannerSeconds);
         if (readyBanner) readyBanner.SetActive(false);
         if (instrumentArrows) instrumentArrows.SetActive(true);
@@ -119,17 +130,36 @@ public class HistoryTakingPanel : MonoBehaviour
     void Say(string text)
     {
         if (!speechRoot || !speechText) return;
-        speechText.text = text;
-        speechRoot.SetActive(true);
         if (speechCo != null) StopCoroutine(speechCo);
-        speechCo = StartCoroutine(HideSpeech());
+        speechRoot.SetActive(true);
+        speechCo = StartCoroutine(TypeSpeech(text));
     }
 
-    IEnumerator HideSpeech()
+    /// <summary>The patient's answer appears letter by letter, like someone talking, then the bubble hides.</summary>
+    IEnumerator TypeSpeech(string text)
     {
+        speechText.text = text;
+        speechText.maxVisibleCharacters = 0;
+        speechText.ForceMeshUpdate();
+        var info = speechText.textInfo;
+        int total = info.characterCount;
+        float step = 1f / Mathf.Max(1f, typeCharsPerSecond);
+        int shown = 0;
+        while (shown < total)
+        {
+            shown++;
+            // Thai vowels / tone marks above or below appear together with their base letter
+            while (shown < total && IsThaiMark(info.characterInfo[shown].character)) shown++;
+            speechText.maxVisibleCharacters = shown;
+            char c = info.characterInfo[shown - 1].character;
+            yield return new WaitForSeconds(c == ' ' ? step * 2f : step);
+        }
+        speechText.maxVisibleCharacters = 99999;
         yield return new WaitForSeconds(speechSeconds);
         if (speechRoot) speechRoot.SetActive(false);
     }
+
+    static bool IsThaiMark(char c) => c == '\u0E31' || (c >= '\u0E34' && c <= '\u0E3A') || (c >= '\u0E47' && c <= '\u0E4E') || (c >= '\uF700' && c <= '\uF71A');
 
     public void Refresh()
     {
