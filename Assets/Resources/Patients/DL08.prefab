@@ -83,6 +83,16 @@ PrefabInstance:
       propertyPath: m_LocalRotation.y
       value: -0.053957656
       objectReference: {fileID: 0}
+    - target: {fileID: 3042260392755736959, guid: 111c25c49b9b040f78302c721b9c2387,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 9a4c46cc06eaed5478b8d823ca809296, type: 2}
+    - target: {fileID: 4696538390936267654, guid: 111c25c49b9b040f78302c721b9c2387,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: a4dcc6ce2b26feb4e8af19adefdac3a9, type: 2}
     - target: {fileID: 4699721666398525523, guid: 111c25c49b9b040f78302c721b9c2387,
         type: 3}
       propertyPath: m_LocalRotation.w
@@ -93,6 +103,11 @@ PrefabInstance:
       propertyPath: m_LocalRotation.y
       value: -0.053957656
       objectReference: {fileID: 0}
+    - target: {fileID: 6686889294625390393, guid: 111c25c49b9b040f78302c721b9c2387,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: af7765e47d7c95945852fea4c22d2410, type: 2}
     - target: {fileID: 6832414686332666465, guid: 111c25c49b9b040f78302c721b9c2387,
         type: 3}
       propertyPath: m_Name
@@ -118,6 +133,11 @@ PrefabInstance:
       propertyPath: m_LocalRotation.y
       value: 0.19963649
       objectReference: {fileID: 0}
+    - target: {fileID: 8981274388873689737, guid: 111c25c49b9b040f78302c721b9c2387,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 76929f179e44d1849ba193c46a5462d6, type: 2}
     m_RemovedComponents:
     - {fileID: 6018214560749242586, guid: 111c25c49b9b040f78302c721b9c2387, type: 3}
     - {fileID: 3855564248833745871, guid: 111c25c49b9b040f78302c721b9c2387, type: 3}
@@ -172,5 +192,32 @@ PrefabInstance:
     - {fileID: 8578648528693163843, guid: 111c25c49b9b040f78302c721b9c2387, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6832414686332666465, guid: 111c25c49b9b040f78302c721b9c2387,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8496105109894608006}
   m_SourcePrefab: {fileID: 100100000, guid: 111c25c49b9b040f78302c721b9c2387, type: 3}
+--- !u!1 &6194381727882199554 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6832414686332666465, guid: 111c25c49b9b040f78302c721b9c2387,
+    type: 3}
+  m_PrefabInstance: {fileID: 803683255241113699}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8496105109894608006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6194381727882199554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d018b660f03515f4686547cf3afe8ee8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientBodyInfo
+  forearmRadius: 0.03978951
+  upperArmRadius: 0.04835718
+  headTopAboveHeadBone: 0.19490278
+  hasLongSleeve: 1
+  rollSeconds: 1.2

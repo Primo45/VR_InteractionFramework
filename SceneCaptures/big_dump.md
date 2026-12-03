@@ -1,0 +1,1216 @@
+# Fix round dump
+
+## Types with Zoom / Height / Crouch / Locomotion in the name
+- CanvasZoomOnClick (Assembly-CSharp)
+- BNG.Climbable (Assembly-CSharp)
+- BNG.ArmSwingLocomotion (Assembly-CSharp)
+- BNG.LocomotionManager (Assembly-CSharp)
+- BNG.PlayerClimbing (Assembly-CSharp)
+- BNG.PlayerRotation (Assembly-CSharp)
+- BNG.PlayerTeleport (Assembly-CSharp)
+- BNG.SmoothLocomotion (Assembly-CSharp)
+- BNG.CalibratePlayerHeight (Assembly-CSharp)
+
+## Patients (clothing meshes; vertices by dominant bone)
+### DL01 (source Assets/CharacterCustomizer/CustomPrefabs/DL 01/DL 01_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Beard_03_LOD0 [M_Hair_Strands_Copy] verts 5215 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_03_LOD1 [M_Hair_Strands_Copy] verts 5338 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_03_LOD2 [M_Hair_Strands_Copy] verts 1007 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_03_LOD3 [M_Hair_Strands_Copy] verts 402 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Hair_Afro_Short_01_LOD0 [M_Afro_Short_01_Base_Copy,M_Hair_Afro2_Copy] verts 20399 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Short_01_LOD1 [M_Afro_Short_01_Base_Copy,M_Hair_Afro2_Copy] verts 10487 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Short_01_LOD2 [M_Afro_Short_01_Base_Copy] verts 770 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Short_01_LOD3 [M_Afro_Short_01_Base_Copy] verts 305 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 305 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD0 [M_TShirt_M_White_Copy] verts 1997 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD1 [M_TShirt_M_White_Copy] verts 1123 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD2 [M_TShirt_M_White_Copy] verts 443 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD3 [M_TShirt_M_White_Copy] verts 246 active True/True  R.up 46 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD0 [M_Cargo_Pants_Copy] verts 3987 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD1 [M_Cargo_Pants_Copy] verts 2017 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD2 [M_Cargo_Pants_Copy] verts 655 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD3 [M_Cargo_Pants_Copy] verts 291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD4 [M_Cargo_Pants_Copy] verts 162 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD0 [M_Boots_Copy] verts 2818 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD1 [M_Boots_Copy] verts 1460 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD2 [M_Boots_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD3 [M_Boots_Copy] verts 209 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glass_Copy,M_Glasses_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glass_Copy,M_Glasses_Copy] verts 1547 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glass_Copy,M_Glasses_Copy] verts 533 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glass_Copy,M_Glasses_Copy] verts 257 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL02 (source Assets/CharacterCustomizer/CustomPrefabs/DL 01/DL 02/DL 02_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Bob_01_LOD0 [M_Hair_Long_Copy] verts 3555 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD1 [M_Hair_Long_Copy] verts 1770 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD2 [M_Hair_Long_Copy] verts 1060 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD3 [M_Hair_Long_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD0 [M_High_Heels_Copy] verts 2084 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD1 [M_High_Heels_Copy] verts 1169 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD2 [M_High_Heels_Copy] verts 427 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD3 [M_High_Heels_Copy] verts 204 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD0 [M_TShirt_F_Copy] verts 2161 active True/True  R.up 4 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD1 [M_TShirt_F_Copy] verts 1131 active True/True  R.up 2 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD2 [M_TShirt_F_Copy] verts 393 active True/True  R.up 2 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD3 [M_TShirt_F_Copy] verts 187 active True/True  R.up 35 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL03 (source Assets/CharacterCustomizer/CustomPrefabs/DL 03/DL 03_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_02_LOD0 [M_Side_Part_02_Base_Copy,M_Hair_Short_Copy] verts 3107 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD1 [M_Hair_Short_Copy,M_Side_Part_02_Base_Copy] verts 2076 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD2 [M_Side_Part_02_Base_Copy] verts 315 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD3 [M_Side_Part_02_Base_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Casual_Shirt_LOD0 [M_Casual_Shirt_Copy] verts 3884 active True/True  R.up 3 R.low 68 R.hand 0 L.low 43 blendshapes 0 readable False
+- Casual_Shirt_LOD1 [M_Casual_Shirt_Copy] verts 2134 active True/True  R.up 2 R.low 46 R.hand 0 L.low 18 blendshapes 0 readable False
+- Casual_Shirt_LOD2 [M_Casual_Shirt_Copy] verts 796 active True/True  R.up 0 R.low 15 R.hand 0 L.low 5 blendshapes 0 readable False
+- Casual_Shirt_LOD3 [M_Casual_Shirt_Copy] verts 385 active True/True  R.up 29 R.low 11 R.hand 0 L.low 17 blendshapes 0 readable False
+- Cargo_Pants_01_LOD0 [M_Cargo_Pants_Copy] verts 3987 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD1 [M_Cargo_Pants_Copy] verts 2017 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD2 [M_Cargo_Pants_Copy] verts 655 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD3 [M_Cargo_Pants_Copy] verts 291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD4 [M_Cargo_Pants_Copy] verts 162 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1317 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 479 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 224 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL04 (source Assets/CharacterCustomizer/CustomPrefabs/DL 04/DL 04_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Bob_01_LOD0 [M_Hair_Long_Copy] verts 3555 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD1 [M_Hair_Long_Copy] verts 1770 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD2 [M_Hair_Long_Copy] verts 1060 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD3 [M_Hair_Long_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD0 [M_Sleeveless_01_Copy] verts 2189 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD1 [M_Sleeveless_01_Copy] verts 1196 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD2 [M_Sleeveless_01_Copy] verts 464 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD3 [M_Sleeveless_01_Copy] verts 233 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1378 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 254 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL05 (source Assets/CharacterCustomizer/CustomPrefabs/DL 05/DL 05_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_02_LOD0 [M_Side_Part_02_Base_Copy,M_Hair_Short_Copy] verts 3107 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD1 [M_Hair_Short_Copy,M_Side_Part_02_Base_Copy] verts 2076 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD2 [M_Side_Part_02_Base_Copy] verts 315 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD3 [M_Side_Part_02_Base_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Casual_Shirt_LOD0 [M_Casual_Shirt_Copy] verts 3884 active True/True  R.up 3 R.low 68 R.hand 0 L.low 43 blendshapes 0 readable False
+- Casual_Shirt_LOD1 [M_Casual_Shirt_Copy] verts 2134 active True/True  R.up 2 R.low 46 R.hand 0 L.low 18 blendshapes 0 readable False
+- Casual_Shirt_LOD2 [M_Casual_Shirt_Copy] verts 796 active True/True  R.up 0 R.low 15 R.hand 0 L.low 5 blendshapes 0 readable False
+- Casual_Shirt_LOD3 [M_Casual_Shirt_Copy] verts 385 active True/True  R.up 29 R.low 11 R.hand 0 L.low 17 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_01_M_Gray_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_01_M_Gray_Copy] verts 1704 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_01_M_Gray_Copy] verts 553 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_01_M_Gray_Copy] verts 252 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_M_Copy] verts 3444 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_M_Copy] verts 1917 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_M_Copy] verts 788 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_M_Copy] verts 406 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL06 (source Assets/CharacterCustomizer/CustomPrefabs/DL 06/DL 06_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_F_01_LOD0 [M_Hair_Long_Copy] verts 4165 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD1 [M_Hair_Long_Copy] verts 1761 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD2 [M_Hair_Long_Copy] verts 1559 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD3 [M_Hair_Long_Copy] verts 501 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 501 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD0 [M_Jeans_01_M_Gray_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD1 [M_Jeans_01_M_Gray_Copy] verts 1699 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD2 [M_Jeans_01_M_Gray_Copy] verts 546 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD3 [M_Jeans_01_M_Gray_Copy] verts 245 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD0 [M_Sleeveless_01_Copy] verts 2189 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD1 [M_Sleeveless_01_Copy] verts 1196 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD2 [M_Sleeveless_01_Copy] verts 464 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD3 [M_Sleeveless_01_Copy] verts 233 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_F_Copy] verts 3148 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_F_Copy] verts 1849 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_F_Copy] verts 789 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_F_Copy] verts 384 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL07 (source Assets/CharacterCustomizer/CustomPrefabs/DL 07/DL 07_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Beard_01_LOD0 [M_Hair_Strands_Copy] verts 5405 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_01_LOD1 [M_Hair_Strands_Copy] verts 5732 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_01_LOD2 [M_Hair_Strands_Copy] verts 1550 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_01_LOD3 [M_Hair_Strands_Copy] verts 619 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1375 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 515 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD0 [M_Shorts_Copy] verts 1958 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD1 [M_Shorts_Copy] verts 1091 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD2 [M_Shorts_Copy] verts 404 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD3 [M_Shorts_Copy] verts 213 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jacket_01_LOD0 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 4687 active True/True  R.up 0 R.low 49 R.hand 112 L.low 45 blendshapes 0 readable False
+- Jacket_01_LOD1 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 2501 active True/True  R.up 0 R.low 34 R.hand 65 L.low 26 blendshapes 0 readable False
+- Jacket_01_LOD2 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 911 active True/True  R.up 0 R.low 6 R.hand 23 L.low 8 blendshapes 0 readable False
+- Jacket_01_LOD3 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 440 active True/True  R.up 21 R.low 18 R.hand 12 L.low 16 blendshapes 0 readable False
+- Jacket_01_LOD4 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 241 active True/True  R.up 13 R.low 6 R.hand 3 L.low 3 blendshapes 0 readable False
+### DL08 (source Assets/CharacterCustomizer/CustomPrefabs/DL 08/DL 08_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Bob_01_LOD0 [M_Hair_Long_Copy] verts 3555 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD1 [M_Hair_Long_Copy] verts 1770 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD2 [M_Hair_Long_Copy] verts 1060 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD3 [M_Hair_Long_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Vest_01_LOD0 [M_Vest_Copy,M_Turtleneck_Copy] verts 4792 active True/True  R.up 0 R.low 12 R.hand 60 L.low 17 blendshapes 0 readable False
+- Vest_01_LOD1 [M_Vest_Copy,M_Turtleneck_Copy] verts 2567 active True/True  R.up 0 R.low 5 R.hand 46 L.low 13 blendshapes 0 readable False
+- Vest_01_LOD2 [M_Vest_Copy,M_Turtleneck_Copy] verts 897 active True/True  R.up 0 R.low 2 R.hand 16 L.low 6 blendshapes 0 readable False
+- Vest_01_LOD3 [M_Vest_Copy,M_Turtleneck_Copy] verts 427 active True/True  R.up 19 R.low 13 R.hand 9 L.low 17 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD0 [M_Jeans_01_M_Gray_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD1 [M_Jeans_01_M_Gray_Copy] verts 1699 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD2 [M_Jeans_01_M_Gray_Copy] verts 546 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD3 [M_Jeans_01_M_Gray_Copy] verts 245 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1318 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 469 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 223 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL09 (source Assets/CharacterCustomizer/CustomPrefabs/DL 09/DL 09_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_01_LOD0 [M_Side_Part_01_Base_Copy,M_Hair_Short_Copy] verts 3422 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD1 [M_Hair_Short_Copy,M_Side_Part_01_Base_Copy] verts 2177 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD2 [M_Side_Part_01_Base_Copy] verts 340 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD3 [M_Side_Part_01_Base_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Casual_Shirt_LOD0 [M_Casual_Shirt_Copy] verts 3884 active True/True  R.up 3 R.low 68 R.hand 0 L.low 43 blendshapes 0 readable False
+- Casual_Shirt_LOD1 [M_Casual_Shirt_Copy] verts 2134 active True/True  R.up 2 R.low 46 R.hand 0 L.low 18 blendshapes 0 readable False
+- Casual_Shirt_LOD2 [M_Casual_Shirt_Copy] verts 796 active True/True  R.up 0 R.low 15 R.hand 0 L.low 5 blendshapes 0 readable False
+- Casual_Shirt_LOD3 [M_Casual_Shirt_Copy] verts 385 active True/True  R.up 29 R.low 11 R.hand 0 L.low 17 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_01_M_Blue_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_01_M_Blue_Copy] verts 1704 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_01_M_Blue_Copy] verts 553 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_01_M_Blue_Copy] verts 252 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1317 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 479 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 224 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### DL10 (source Assets/CharacterCustomizer/CustomPrefabs/DL10/DL10_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_M_01_LOD0 [M_Hair_Long_Copy] verts 4616 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD1 [M_Hair_Long_Copy] verts 2314 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD2 [M_Hair_Long_Copy] verts 1136 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD3 [M_Hair_Long_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD0 [M_Polo_Shirt_01_White_Copy] verts 3517 active True/True  R.up 1 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD1 [M_Polo_Shirt_01_White_Copy] verts 1861 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD2 [M_Polo_Shirt_01_White_Copy] verts 658 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD3 [M_Polo_Shirt_01_White_Copy] verts 325 active True/True  R.up 50 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD4 [M_Polo_Shirt_01_White_Copy] verts 175 active True/True  R.up 26 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Beard_04_LOD0 [M_Hair_Strands_Copy] verts 1784 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_04_LOD1 [M_Hair_Strands_Copy] verts 1747 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_04_LOD2 [M_Hair_Strands_Copy] verts 462 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_04_LOD3 [M_Hair_Strands_Copy] verts 208 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Jeans_01_LOD0 [M_Jeans_01_M_Blue_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_01_M_Blue_Copy] verts 1704 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_01_M_Blue_Copy] verts 553 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_01_M_Blue_Copy] verts 252 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD0 [M_Boots_Copy] verts 2818 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD1 [M_Boots_Copy] verts 1460 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD2 [M_Boots_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD3 [M_Boots_Copy] verts 209 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 1547 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 533 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 257 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT01 (source Assets/CharacterCustomizer/CustomPrefabs/HT01/HT01_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Jacket_01_LOD0 [M_Suit_Jacket_Copy,M_Shirt_Copy] verts 4788 active True/True  R.up 13 R.low 24 R.hand 71 L.low 19 blendshapes 0 readable False
+- Suit_Jacket_01_LOD1 [M_Suit_Jacket_Copy,M_Shirt_Copy] verts 2642 active True/True  R.up 11 R.low 4 R.hand 59 L.low 4 blendshapes 0 readable False
+- Suit_Jacket_01_LOD2 [M_Suit_Jacket_Copy,M_Shirt_Copy] verts 971 active True/True  R.up 4 R.low 1 R.hand 42 L.low 2 blendshapes 0 readable False
+- Suit_Jacket_01_LOD3 [M_Suit_Jacket_Copy,M_Shirt_Copy] verts 458 active True/True  R.up 20 R.low 33 R.hand 11 L.low 31 blendshapes 0 readable False
+- Boots_01_LOD0 [M_Boots_Copy] verts 2818 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD1 [M_Boots_Copy] verts 1460 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD2 [M_Boots_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD3 [M_Boots_Copy] verts 209 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_01_LOD0 [M_Side_Part_01_Base_Copy,M_Hair_Short_Copy] verts 3422 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD1 [M_Hair_Short_Copy,M_Side_Part_01_Base_Copy] verts 2177 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD2 [M_Side_Part_01_Base_Copy] verts 340 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD3 [M_Side_Part_01_Base_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD0 [M_Suit_Pants_Copy] verts 2790 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD1 [M_Suit_Pants_Copy] verts 1454 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD2 [M_Suit_Pants_Copy] verts 477 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD3 [M_Suit_Pants_Copy] verts 233 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT02 (source Assets/CharacterCustomizer/CustomPrefabs/HT02/HT02_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Bob_02_LOD0 [M_Hair_Long_Copy] verts 3684 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_02_LOD1 [M_Hair_Long_Copy] verts 1738 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_02_LOD2 [M_Hair_Long_Copy] verts 954 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_02_LOD3 [M_Hair_Long_Copy] verts 298 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 298 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_Black_Copy] verts 2395 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_Black_Copy] verts 1248 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_Black_Copy] verts 431 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_Black_Copy] verts 196 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Vest_01_LOD0 [M_Vest_Copy,M_Turtleneck_Copy] verts 4792 active True/True  R.up 0 R.low 12 R.hand 60 L.low 17 blendshapes 0 readable False
+- Vest_01_LOD1 [M_Vest_Copy,M_Turtleneck_Copy] verts 2567 active True/True  R.up 0 R.low 5 R.hand 46 L.low 13 blendshapes 0 readable False
+- Vest_01_LOD2 [M_Vest_Copy,M_Turtleneck_Copy] verts 897 active True/True  R.up 0 R.low 2 R.hand 16 L.low 6 blendshapes 0 readable False
+- Vest_01_LOD3 [M_Vest_Copy,M_Turtleneck_Copy] verts 427 active True/True  R.up 19 R.low 13 R.hand 9 L.low 17 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1318 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 469 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 223 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glasses_Copy,M_Glass_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glasses_Copy,M_Glass_Copy] verts 1549 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glasses_Copy,M_Glass_Copy] verts 537 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glasses_Copy,M_Glass_Copy] verts 262 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT03 (source Assets/CharacterCustomizer/CustomPrefabs/HT03/HT03_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Afro_Short_01_LOD0 [M_Afro_Short_01_Base_Copy,M_Hair_Afro2_Copy] verts 20399 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Short_01_LOD1 [M_Afro_Short_01_Base_Copy,M_Hair_Afro2_Copy] verts 10487 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Short_01_LOD2 [M_Afro_Short_01_Base_Copy] verts 770 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Short_01_LOD3 [M_Afro_Short_01_Base_Copy] verts 305 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 305 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD0 [M_Polo_Shirt_01_White_Copy] verts 3517 active True/True  R.up 1 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD1 [M_Polo_Shirt_01_White_Copy] verts 1861 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD2 [M_Polo_Shirt_01_White_Copy] verts 658 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD3 [M_Polo_Shirt_01_White_Copy] verts 325 active True/True  R.up 50 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD4 [M_Polo_Shirt_01_White_Copy] verts 175 active True/True  R.up 26 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_01_M_Gray_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_01_M_Gray_Copy] verts 1704 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_01_M_Gray_Copy] verts 553 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_01_M_Gray_Copy] verts 252 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1375 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 515 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT04 (source Assets/CharacterCustomizer/CustomPrefabs/HT04/HT04_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Ponytail_01_LOD0 [M_Hair_Long_Copy,M_Hair_Tie_Copy] verts 4596 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Ponytail_01_LOD1 [M_Hair_Tie_Copy,M_Hair_Long_Copy] verts 2713 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Ponytail_01_LOD2 [M_Hair_Long_Copy] verts 972 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Ponytail_01_LOD3 [M_Hair_Long_Copy] verts 372 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 372 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_Blue_Copy] verts 2395 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_Blue_Copy] verts 1248 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_Blue_Copy] verts 431 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_Blue_Copy] verts 196 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_F_Copy] verts 3148 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_F_Copy] verts 1849 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_F_Copy] verts 789 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_F_Copy] verts 384 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD0 [M_TShirt_F_Copy] verts 2161 active True/True  R.up 4 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD1 [M_TShirt_F_Copy] verts 1131 active True/True  R.up 2 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD2 [M_TShirt_F_Copy] verts 393 active True/True  R.up 2 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD3 [M_TShirt_F_Copy] verts 187 active True/True  R.up 35 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT05 (source Assets/CharacterCustomizer/CustomPrefabs/HT05/HT05_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_02_LOD0 [M_Side_Part_02_Base_Copy,M_Hair_Short_Copy] verts 3107 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD1 [M_Hair_Short_Copy,M_Side_Part_02_Base_Copy] verts 2076 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD2 [M_Side_Part_02_Base_Copy] verts 315 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD3 [M_Side_Part_02_Base_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD0 [M_Polo_Shirt_01_White_Copy] verts 3517 active True/True  R.up 1 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD1 [M_Polo_Shirt_01_White_Copy] verts 1861 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD2 [M_Polo_Shirt_01_White_Copy] verts 658 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD3 [M_Polo_Shirt_01_White_Copy] verts 325 active True/True  R.up 50 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Polo_Shirt_01_LOD4 [M_Polo_Shirt_01_White_Copy] verts 175 active True/True  R.up 26 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD0 [M_Shorts_Copy] verts 1958 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD1 [M_Shorts_Copy] verts 1091 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD2 [M_Shorts_Copy] verts 404 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD3 [M_Shorts_Copy] verts 213 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_M_Copy] verts 3444 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_M_Copy] verts 1917 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_M_Copy] verts 788 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_M_Copy] verts 406 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT06 (source Assets/CharacterCustomizer/CustomPrefabs/HT06/HT06_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_M_01_LOD0 [M_Hair_Long_Copy] verts 4616 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD1 [M_Hair_Long_Copy] verts 2314 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD2 [M_Hair_Long_Copy] verts 1136 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD3 [M_Hair_Long_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD0 [M_Sleeveless_01_Copy] verts 2189 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD1 [M_Sleeveless_01_Copy] verts 1196 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD2 [M_Sleeveless_01_Copy] verts 464 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sleeveless_Shirt_01_LOD3 [M_Sleeveless_01_Copy] verts 233 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_F_Copy] verts 3148 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_F_Copy] verts 1849 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_F_Copy] verts 789 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_F_Copy] verts 384 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT07 (source Assets/CharacterCustomizer/CustomPrefabs/HT07/HT07_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_01_LOD0 [M_Side_Part_01_Base_Copy,M_Hair_Short_Copy] verts 3422 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD1 [M_Hair_Short_Copy,M_Side_Part_01_Base_Copy] verts 2177 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD2 [M_Side_Part_01_Base_Copy] verts 340 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD3 [M_Side_Part_01_Base_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jacket_01_LOD0 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 4687 active True/True  R.up 0 R.low 49 R.hand 112 L.low 45 blendshapes 0 readable False
+- Jacket_01_LOD1 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 2501 active True/True  R.up 0 R.low 34 R.hand 65 L.low 26 blendshapes 0 readable False
+- Jacket_01_LOD2 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 911 active True/True  R.up 0 R.low 6 R.hand 23 L.low 8 blendshapes 0 readable False
+- Jacket_01_LOD3 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 440 active True/True  R.up 21 R.low 18 R.hand 12 L.low 16 blendshapes 0 readable False
+- Jacket_01_LOD4 [M_Jacket_Copy,M_TShirt_M_White_Copy] verts 241 active True/True  R.up 13 R.low 6 R.hand 3 L.low 3 blendshapes 0 readable False
+- Cargo_Pants_01_LOD0 [M_Cargo_Pants_Copy] verts 3987 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD1 [M_Cargo_Pants_Copy] verts 2017 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD2 [M_Cargo_Pants_Copy] verts 655 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD3 [M_Cargo_Pants_Copy] verts 291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD4 [M_Cargo_Pants_Copy] verts 162 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glass_Copy,M_Glasses_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glass_Copy,M_Glasses_Copy] verts 1547 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glass_Copy,M_Glasses_Copy] verts 533 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glass_Copy,M_Glasses_Copy] verts 257 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1375 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 515 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT08 (source Assets/CharacterCustomizer/CustomPrefabs/HT08/HT08_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Bob_01_LOD0 [M_Hair_Long_Copy] verts 3555 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD1 [M_Hair_Long_Copy] verts 1770 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD2 [M_Hair_Long_Copy] verts 1060 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Bob_01_LOD3 [M_Hair_Long_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Denim_Jacket_01_LOD0 [M_Denim_Jacket_Blue_Copy,M_TShirt_F_Copy] verts 4598 active True/True  R.up 6 R.low 28 R.hand 77 L.low 24 blendshapes 0 readable False
+- Denim_Jacket_01_LOD1 [M_Denim_Jacket_Blue_Copy,M_TShirt_F_Copy] verts 2444 active True/True  R.up 4 R.low 10 R.hand 59 L.low 11 blendshapes 0 readable False
+- Denim_Jacket_01_LOD2 [M_Denim_Jacket_Blue_Copy,M_TShirt_F_Copy] verts 814 active True/True  R.up 2 R.low 3 R.hand 23 L.low 4 blendshapes 0 readable False
+- Denim_Jacket_01_LOD3 [M_Denim_Jacket_Blue_Copy,M_TShirt_F_Copy] verts 398 active True/True  R.up 25 R.low 10 R.hand 20 L.low 17 blendshapes 0 readable False
+- Denim_Jacket_01_LOD4 [M_Denim_Jacket_Blue_Copy,M_TShirt_F_Copy] verts 233 active True/True  R.up 19 R.low 2 R.hand 12 L.low 4 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_Black_Copy] verts 2395 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_Black_Copy] verts 1248 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_Black_Copy] verts 431 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_Black_Copy] verts 196 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD0 [M_High_Heels_Copy] verts 2084 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD1 [M_High_Heels_Copy] verts 1169 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD2 [M_High_Heels_Copy] verts 427 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD3 [M_High_Heels_Copy] verts 204 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glasses_Copy,M_Glass_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glasses_Copy,M_Glass_Copy] verts 1549 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glasses_Copy,M_Glass_Copy] verts 537 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glasses_Copy,M_Glass_Copy] verts 262 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT09 (source Assets/CharacterCustomizer/CustomPrefabs/HT09/HT09_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_01_LOD0 [M_Side_Part_01_Base_Copy,M_Hair_Short_Copy] verts 3422 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD1 [M_Hair_Short_Copy,M_Side_Part_01_Base_Copy] verts 2177 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD2 [M_Side_Part_01_Base_Copy] verts 340 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD3 [M_Side_Part_01_Base_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glasses_Copy,M_Glass_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glasses_Copy,M_Glass_Copy] verts 1549 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glasses_Copy,M_Glass_Copy] verts 537 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glasses_Copy,M_Glass_Copy] verts 262 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shirt_01_LOD0 [M_Shirt_F_Copy] verts 3608 active True/True  R.up 6 R.low 92 R.hand 0 L.low 106 blendshapes 0 readable False
+- Shirt_01_LOD1 [M_Shirt_F_Copy] verts 1967 active True/True  R.up 6 R.low 60 R.hand 0 L.low 55 blendshapes 0 readable False
+- Shirt_01_LOD2 [M_Shirt_F_Copy] verts 707 active True/True  R.up 4 R.low 25 R.hand 0 L.low 28 blendshapes 0 readable False
+- Shirt_01_LOD3 [M_Shirt_F_Copy] verts 369 active True/True  R.up 34 R.low 18 R.hand 0 L.low 11 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD0 [M_Jeans_01_M_Gray_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD1 [M_Jeans_01_M_Gray_Copy] verts 1699 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD2 [M_Jeans_01_M_Gray_Copy] verts 546 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD3 [M_Jeans_01_M_Gray_Copy] verts 245 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD0 [M_High_Heels_Copy] verts 2084 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD1 [M_High_Heels_Copy] verts 1169 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD2 [M_High_Heels_Copy] verts 427 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- High_Heels_01_LOD3 [M_High_Heels_Copy] verts 204 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### HT10 (source Assets/CharacterCustomizer/CustomPrefabs/HT10/HT10_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD0 [M_TShirt_M_White_Copy] verts 1997 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD1 [M_TShirt_M_White_Copy] verts 1123 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD2 [M_TShirt_M_White_Copy] verts 443 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD3 [M_TShirt_M_White_Copy] verts 246 active True/True  R.up 46 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD0 [M_Shorts_Copy] verts 1958 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD1 [M_Shorts_Copy] verts 1091 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD2 [M_Shorts_Copy] verts 404 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD3 [M_Shorts_Copy] verts 213 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_M_Copy] verts 3444 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_M_Copy] verts 1917 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_M_Copy] verts 788 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_M_Copy] verts 406 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 1547 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 533 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 257 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P01 (source Assets/CharacterCustomizer/CustomPrefabs/P01/P01_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Afro_Curl_01_LOD0 [M_Hair_Afro_Copy] verts 24320 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Curl_01_LOD1 [M_Hair_Afro_Copy] verts 15200 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Curl_01_LOD2 [M_Hair_Afro_Copy] verts 6082 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Afro_Curl_01_LOD3 [M_Hair_Afro_Copy] verts 1280 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Shadow [M_ShadowCaster_Copy] verts 1280 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hoodie_01_LOD0 [M_Hoodie_01_M_Copy] verts 6027 active True/True  R.up 4 R.low 37 R.hand 182 L.low 38 blendshapes 0 readable False
+- Hoodie_01_LOD1 [M_Hoodie_01_M_Copy] verts 3190 active True/True  R.up 3 R.low 18 R.hand 108 L.low 21 blendshapes 0 readable False
+- Hoodie_01_LOD2 [M_Hoodie_01_M_Copy] verts 1102 active True/True  R.up 0 R.low 4 R.hand 34 L.low 5 blendshapes 0 readable False
+- Hoodie_01_LOD3 [M_Hoodie_01_M_Copy] verts 512 active True/True  R.up 23 R.low 22 R.hand 21 L.low 22 blendshapes 0 readable False
+- Hoodie_01_LOD4 [M_Hoodie_01_M_Copy] verts 298 active True/True  R.up 12 R.low 16 R.hand 13 L.low 15 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD0 [M_Shorts_Copy] verts 1958 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD1 [M_Shorts_Copy] verts 1091 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD2 [M_Shorts_Copy] verts 404 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Swimming_Trunks_01_LOD3 [M_Shorts_Copy] verts 213 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1317 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 479 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 224 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P02 (source Assets/CharacterCustomizer/CustomPrefabs/P02/P02_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_M_01_LOD0 [M_Hair_Long_Copy] verts 4616 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD1 [M_Hair_Long_Copy] verts 2314 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD2 [M_Hair_Long_Copy] verts 1136 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD3 [M_Hair_Long_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hoodie_01_LOD0 [M_Hoodie_01_M_Copy] verts 6027 active True/True  R.up 3 R.low 41 R.hand 138 L.low 46 blendshapes 0 readable False
+- Hoodie_01_LOD1 [M_Hoodie_01_M_Copy] verts 3189 active True/True  R.up 2 R.low 23 R.hand 98 L.low 24 blendshapes 0 readable False
+- Hoodie_01_LOD2 [M_Hoodie_01_M_Copy] verts 1123 active True/True  R.up 1 R.low 7 R.hand 35 L.low 9 blendshapes 0 readable False
+- Hoodie_01_LOD3 [M_Hoodie_01_M_Copy] verts 505 active True/True  R.up 30 R.low 20 R.hand 19 L.low 23 blendshapes 0 readable False
+- Hoodie_01_LOD4 [M_Hoodie_01_M_Copy] verts 303 active True/True  R.up 14 R.low 14 R.hand 9 L.low 16 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1378 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 254 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P03 (source Assets/CharacterCustomizer/CustomPrefabs/P03/P03_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_01_LOD0 [M_Side_Part_01_Base_Copy,M_Hair_Short_Copy] verts 3422 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD1 [M_Hair_Short_Copy,M_Side_Part_01_Base_Copy] verts 2177 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD2 [M_Side_Part_01_Base_Copy] verts 340 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD3 [M_Side_Part_01_Base_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Casual_Shirt_LOD0 [M_Casual_Shirt_Copy] verts 3884 active True/True  R.up 3 R.low 68 R.hand 0 L.low 43 blendshapes 0 readable False
+- Casual_Shirt_LOD1 [M_Casual_Shirt_Copy] verts 2134 active True/True  R.up 2 R.low 46 R.hand 0 L.low 18 blendshapes 0 readable False
+- Casual_Shirt_LOD2 [M_Casual_Shirt_Copy] verts 796 active True/True  R.up 0 R.low 15 R.hand 0 L.low 5 blendshapes 0 readable False
+- Casual_Shirt_LOD3 [M_Casual_Shirt_Copy] verts 385 active True/True  R.up 29 R.low 11 R.hand 0 L.low 17 blendshapes 0 readable False
+- Jeans_01_LOD0 [M_Jeans_01_M_Gray_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD1 [M_Jeans_01_M_Gray_Copy] verts 1704 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD2 [M_Jeans_01_M_Gray_Copy] verts 553 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_01_LOD3 [M_Jeans_01_M_Gray_Copy] verts 252 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1317 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 479 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 224 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P04 (source Assets/CharacterCustomizer/CustomPrefabs/P04/P04_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_F_01_LOD0 [M_Hair_Long_Copy] verts 4165 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD1 [M_Hair_Long_Copy] verts 1761 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD2 [M_Hair_Long_Copy] verts 1559 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD3 [M_Hair_Long_Copy] verts 501 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 501 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shirt_01_LOD0 [M_Shirt_F_Copy] verts 3608 active True/True  R.up 6 R.low 92 R.hand 0 L.low 106 blendshapes 0 readable False
+- Shirt_01_LOD1 [M_Shirt_F_Copy] verts 1967 active True/True  R.up 6 R.low 60 R.hand 0 L.low 55 blendshapes 0 readable False
+- Shirt_01_LOD2 [M_Shirt_F_Copy] verts 707 active True/True  R.up 4 R.low 25 R.hand 0 L.low 28 blendshapes 0 readable False
+- Shirt_01_LOD3 [M_Shirt_F_Copy] verts 369 active True/True  R.up 34 R.low 18 R.hand 0 L.low 11 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1318 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 469 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 223 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P05 (source Assets/CharacterCustomizer/CustomPrefabs/P05/P05_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Beard_03_LOD0 [M_Hair_Strands_Copy] verts 5215 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_03_LOD1 [M_Hair_Strands_Copy] verts 5338 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_03_LOD2 [M_Hair_Strands_Copy] verts 1007 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Beard_03_LOD3 [M_Hair_Strands_Copy] verts 402 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 25 readable False
+- Tank_Top_01_LOD0 [M_Tank_Top_Copy] verts 3053 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Tank_Top_01_LOD1 [M_Tank_Top_Copy] verts 1626 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Tank_Top_01_LOD2 [M_Tank_Top_Copy] verts 535 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Tank_Top_01_LOD3 [M_Tank_Top_Copy] verts 268 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD0 [M_Cargo_Pants_Copy] verts 3987 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD1 [M_Cargo_Pants_Copy] verts 2017 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD2 [M_Cargo_Pants_Copy] verts 655 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD3 [M_Cargo_Pants_Copy] verts 291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Cargo_Pants_01_LOD4 [M_Cargo_Pants_Copy] verts 162 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 1547 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 533 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glass_Dark_Copy,M_Glasses_Copy] verts 257 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_M_Copy] verts 3444 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_M_Copy] verts 1917 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_M_Copy] verts 788 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_M_Copy] verts 406 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P06 (source Assets/CharacterCustomizer/CustomPrefabs/P06/P06_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_F_01_LOD0 [M_Hair_Long_Copy] verts 4165 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD1 [M_Hair_Long_Copy] verts 1761 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD2 [M_Hair_Long_Copy] verts 1559 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_F_01_LOD3 [M_Hair_Long_Copy] verts 501 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 501 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD0 [M_TShirt_F_Copy] verts 2161 active True/True  R.up 4 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD1 [M_TShirt_F_Copy] verts 1131 active True/True  R.up 2 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD2 [M_TShirt_F_Copy] verts 393 active True/True  R.up 2 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- TShirt_01_LOD3 [M_TShirt_F_Copy] verts 187 active True/True  R.up 35 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD0 [M_Jeans_01_M_Blue_Copy] verts 3330 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD1 [M_Jeans_01_M_Blue_Copy] verts 1699 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD2 [M_Jeans_01_M_Blue_Copy] verts 546 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jeans_Baggy_01_LOD3 [M_Jeans_01_M_Blue_Copy] verts 245 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD0 [M_Sandals_F_Copy] verts 3148 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD1 [M_Sandals_F_Copy] verts 1849 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD2 [M_Sandals_F_Copy] verts 789 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sandals_01_LOD3 [M_Sandals_F_Copy] verts 384 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P07 (source Assets/CharacterCustomizer/CustomPrefabs/P07/P07_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Short_01_LOD0 [M_Hair_Long_Copy] verts 3599 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Short_01_LOD1 [M_Hair_Long_Copy] verts 2173 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Short_01_LOD2 [M_Hair_Long_Copy] verts 1030 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Short_01_LOD3 [M_Hair_Long_Copy] verts 401 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 401 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Crop_Top_01_LOD0 [M_Crop_Top_01_Copy] verts 2805 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Crop_Top_01_LOD1 [M_Crop_Top_01_Copy] verts 1456 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Crop_Top_01_LOD2 [M_Crop_Top_01_Copy] verts 503 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Crop_Top_01_LOD3 [M_Crop_Top_01_Copy] verts 266 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1378 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 254 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glasses_Copy,M_Glass_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glasses_Copy,M_Glass_Copy] verts 1549 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glasses_Copy,M_Glass_Copy] verts 537 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glasses_Copy,M_Glass_Copy] verts 262 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P08 (source Assets/CharacterCustomizer/CustomPrefabs/P08/P08_Prefab.prefab)
+- CC_Body_Male_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 0 R.low 26 R.hand 58 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Male_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 15 readable False
+- CC_Body_Male_LOD1 [M_CC_Body_Copy] verts 4974 active True/True  R.up 0 R.low 26 R.hand 54 L.low 26 blendshapes 0 readable False
+- CC_Head_Male_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3667 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD2 [M_CC_Body_Copy] verts 2688 active True/True  R.up 0 R.low 17 R.hand 40 L.low 17 blendshapes 0 readable False
+- CC_Head_Male_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 1936 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Male_LOD3 [M_CC_Body_Copy] verts 824 active True/True  R.up 25 R.low 15 R.hand 132 L.low 15 blendshapes 0 readable False
+- CC_Head_Male_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 396 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_02_LOD0 [M_Side_Part_02_Base_Copy,M_Hair_Short_Copy] verts 3107 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD1 [M_Hair_Short_Copy,M_Side_Part_02_Base_Copy] verts 2076 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD2 [M_Side_Part_02_Base_Copy] verts 315 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_02_LOD3 [M_Side_Part_02_Base_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 220 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Casual_Shirt_LOD0 [M_Casual_Shirt_Copy] verts 3884 active True/True  R.up 3 R.low 68 R.hand 0 L.low 43 blendshapes 0 readable False
+- Casual_Shirt_LOD1 [M_Casual_Shirt_Copy] verts 2134 active True/True  R.up 2 R.low 46 R.hand 0 L.low 18 blendshapes 0 readable False
+- Casual_Shirt_LOD2 [M_Casual_Shirt_Copy] verts 796 active True/True  R.up 0 R.low 15 R.hand 0 L.low 5 blendshapes 0 readable False
+- Casual_Shirt_LOD3 [M_Casual_Shirt_Copy] verts 385 active True/True  R.up 29 R.low 11 R.hand 0 L.low 17 blendshapes 0 readable False
+- Glasses_Aviator_LOD0 [M_Glasses_Aviator_Copy,M_Glass_Dark_Copy] verts 2830 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_Aviator_LOD1 [M_Glasses_Aviator_Copy,M_Glass_Dark_Copy] verts 1490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_Aviator_LOD2 [M_Glasses_Aviator_Copy,M_Glass_Dark_Copy] verts 513 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_Aviator_LOD3 [M_Glasses_Aviator_Copy,M_Glass_Dark_Copy] verts 246 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD0 [M_Boots_Copy] verts 2818 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD1 [M_Boots_Copy] verts 1460 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD2 [M_Boots_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Boots_01_LOD3 [M_Boots_Copy] verts 209 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD0 [M_Suit_Pants_Copy] verts 2790 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD1 [M_Suit_Pants_Copy] verts 1454 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD2 [M_Suit_Pants_Copy] verts 477 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Suit_Pants_01_LOD3 [M_Suit_Pants_Copy] verts 233 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+### P09 (source Assets/CharacterCustomizer/CustomPrefabs/P09/P09_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Side_Part_01_LOD0 [M_Side_Part_01_Base_Copy,M_Hair_Short_Copy] verts 3422 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD1 [M_Hair_Short_Copy,M_Side_Part_01_Base_Copy] verts 2177 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD2 [M_Side_Part_01_Base_Copy] verts 340 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Side_Part_01_LOD3 [M_Side_Part_01_Base_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 244 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD0 [M_Sneaker_01_Copy] verts 2494 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD1 [M_Sneaker_01_Copy] verts 1318 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD2 [M_Sneaker_01_Copy] verts 469 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_01_LOD3 [M_Sneaker_01_Copy] verts 223 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glasses_Copy,M_Glass_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glasses_Copy,M_Glass_Copy] verts 1549 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glasses_Copy,M_Glass_Copy] verts 537 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glasses_Copy,M_Glass_Copy] verts 262 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Vest_01_LOD0 [M_Vest_Copy,M_Turtleneck_Copy] verts 4792 active True/True  R.up 0 R.low 12 R.hand 60 L.low 17 blendshapes 0 readable False
+- Vest_01_LOD1 [M_Vest_Copy,M_Turtleneck_Copy] verts 2567 active True/True  R.up 0 R.low 5 R.hand 46 L.low 13 blendshapes 0 readable False
+- Vest_01_LOD2 [M_Vest_Copy,M_Turtleneck_Copy] verts 897 active True/True  R.up 0 R.low 2 R.hand 16 L.low 6 blendshapes 0 readable False
+- Vest_01_LOD3 [M_Vest_Copy,M_Turtleneck_Copy] verts 427 active True/True  R.up 19 R.low 13 R.hand 9 L.low 17 blendshapes 0 readable False
+### P10 (source Assets/CharacterCustomizer/CustomPrefabs/P10/P10_Prefab.prefab)
+- CC_Body_Female_LOD0 [M_CC_Body_Copy] verts 6873 active True/True  R.up 8 R.low 26 R.hand 58 L.low 26 blendshapes 1 readable False
+- CC_Head_Female_LOD0 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 3461 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 35 readable False
+- CC_Teeth_Female_LOD0 [M_Teeth_Copy] verts 1291 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 17 readable False
+- CC_Body_Female_LOD1 [M_CC_Body_Copy] verts 4973 active True/True  R.up 8 R.low 25 R.hand 52 L.low 25 blendshapes 1 readable False
+- CC_Head_Female_LOD1 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy,M_Teeth_Copy] verts 3606 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD2 [M_CC_Body_Copy] verts 2711 active True/True  R.up 4 R.low 13 R.hand 39 L.low 13 blendshapes 1 readable False
+- CC_Head_Female_LOD2 [M_CC_Head_Copy,M_Eyes_Copy,M_Eyelashes_Copy,M_Eye_Water_Copy,M_Eye_AO_Simple_Copy] verts 1955 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 31 readable False
+- CC_Body_Female_LOD3 [M_CC_Body_Copy] verts 835 active True/True  R.up 29 R.low 12 R.hand 133 L.low 12 blendshapes 0 readable False
+- CC_Head_Female_LOD3 [M_CC_Head_Copy,M_Eyes_Copy] verts 438 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Hair_Long_M_01_LOD0 [M_Hair_Long_Copy] verts 4616 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD1 [M_Hair_Long_Copy] verts 2314 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD2 [M_Hair_Long_Copy] verts 1136 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 1 readable False
+- Hair_Long_M_01_LOD3 [M_Hair_Long_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Shadow [M_ShadowCaster_Copy] verts 498 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sweater_01_LOD0 [M_Sweater_01_Copy] verts 3989 active True/True  R.up 0 R.low 31 R.hand 0 L.low 40 blendshapes 0 readable False
+- Sweater_01_LOD1 [M_Sweater_01_Copy] verts 2156 active True/True  R.up 0 R.low 15 R.hand 0 L.low 17 blendshapes 0 readable False
+- Sweater_01_LOD2 [M_Sweater_01_Copy] verts 763 active True/True  R.up 0 R.low 1 R.hand 0 L.low 4 blendshapes 0 readable False
+- Sweater_01_LOD3 [M_Sweater_01_Copy] verts 384 active True/True  R.up 33 R.low 33 R.hand 0 L.low 34 blendshapes 0 readable False
+- Jogging_Pants_LOD0 [M_JoggingPants_Copy] verts 5124 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD1 [M_JoggingPants_Copy] verts 2799 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD2 [M_JoggingPants_Copy] verts 1012 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD3 [M_JoggingPants_Copy] verts 430 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Jogging_Pants_LOD4 [M_JoggingPants_Copy] verts 238 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD0 [M_Sneaker_02_Copy] verts 2570 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD1 [M_Sneaker_02_Copy] verts 1378 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD2 [M_Sneaker_02_Copy] verts 490 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Sneaker_02_LOD3 [M_Sneaker_02_Copy] verts 254 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD0 [M_Glasses_Copy,M_Glass_Copy] verts 2886 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD1 [M_Glasses_Copy,M_Glass_Copy] verts 1549 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD2 [M_Glasses_Copy,M_Glass_Copy] verts 537 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+- Glasses_LOD3 [M_Glasses_Copy,M_Glass_Copy] verts 262 active True/True  R.up 0 R.low 0 R.hand 0 L.low 0 blendshapes 0 readable False
+
+## Scene 04
+### Medical_Equipment/Station_1_Weight_Height  bounds Center: (1.70, -2.14, 8.24), Extents: (0.52, 1.05, 0.28)
+  - Stadiometer active True pos (2.060,-3.195,8.280) bounds Center: (2.06, -2.14, 8.28), Extents: (0.17, 1.05, 0.24) comps 
+  - Digital_Scale active True pos (1.410,-3.195,8.230) bounds Center: (1.41, -3.17, 8.23), Extents: (0.23, 0.03, 0.27) comps 
+### Medical_Equipment/Station_2_BP_EMR_Desk  bounds Center: (-1.73, -2.35, 5.46), Extents: (0.48, 0.09, 1.03)
+  - BP_Monitor_Cuffs active True pos (-2.000,-2.443,4.700) bounds Center: (-2.00, -2.35, 4.70), Extents: (0.20, 0.09, 0.27) comps 
+  - 07_EMR_Tablet_BMI active True pos (-1.316,-2.433,6.360) bounds Center: (-1.32, -2.36, 6.36), Extents: (0.07, 0.08, 0.13) comps 
+### Medical_Equipment/Station_3_Blood_Draw  bounds Center: (2.31, -2.69, 7.56), Extents: (0.55, 0.51, 0.77)
+  - Exam_Table active True pos (2.510,-3.195,7.580) bounds Center: (2.51, -2.81, 7.58), Extents: (0.35, 0.39, 0.75) comps 
+  - Blood_Collection_Set active True pos (2.480,-2.425,7.980) bounds Center: (2.48, -2.36, 7.98), Extents: (0.30, 0.06, 0.19) comps 
+  - Blood_Analyzer active True pos (2.530,-2.425,7.380) bounds Center: (2.53, -2.32, 7.38), Extents: (0.15, 0.11, 0.15) comps 
+  - Sharps_Container active True pos (2.630,-2.425,7.010) bounds Center: (2.63, -2.30, 7.01), Extents: (0.09, 0.12, 0.09) comps 
+  - Medical_Waste_Bin active True pos (1.950,-3.195,6.950) bounds Center: (1.95, -2.96, 6.95), Extents: (0.18, 0.24, 0.16) comps 
+- Station_4_Analyzer: missing
+### ExamStations  bounds Center: (1.06, -1.56, 4.11), Extents: (1.11, 1.63, 4.16)
+  - ScaleSpot active True pos (1.410,-3.139,8.230) bounds Center: (1.41, -3.14, 8.23), Extents: (0.00, 0.00, 0.00) comps 
+  - StadiometerSpot active True pos (2.060,-3.195,8.160) bounds Center: (2.06, -3.20, 8.16), Extents: (0.00, 0.00, 0.00) comps 
+  - BedSeat active True pos (1.850,-2.231,5.679) bounds Center: (1.85, -2.23, 5.68), Extents: (0.00, 0.00, 0.00) comps 
+  - BedFeet active True pos (1.500,-3.195,5.679) bounds Center: (1.50, -3.20, 5.68), Extents: (0.00, 0.00, 0.00) comps 
+  - Stadiometer_HeadPlate active True pos (2.060,-1.195,8.160) bounds Center: (2.06, -1.20, 8.16), Extents: (0.11, 0.01, 0.10) comps MeshFilter,MeshRenderer,HeightSlider
+  - BP_Cuff_OnArm active True pos (0.000,0.000,0.000) bounds Center: (0.00, 0.00, 0.00), Extents: (0.05, 0.07, 0.05) comps MeshFilter,MeshRenderer
+  - Tourniquet_OnArm active True pos (0.000,0.000,0.000) bounds Center: (0.00, 0.00, 0.00), Extents: (0.05, 0.07, 0.05) comps MeshFilter,MeshRenderer
+  - BloodTube active True pos (0.000,0.000,0.000) bounds Center: (0.00, 0.01, 0.00), Extents: (0.01, 0.06, 0.01) comps MeshFilter,MeshRenderer,BoxCollider,Rigidbody,Grabbable,GrabGlow,BloodTool
+  - TubeAtSet active True pos (2.380,-2.246,7.980) bounds Center: (2.38, -2.25, 7.98), Extents: (0.00, 0.00, 0.00) comps 
+  - TubeAtAnalyzer active True pos (2.410,-2.160,7.380) bounds Center: (2.41, -2.16, 7.38), Extents: (0.00, 0.00, 0.00) comps 
+  - Station1_Panel active True pos (0.555,-1.695,8.570) bounds Center: (0.56, -1.70, 8.57), Extents: (0.00, 0.00, 0.00) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,FaceViewer
+  - Station2_BP_Panel active True pos (-2.663,-1.645,4.313) bounds Center: (-2.66, -1.65, 4.31), Extents: (0.00, 0.00, 0.00) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,FaceViewer
+  - Station3_Blood_Panel active True pos (1.400,-1.595,4.574) bounds Center: (1.40, -1.60, 4.57), Extents: (0.00, 0.00, 0.00) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,FaceViewer
+  - Station4_Analyzer_Panel active True pos (2.758,-1.575,6.708) bounds Center: (2.76, -1.58, 6.71), Extents: (0.00, 0.00, 0.00) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,FaceViewer
+  - Station5_EMR_Panel active True pos (-1.316,-1.861,6.560) bounds Center: (-1.32, -1.86, 6.56), Extents: (0.00, 0.00, 0.00) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,FaceViewer
+  - Anchor_Anthro active True pos (1.735,-2.656,8.255) bounds Center: (1.73, -2.66, 8.25), Extents: (0.00, 0.00, 0.00) comps 
+  - Anchor_Blood active True pos (2.165,-2.296,6.829) bounds Center: (2.17, -2.30, 6.83), Extents: (0.00, 0.00, 0.00) comps 
+  - Scale_ControlBox active True pos (1.586,-2.195,7.830) bounds Center: (1.59, -2.66, 7.83), Extents: (0.07, 0.52, 0.09) comps MeshFilter,MeshRenderer
+  - HeadPlate_Handle active True pos (2.060,-1.175,8.160) bounds Center: (2.06, -1.18, 8.16), Extents: (0.03, 0.03, 0.02) comps MeshFilter,MeshRenderer,BoxCollider,Rigidbody,Grabbable,GrabGlow
+  - WastePoint active True pos (1.950,-2.695,6.950) bounds Center: (1.95, -2.69, 6.95), Extents: (0.00, 0.00, 0.00) comps 
+  - WipeGuide active False pos (0.000,0.000,0.000) bounds Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.00) comps Canvas,CanvasScaler
+### Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs  bounds Center: (-2.00, -2.35, 4.70), Extents: (0.20, 0.09, 0.27)
+  - BP_AirPort active True pos (-2.111,-2.393,4.820) bounds Center: (-2.11, -2.39, 4.82), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_Body active True pos (-2.131,-2.363,4.720) bounds Center: (-2.13, -2.36, 4.72), Extents: (0.07, 0.08, 0.10) comps MeshFilter,MeshRenderer
+  - BP_Btn_Power active True pos (-2.057,-2.403,4.665) bounds Center: (-2.06, -2.40, 4.67), Extents: (0.00, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_Btn_Start active True pos (-2.057,-2.403,4.760) bounds Center: (-2.06, -2.40, 4.76), Extents: (0.00, 0.01, 0.01) comps MeshFilter,MeshRenderer,TouchButton3D
+  - BP_Btn_Stop active True pos (-2.057,-2.403,4.730) bounds Center: (-2.06, -2.40, 4.73), Extents: (0.00, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_FrontPanel active True pos (-2.060,-2.343,4.720) bounds Center: (-2.06, -2.34, 4.72), Extents: (0.00, 0.05, 0.09) comps MeshFilter,MeshRenderer
+  - BP_Handle active True pos (-2.161,-2.268,4.720) bounds Center: (-2.16, -2.27, 4.72), Extents: (0.01, 0.01, 0.06) comps MeshFilter,MeshRenderer
+  - BP_Handle_L active True pos (-2.161,-2.278,4.665) bounds Center: (-2.16, -2.28, 4.67), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_Handle_R active True pos (-2.161,-2.278,4.775) bounds Center: (-2.16, -2.28, 4.78), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_Hose active True pos (-1.981,-3.213,3.770) bounds Center: (-2.01, -2.41, 4.85), Extents: (0.10, 0.02, 0.07) comps MeshFilter,MeshRenderer
+  - BP_Labels active True pos (-2.055,-2.328,4.665) bounds Center: (-2.05, -2.33, 4.67), Extents: (0.00, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_LCD active True pos (-2.057,-2.333,4.720) bounds Center: (-2.06, -2.33, 4.72), Extents: (0.00, 0.03, 0.07) comps MeshFilter,MeshRenderer
+  - BP_LED active True pos (-2.057,-2.403,4.685) bounds Center: (-2.06, -2.40, 4.69), Extents: (0.00, 0.00, 0.00) comps MeshFilter,MeshRenderer
+  - BP_Text_DIA active True pos (-2.055,-2.343,4.710) bounds Center: (-2.05, -2.34, 4.71), Extents: (0.00, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - BP_Text_PUL active True pos (-2.055,-2.355,4.765) bounds Center: (-2.05, -2.35, 4.77), Extents: (0.00, 0.00, 0.01) comps MeshFilter,MeshRenderer
+  - BP_Text_SYS active True pos (-2.055,-2.317,4.710) bounds Center: (-2.05, -2.32, 4.71), Extents: (0.00, 0.01, 0.02) comps MeshFilter,MeshRenderer
+  - Tool_Cuff_S active True pos (-1.891,-2.437,4.700) bounds Center: (-1.89, -2.44, 4.70), Extents: (0.07, 0.01, 0.15) comps BoxCollider,Rigidbody,Grabbable,GrabGlow,BloodTool
+  - Tool_Cuff_M active True pos (-1.887,-2.425,4.700) bounds Center: (-1.89, -2.43, 4.70), Extents: (0.07, 0.01, 0.19) comps BoxCollider,Rigidbody,Grabbable,GrabGlow,BloodTool
+  - Tool_Cuff_L active True pos (-1.883,-2.413,4.700) bounds Center: (-1.88, -2.41, 4.70), Extents: (0.08, 0.01, 0.23) comps BoxCollider,Rigidbody,Grabbable,GrabGlow,BloodTool
+  - Tool_Cuff_XL active True pos (-1.879,-2.401,4.700) bounds Center: (-1.88, -2.40, 4.70), Extents: (0.08, 0.01, 0.27) comps BoxCollider,Rigidbody,Grabbable,GrabGlow,BloodTool
+### Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set  bounds Center: (2.48, -2.36, 7.98), Extents: (0.30, 0.06, 0.19)
+  - Alcohol_Swab_1 active True pos (2.668,-2.414,7.841) bounds Center: (2.67, -2.41, 7.84), Extents: (0.03, 0.00, 0.03) comps MeshFilter,MeshRenderer
+  - Alcohol_Swab_2 active True pos (2.670,-2.412,7.841) bounds Center: (2.67, -2.41, 7.84), Extents: (0.03, 0.00, 0.03) comps MeshFilter,MeshRenderer
+  - Alcohol_Swab_3 active True pos (2.672,-2.410,7.841) bounds Center: (2.67, -2.41, 7.84), Extents: (0.03, 0.00, 0.03) comps MeshFilter,MeshRenderer
+  - Butterfly_Body active True pos (2.618,-2.412,8.051) bounds Center: (2.62, -2.41, 8.05), Extents: (0.00, 0.00, 0.02) comps MeshFilter,MeshRenderer
+  - Butterfly_Cap active True pos (2.618,-2.412,8.081) bounds Center: (2.62, -2.41, 8.08), Extents: (0.00, 0.00, 0.02) comps MeshFilter,MeshRenderer
+  - Butterfly_Luer active True pos (2.608,-2.412,7.851) bounds Center: (2.61, -2.41, 7.85), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Butterfly_Needle active True pos (2.618,-2.412,8.081) bounds Center: (2.62, -2.41, 8.08), Extents: (0.00, 0.00, 0.02) comps MeshFilter,MeshRenderer
+  - Butterfly_Tubing active True pos (2.488,-3.192,9.351) bounds Center: (2.61, -2.41, 7.95), Extents: (0.03, 0.00, 0.09) comps MeshFilter,MeshRenderer
+  - Butterfly_Wing_L active True pos (2.628,-2.414,8.051) bounds Center: (2.63, -2.41, 8.05), Extents: (0.01, 0.00, 0.01) comps MeshFilter,MeshRenderer
+  - Butterfly_Wing_R active True pos (2.608,-2.414,8.051) bounds Center: (2.61, -2.41, 8.05), Extents: (0.01, 0.00, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_1_Cuff active True pos (2.213,-2.417,8.131) bounds Center: (2.21, -2.42, 8.13), Extents: (0.03, 0.00, 0.03) comps MeshFilter,MeshRenderer
+  - Glove_1_Finger_1 active True pos (2.365,-2.416,8.159) bounds Center: (2.37, -2.42, 8.16), Extents: (0.03, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_1_Finger_2 active True pos (2.373,-2.416,8.141) bounds Center: (2.37, -2.42, 8.14), Extents: (0.04, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_1_Finger_3 active True pos (2.370,-2.416,8.123) bounds Center: (2.37, -2.42, 8.12), Extents: (0.04, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_1_Finger_4 active True pos (2.363,-2.416,8.106) bounds Center: (2.36, -2.42, 8.11), Extents: (0.03, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_1_Palm active True pos (2.288,-2.416,8.131) bounds Center: (2.29, -2.42, 8.13), Extents: (0.05, 0.01, 0.04) comps MeshFilter,MeshRenderer
+  - Glove_1_Thumb active True pos (2.293,-2.416,8.081) bounds Center: (2.29, -2.42, 8.08), Extents: (0.03, 0.01, 0.02) comps MeshFilter,MeshRenderer
+  - Glove_2_Cuff active True pos (2.213,-2.417,8.031) bounds Center: (2.21, -2.42, 8.03), Extents: (0.03, 0.00, 0.03) comps MeshFilter,MeshRenderer
+  - Glove_2_Finger_1 active True pos (2.365,-2.416,8.059) bounds Center: (2.37, -2.42, 8.06), Extents: (0.03, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_2_Finger_2 active True pos (2.373,-2.416,8.041) bounds Center: (2.37, -2.42, 8.04), Extents: (0.04, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_2_Finger_3 active True pos (2.370,-2.416,8.023) bounds Center: (2.37, -2.42, 8.02), Extents: (0.04, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_2_Finger_4 active True pos (2.363,-2.416,8.006) bounds Center: (2.36, -2.42, 8.01), Extents: (0.03, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Glove_2_Palm active True pos (2.288,-2.416,8.031) bounds Center: (2.29, -2.42, 8.03), Extents: (0.05, 0.01, 0.04) comps MeshFilter,MeshRenderer
+  - Glove_2_Thumb active True pos (2.293,-2.416,7.981) bounds Center: (2.29, -2.42, 7.98), Extents: (0.03, 0.01, 0.02) comps MeshFilter,MeshRenderer
+  - Holder_Barrel active True pos (2.698,-2.406,8.011) bounds Center: (2.70, -2.41, 8.01), Extents: (0.01, 0.01, 0.03) comps MeshFilter,MeshRenderer
+  - Holder_Flange active True pos (2.698,-2.406,7.976) bounds Center: (2.70, -2.41, 7.98), Extents: (0.02, 0.02, 0.00) comps MeshFilter,MeshRenderer
+  - Holder_Hub active True pos (2.698,-2.406,8.048) bounds Center: (2.70, -2.41, 8.05), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Patient_Label_Sheet active True pos (2.743,-2.414,8.061) bounds Center: (2.74, -2.41, 8.06), Extents: (0.02, 0.00, 0.03) comps MeshFilter,MeshRenderer
+  - Tourniquet active True pos (2.583,-2.413,7.971) bounds Center: (2.58, -2.41, 7.97), Extents: (0.01, 0.00, 0.13) comps MeshFilter,MeshRenderer
+  - Tray_Base active True pos (2.668,-2.419,7.951) bounds Center: (2.67, -2.42, 7.95), Extents: (0.11, 0.00, 0.16) comps MeshFilter,MeshRenderer
+  - Tray_Wall_B active True pos (2.775,-2.402,7.951) bounds Center: (2.77, -2.40, 7.95), Extents: (0.00, 0.02, 0.16) comps MeshFilter,MeshRenderer
+  - Tray_Wall_F active True pos (2.561,-2.402,7.951) bounds Center: (2.56, -2.40, 7.95), Extents: (0.00, 0.02, 0.16) comps MeshFilter,MeshRenderer
+  - Tray_Wall_L active True pos (2.668,-2.402,8.108) bounds Center: (2.67, -2.40, 8.11), Extents: (0.11, 0.02, 0.00) comps MeshFilter,MeshRenderer
+  - Tray_Wall_R active True pos (2.668,-2.402,7.794) bounds Center: (2.67, -2.40, 7.79), Extents: (0.11, 0.02, 0.00) comps MeshFilter,MeshRenderer
+  - Tube_1 active True pos (2.728,-2.362,7.926) bounds Center: (2.73, -2.36, 7.93), Extents: (0.01, 0.05, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_1_Blood active True pos (2.728,-2.382,7.926) bounds Center: (2.73, -2.38, 7.93), Extents: (0.01, 0.03, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_1_Cap active True pos (2.728,-2.305,7.926) bounds Center: (2.73, -2.30, 7.93), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_1_Label active True pos (2.721,-2.352,7.926) bounds Center: (2.72, -2.35, 7.93), Extents: (0.00, 0.02, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_2 active True pos (2.728,-2.362,7.896) bounds Center: (2.73, -2.36, 7.90), Extents: (0.01, 0.05, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_2_Blood active True pos (2.728,-2.382,7.896) bounds Center: (2.73, -2.38, 7.90), Extents: (0.01, 0.03, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_2_Cap active True pos (2.728,-2.305,7.896) bounds Center: (2.73, -2.30, 7.90), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_2_Label active True pos (2.721,-2.352,7.896) bounds Center: (2.72, -2.35, 7.90), Extents: (0.00, 0.02, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_3 active True pos (2.728,-2.362,7.866) bounds Center: (2.73, -2.36, 7.87), Extents: (0.01, 0.05, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_3_Blood active True pos (2.728,-2.382,7.866) bounds Center: (2.73, -2.38, 7.87), Extents: (0.01, 0.03, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_3_Cap active True pos (2.728,-2.305,7.866) bounds Center: (2.73, -2.30, 7.87), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_3_Label active True pos (2.721,-2.352,7.866) bounds Center: (2.72, -2.35, 7.87), Extents: (0.00, 0.02, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_4 active True pos (2.728,-2.362,7.836) bounds Center: (2.73, -2.36, 7.84), Extents: (0.01, 0.05, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_4_Blood active True pos (2.728,-2.382,7.836) bounds Center: (2.73, -2.38, 7.84), Extents: (0.01, 0.03, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_4_Cap active True pos (2.728,-2.305,7.836) bounds Center: (2.73, -2.30, 7.84), Extents: (0.01, 0.01, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_4_Label active True pos (2.721,-2.352,7.836) bounds Center: (2.72, -2.35, 7.84), Extents: (0.00, 0.02, 0.01) comps MeshFilter,MeshRenderer
+  - Tube_Rack active True pos (2.728,-2.392,7.881) bounds Center: (2.73, -2.39, 7.88), Extents: (0.02, 0.03, 0.07) comps MeshFilter,MeshRenderer
+  - Tool_Gloves active True pos (2.298,-2.416,8.063) bounds Center: (2.30, -2.42, 8.06), Extents: (0.00, 0.00, 0.00) comps BoxCollider,Rigidbody,Grabbable,BloodTool,GrabGlow
+  - Tool_Tourniquet active True pos (2.583,-2.413,7.971) bounds Center: (2.58, -2.41, 7.97), Extents: (0.00, 0.00, 0.00) comps BoxCollider,Rigidbody,Grabbable,BloodTool,GrabGlow
+  - Tool_AlcoholSwab active True pos (2.668,-2.414,7.841) bounds Center: (2.67, -2.41, 7.84), Extents: (0.00, 0.00, 0.00) comps BoxCollider,Rigidbody,Grabbable,BloodTool,GrabGlow
+  - Tool_Needle active True pos (2.651,-2.406,7.970) bounds Center: (2.65, -2.41, 7.97), Extents: (0.00, 0.00, 0.00) comps BoxCollider,Rigidbody,Grabbable,BloodTool,GrabGlow
+  - Tool_Cotton active True pos (2.600,-2.395,7.841) bounds Center: (2.60, -2.39, 7.84), Extents: (0.02, 0.02, 0.02) comps BoxCollider,Rigidbody,Grabbable,BloodTool,GrabGlow
+- Medical_Equipment/Station_3_Blood_Draw/Medical_Waste_Bin pos (1.950,-3.195,6.950) rot (0.000,270.000,0.000) bounds Center: (1.95, -2.96, 6.95), Extents: (0.18, 0.24, 0.16) comps 
+- Medical_Equipment/Station_3_Blood_Draw/Sharps_Container pos (2.630,-2.425,7.010) rot (0.000,270.000,0.000) bounds Center: (2.63, -2.30, 7.01), Extents: (0.09, 0.12, 0.09) comps 
+- Medical_Equipment/Station_3_Blood_Draw/Sharps_Container/Sharps_Opening pos (2.611,-2.189,7.010) rot (270.000,270.000,0.000) bounds Center: (2.61, -2.19, 7.01), Extents: (0.01, 0.00, 0.03) comps MeshFilter,MeshRenderer
+- ExamStations/WastePoint pos (1.950,-2.695,6.950) rot (0.000,0.000,0.000) bounds Center: (1.95, -2.69, 6.95), Extents: (0.00, 0.00, 0.00) comps 
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/BP_Btn_Start pos (-2.057,-2.403,4.760) rot (0.000,90.000,0.000) bounds Center: (-2.06, -2.40, 4.76), Extents: (0.00, 0.01, 0.01) comps MeshFilter,MeshRenderer,TouchButton3D
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/BP_Body pos (-2.131,-2.363,4.720) rot (270.000,90.000,0.000) bounds Center: (-2.13, -2.36, 4.72), Extents: (0.07, 0.08, 0.10) comps MeshFilter,MeshRenderer
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/BP_FrontPanel pos (-2.060,-2.343,4.720) rot (270.000,90.000,0.000) bounds Center: (-2.06, -2.34, 4.72), Extents: (0.00, 0.05, 0.09) comps MeshFilter,MeshRenderer
+- BP_Screen: missing
+- ExamStations/HeadPlate_Handle pos (2.060,-1.175,8.160) rot (0.000,0.000,0.000) bounds Center: (2.06, -1.18, 8.16), Extents: (0.03, 0.03, 0.02) comps MeshFilter,MeshRenderer,BoxCollider,Rigidbody,Grabbable,GrabGlow
+- Medical_Equipment/Station_1_Weight_Height/Stadiometer pos (2.060,-3.195,8.280) rot (0.000,180.000,0.000) bounds Center: (2.06, -2.14, 8.28), Extents: (0.17, 1.05, 0.24) comps 
+- NewDoc_Chairs/Chair_Doctor pos (-2.567,-3.195,5.909) rot (270.000,180.000,0.000) bounds Center: (-2.57, -2.61, 5.91), Extents: (0.36, 0.59, 0.31) comps MeshFilter,MeshRenderer,MeshCollider
+- Chair_Patient: missing
+- Desk: missing
+- Exam_Bed: missing
+- controller: headPlate ExamStations/Stadiometer_HeadPlate topY -1.195 heightSlider ExamStations/Stadiometer_HeadPlate tubeAtSet (2.380,-2.246,7.980) tubeAtAnalyzer (2.410,-2.160,7.380)
+- bedSeat (1.850,-2.231,5.679) bedFeet (1.500,-3.195,5.679) scaleSpot (1.410,-3.139,8.230) stadioSpot (2.060,-3.195,8.160)
+- cuffVisual ExamStations/BP_Cuff_OnArm tourniquetVisual ExamStations/Tourniquet_OnArm tubeVisual ExamStations/BloodTube
+- slider topY -1.195 plate pos (2.060,-1.195,8.160) bounds Center: (2.06, -1.20, 8.16), Extents: (0.11, 0.01, 0.10) handle ExamStations/HeadPlate_Handle Center: (2.06, -1.18, 8.16), Extents: (0.03, 0.03, 0.02)
+- spawner (-0.623,-3.195,5.569) seat (-0.623,-2.645,5.569) fwd (-0.997,0.000,0.080)
+- TouchButton3D Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/BP_Btn_Start action bp_start r 0.035 pos (-2.057,-2.403,4.760)
+- TouchButton3D ExamStations/Scale_ControlBox/ZeroButton action scale_zero r 0.035 pos (1.558,-2.195,7.813)
+- BloodTool gloves Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Gloves pos (2.298,-2.416,8.063) bounds Center: (2.30, -2.42, 8.06), Extents: (0.00, 0.00, 0.00) col (0.230, 0.050, 0.212)
+- BloodTool tourniquet Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Tourniquet pos (2.583,-2.413,7.971) bounds Center: (2.58, -2.41, 7.97), Extents: (0.00, 0.00, 0.00) col (0.050, 0.050, 0.260)
+- BloodTool needle Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Needle pos (2.651,-2.406,7.970) bounds Center: (2.65, -2.41, 7.97), Extents: (0.00, 0.00, 0.00) col (0.130, 0.050, 0.257)
+- BloodTool alcohol Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_AlcoholSwab pos (2.668,-2.414,7.841) bounds Center: (2.67, -2.41, 7.84), Extents: (0.00, 0.00, 0.00) col (0.050, 0.050, 0.050)
+- BloodTool cuff_XL Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_XL pos (-1.879,-2.401,4.700) bounds Center: (-1.88, -2.40, 4.70), Extents: (0.08, 0.01, 0.27) col (0.160, 0.050, 0.540)
+- BloodTool cuff_S Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_S pos (-1.891,-2.437,4.700) bounds Center: (-1.89, -2.44, 4.70), Extents: (0.07, 0.01, 0.15) col (0.130, 0.050, 0.300)
+- BloodTool tube ExamStations/BloodTube pos (0.000,0.000,0.000) bounds Center: (0.00, 0.01, 0.00), Extents: (0.01, 0.06, 0.01) col (0.050, 0.120, 0.050)
+- BloodTool cuff_M Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_M pos (-1.887,-2.425,4.700) bounds Center: (-1.89, -2.43, 4.70), Extents: (0.07, 0.01, 0.19) col (0.140, 0.050, 0.380)
+- BloodTool cuff_L Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_L pos (-1.883,-2.413,4.700) bounds Center: (-1.88, -2.41, 4.70), Extents: (0.08, 0.01, 0.23) col (0.150, 0.050, 0.460)
+- BloodTool cotton Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Cotton pos (2.600,-2.395,7.841) bounds Center: (2.60, -2.39, 7.84), Extents: (0.02, 0.02, 0.02) col (0.050, 0.050, 0.050)
+### rig (-1.910,-2.270,5.880)
+- types: BNG.InputBridge x1, BNG.VRUtils x1, BNG.VREmulator x1, BNG.BNGPlayerController x1, BNG.LocomotionManager x1, BNG.SmoothLocomotion x1, BNG.PlayerTeleport x1, BNG.PlayerRotation x1, BNG.PlayerGravity x1, BNG.TimeController x1, BNG.HandModelSelector x1, BNG.PlayerClimbing x1, BNG.PlayerMovingPlatformSupport x1, BNG.ScreenFader x1, BNG.TrackedDevice x3, UnityEngine.UI.CanvasScaler x7, UnityEngine.UI.GraphicRaycaster x2, UnityEngine.UI.Image x13, BNG.SnapZone x5, BNG.GrabbablesInTrigger x9, BNG.Grabbable x6, BNG.GrabAction x6, BNG.HandController x6, BNG.ControllerOffsetHelper x2, BNG.HandCollision x16, BNG.HandPoser x20, BNG.AutoPoser x20, BNG.SkeletonVisualizer x4, BNG.UITrigger x15, BNG.DamageCollider x14, BNG.LookAtTransform x17, BNG.LineToTransform x4, BNG.ScaleBetweenPoints x5, BNG.HandPhysics x2, BNG.HandRepresentationHelper x2, BNG.Grabber x4, BNG.RemoteGrabber x4, BNG.LaserPointer x2, UnityEngine.UI.Text x13, BNG.FollowTransform x2, BNG.UIPointer x2, BNG.ToggleActiveOnInputAction x1, BNG.SceneLoader x1, BNG.VRCanvas x1, BNG.FPSText x1, UnityEngine.UI.ScrollRect x1, UnityEngine.UI.Mask x1, UnityEngine.UI.VerticalLayoutGroup x1, UnityEngine.UI.Scrollbar x1, UnityEngine.UI.Button x4, BNG.FingerTipCollider x5, BNG.HeadCollisionFade x1, BNG.IgnoreColliders x1, BNG.HeadCollisionMove x1, BNG.RotateWithHMD x2, BNG.AmmoDispenser x1, BNG.SnapZoneRingHelper x2, BNG.CharacterIK x1
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/Green Gloves Left/Green Gloves Left/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active True
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftBlackNew/hands_r_gloves_mat06/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftGreen/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftBlack/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIK/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftRealisticLight/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftRealisticDark/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/HandCollisionHolder/HandCollision/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/GhostHandHolder/GhostHand/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/Green Gloves Right/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger (1) active True
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightBlackNew/hands_r_gloves_mat06/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightGreen/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightBlack/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightRealisticLight/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- UITrigger XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightRealisticDark/r_hand_skeletal_lowres/hands:r_hand_world/hands:b_r_hand/hands:b_r_index1/hands:b_r_index2/hands:b_r_index3/UI Trigger active False
+- Grabber XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/Grabber active False
+- Grabber XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/Grabber active True
+- Grabber XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/RightPhysicalHand/Grabber active False
+- Grabber XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/Grabber active True
+- HandController XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController active True smr 18
+- HandController XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand active False smr 3
+- HandController XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/GhostHandHolder/GhostHand active False smr 2
+- HandController XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController active True smr 17
+- HandController XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/RightPhysicalHand active False smr 2
+- HandController XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/RightPhysicalHand/GhostHandHolder/GhostHand active False smr 1
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/Green Gloves Left/Green Gloves Left/fully_gloved active True mat fully_gloved_SHD
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftBlackNew/hands_r_gloves_mat06/Golves_low active False mat phong4
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftBlackNew/hands_r_gloves_mat06/handsModel/Rhand active False mat phong3
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftGreen/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Glow
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftBlack/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Hands
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIK/LowerArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIK/LowerArm/UpperArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIK/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/l_hand_skeletal_lowres/hands:hands_geom/hands:Lhand active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/LowerArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/LowerArm/UpperArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftRealisticLight/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat phong2
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftRealisticDark/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat handDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/ControllerReferences_Left/OculusTouchForQuestAndRiftS_Left/l_controller_ply active False mat OculusTouchForQuestAndRiftS_Material
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/ControllerReferences_Left/OculusTouchForQuest2_Left/l_rainier_mesh active False mat OculusTouchForQuest2_MAT
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/HandCollisionHolder/HandCollision/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Hands
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/GhostHandHolder/GhostHand/l_hand_skeletal_lowres/hands:hands_geom/hands:Lhand active False mat Glow
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand/GhostHandHolder/GhostHand/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Glow
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/Green Gloves Right/fully_gloved active True mat fully_gloved_SHD
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightBlackNew/hands_r_gloves_mat06/Golves_low active False mat phong4
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightBlackNew/hands_r_gloves_mat06/handsModel/Rhand active False mat phong3
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightGreen/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Glow
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightBlack/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Hands
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightIK/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightIK/LowerArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightIK/LowerArm/UpperArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightIKPlaceholderBones/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightIKPlaceholderBones/LowerArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightIKPlaceholderBones/LowerArm/UpperArm/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightRealisticLight/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat phong2
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/CustomHandRightRealisticDark/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat handDark
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/ControllerReferences_Right/OculusTouchForQuestAndRiftS_Right/r_controller_ply active False mat OculusTouchForQuestAndRiftS_Material
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/ControllerReferences_Right/OculusTouchForQuest2_Right/r_rainier_mesh active False mat OculusTouchForQuest2_MAT
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/RightPhysicalHand/HandCollisionHolder/HandCollision/hands:hands_geom/hands:Rhand active False mat Hands
+- SMR XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/RightPhysicalHand/GhostHandHolder/GhostHand/r_hand_skeletal_lowres/hands:hands_geom/hands:Rhand active False mat Glow
+- SMR XR Rig Advanced/BodyIK/Robot2 active False mat GridDark
+- SMR XR Rig Advanced/BodyIK/BodyOnly/Robot2 active False mat GridDark
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/l_hand_skeletal_lowres/hands:l_hand_world/hands:b_l_hand/Sphere (3)/DrawLine active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/l_hand_skeletal_lowres/hands:l_hand_world/hands:b_l_hand/Sphere (4)/DrawLine active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/LowerArm/UpperArm/Bones/JointSimple/DrawLine active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/CustomHandLeftIKBones/LowerArm/UpperArm/Bones/JointSimple (1)/DrawLine active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/ModelsLeft/LeftPhysicalHand active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/RemoteGrabber/LaserPointerRing Left active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/LeftHandAnchor/LeftControllerAnchor/LeftController/LeftHandPointer active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RightHandPointer active True
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/ModelsRight/RightPhysicalHand active False
+- Line XR Rig Advanced/PlayerController/CameraRig/TrackingSpace/RightHandAnchor/RightControllerAnchor/RightController/RemoteGrabber/LaserPointerRing Right active False
+- Line XR Rig Advanced/Locomotion/TeleportMarker/LineRenderer active True
+- InputBridge XR Rig Advanced source XRInput
+- BNGPlayerController XR Rig Advanced/PlayerController CharacterControllerYOffset -0.025 ElevateCameraHeight 1.65
+- capture dump04_bp.png
+- capture dump04_bp_close.png
+- capture dump04_tray.png
+- capture dump04_bed.png
+- capture dump04_stadio.png
+
+## Scene 05
+### Room_Shell HealthChoice_Room/Room_Shell rot (0.000,184.542,0.000)
+  - Floor lp (0.000,-0.050,5.955) ls (5.000,0.100,5.511) bounds Center: (-0.57, -1.43, -4.37), Extents: (2.71, 0.05, 2.94)
+  - Ceiling lp (0.000,2.850,5.955) ls (5.000,0.100,5.511) bounds Center: (-0.57, 1.47, -4.37), Extents: (2.71, 0.05, 2.94)
+  - Wall_Far lp (0.000,1.400,8.661) ls (5.000,2.800,0.100) bounds Center: (-0.79, 0.02, -7.06), Extents: (2.50, 1.40, 0.25)
+  - Wall_Left lp (2.450,1.400,5.955) ls (0.100,2.800,5.511) bounds Center: (-3.01, 0.02, -4.17), Extents: (0.27, 1.40, 2.75)
+  - Wall_Right lp (-2.450,1.400,5.955) ls (0.100,2.800,5.511) bounds Center: (1.87, 0.02, -4.56), Extents: (0.27, 1.40, 2.75)
+  - Wall_Near_L lp (0.775,1.400,3.250) ls (3.450,2.800,0.100) bounds Center: (-1.13, 0.02, -1.61), Extents: (1.72, 1.40, 0.19)
+  - Wall_Near_R lp (-2.225,1.400,3.250) ls (0.550,2.800,0.100) bounds Center: (1.86, 0.02, -1.85), Extents: (0.28, 1.40, 0.07)
+  - Wall_Near_Top lp (-1.450,2.485,3.250) ls (1.000,0.630,0.100) bounds Center: (1.09, 1.10, -1.79), Extents: (0.50, 0.31, 0.09)
+  - Doorway_Floor lp (-1.450,-0.050,3.150) ls (1.000,0.100,0.450) bounds Center: (1.10, -1.43, -1.69), Extents: (0.52, 0.05, 0.26)
+  - Skirting_Far lp (0.000,0.050,8.601) ls (4.800,0.100,0.020) bounds Center: (-0.78, -1.33, -7.00), Extents: (2.39, 0.05, 0.20)
+  - Skirting_Left lp (2.390,0.050,5.955) ls (0.020,0.100,5.311) bounds Center: (-2.95, -1.33, -4.18), Extents: (0.22, 0.05, 2.65)
+  - Skirting_Right lp (-2.390,0.050,5.955) ls (0.020,0.100,5.311) bounds Center: (1.81, -1.33, -4.56), Extents: (0.22, 0.05, 2.65)
+### props
+  - Board_PostIts bounds Center: (-0.72, 0.11, -6.20), Extents: (1.56, 0.64, 0.20) local-to-shell (0.000,1.497,7.791)
+  - Table_01_Carbs_Protein bounds Center: (1.43, -0.92, -3.44), Extents: (0.51, 0.46, 0.80) local-to-shell (-1.920,0.467,4.869)
+  - Table_02_FruitVeg_Fat bounds Center: (1.29, -0.87, -5.17), Extents: (0.52, 0.51, 0.88) local-to-shell (-1.920,0.512,6.610)
+  - Table_03_Salty_Snack bounds Center: (0.65, -0.85, -6.65), Extents: (0.74, 0.53, 0.50) local-to-shell (-1.395,0.536,8.131)
+  - Table_04_Drink_Diet bounds Center: (-2.41, -0.86, -3.25), Extents: (0.52, 0.53, 0.92) local-to-shell (1.920,0.528,4.984)
+  - Table_05_Alcohol_Smoke bounds Center: (-2.54, -0.82, -4.94), Extents: (0.50, 0.56, 0.73) local-to-shell (1.920,0.567,6.684)
+  - Table_06_Stress bounds Center: (-2.26, -0.81, -6.42), Extents: (0.61, 0.57, 0.49) local-to-shell (1.520,0.577,8.131)
+  - Table_07_Exercise bounds Center: (-0.87, -0.85, -6.53), Extents: (0.73, 0.53, 0.50) local-to-shell (0.125,0.536,8.131)
+  - Table_00_Center_Crate bounds Center: (-0.56, -0.77, -4.19), Extents: (0.50, 0.61, 0.61) local-to-shell (0.001,0.613,5.781)
+- door BrightCozyRoom/Architecture/Door pos (1.313,-1.383,-1.498) rot (270.000,180.683,0.000) scale (1.000,1.000,1.000) bounds Center: (1.31, -0.30, -1.50), Extents: (0.52, 1.09, 0.08) hinge (0.813,-1.383,-1.498) open 95 comps MeshFilter,MeshRenderer,MeshCollider,HealthRoomDoor
+  - collider BrightCozyRoom/Architecture/Door MeshCollider (1.04, 2.17, 0.15) trigger False
+  parent BrightCozyRoom/Architecture
+    - Ceiling bounds Center: (-0.10, 1.42, 1.57), Extents: (2.54, 0.00, 3.03)
+    - Door bounds Center: (1.31, -0.30, -1.50), Extents: (0.52, 1.09, 0.08)
+    - Floor bounds Center: (-0.10, -1.38, 1.57), Extents: (2.54, 0.00, 3.03)
+    - Trim_Skirting_Crown bounds Center: (-0.10, 0.02, 1.57), Extents: (2.54, 1.40, 3.03)
+    - Walls bounds Center: (-0.10, 0.04, 1.57), Extents: (2.74, 1.43, 3.23)
+- BrightCozyRoom/Architecture/Door pos (1.313,-1.383,-1.498) bounds Center: (1.31, -0.30, -1.50), Extents: (0.52, 1.09, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer,MeshCollider,HealthRoomDoor
+- PingPongTable_Setup/ColorPiles/Pile_White/Sign_Post pos (-0.682,-0.573,2.330) bounds Center: (-0.68, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_White/Sign_White pos (-0.682,-0.442,2.330) bounds Center: (-0.68, -0.44, 2.33), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- PingPongTable_Setup/ColorPiles/Pile_LightGreen/Sign_Post pos (-0.456,-0.573,2.330) bounds Center: (-0.46, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_LightGreen/Sign_LightGreen pos (-0.456,-0.442,2.330) bounds Center: (-0.46, -0.44, 2.33), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- PingPongTable_Setup/ColorPiles/Pile_DarkGreen/Sign_Post pos (-0.229,-0.573,2.331) bounds Center: (-0.23, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_DarkGreen/Sign_DarkGreen pos (-0.229,-0.442,2.331) bounds Center: (-0.23, -0.44, 2.33), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- PingPongTable_Setup/ColorPiles/Pile_Yellow/Sign_Post pos (-0.003,-0.573,2.332) bounds Center: (0.00, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_Yellow/Sign_Yellow pos (-0.003,-0.442,2.332) bounds Center: (0.00, -0.44, 2.33), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- PingPongTable_Setup/ColorPiles/Pile_Orange/Sign_Post pos (0.224,-0.573,2.332) bounds Center: (0.22, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_Orange/Sign_Orange pos (0.224,-0.442,2.332) bounds Center: (0.22, -0.44, 2.33), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- PingPongTable_Setup/ColorPiles/Pile_Red/Sign_Post pos (0.450,-0.573,2.333) bounds Center: (0.45, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_Red/Sign_Red pos (0.450,-0.442,2.333) bounds Center: (0.45, -0.44, 2.34), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- PingPongTable_Setup/ColorPiles/Pile_Black/Sign_Post pos (0.676,-0.573,2.333) bounds Center: (0.68, -0.57, 2.33), Extents: (0.01, 0.05, 0.01) scale (0.012,0.100,0.012) comps MeshFilter,MeshRenderer
+- PingPongTable_Setup/ColorPiles/Pile_Black/Sign_Black pos (0.676,-0.442,2.333) bounds Center: (0.68, -0.44, 2.34), Extents: (0.11, 0.09, 0.02) scale (1.000,1.000,1.000) comps 
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_carbs/Group_carbs_Sign_carbs pos (1.458,-0.621,-3.060) bounds Center: (1.08, -0.59, -3.03), Extents: (0.03, 0.03, 0.09) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_01_Carbs_Protein/Group_protein/Group_protein_Sign_protein pos (1.398,-0.621,-3.814) bounds Center: (1.02, -0.59, -3.78), Extents: (0.03, 0.03, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fat/Group_fat_Sign_fat pos (1.257,-0.621,-5.594) bounds Center: (0.88, -0.59, -5.56), Extents: (0.03, 0.03, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_02_FruitVeg_Fat/Group_fruitveg/Group_fruitveg_Sign_fruitveg pos (1.324,-0.621,-4.750) bounds Center: (0.95, -0.59, -4.72), Extents: (0.03, 0.03, 0.09) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_salty/Group_salty_Sign_salty pos (0.991,-0.621,-6.674) bounds Center: (1.02, -0.59, -6.30), Extents: (0.13, 0.03, 0.03) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_03_Salty_Snack/Group_snack/Group_snack_Sign_snack pos (0.301,-0.621,-6.619) bounds Center: (0.33, -0.59, -6.24), Extents: (0.08, 0.03, 0.03) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_diet/Group_diet_Sign_diet pos (-2.374,-0.621,-2.808) bounds Center: (-2.00, -0.59, -2.84), Extents: (0.03, 0.03, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_04_Drink_Diet/Group_drink/Group_drink_Sign_drink pos (-2.444,-0.621,-3.687) bounds Center: (-2.06, -0.59, -3.72), Extents: (0.03, 0.03, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_alcohol/Group_alcohol_Sign_alcohol pos (-2.571,-0.621,-5.283) bounds Center: (-2.19, -0.59, -5.31), Extents: (0.03, 0.03, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_05_Alcohol_Smoke/Group_smoke/Group_smoke_Sign_smoke pos (-2.516,-0.621,-4.601) bounds Center: (-2.14, -0.59, -4.63), Extents: (0.03, 0.03, 0.08) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_06_Stress/Group_stress/Group_stress_Sign_stress pos (-2.259,-0.621,-6.416) bounds Center: (-2.23, -0.59, -6.04), Extents: (0.17, 0.03, 0.03) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/HealthChoice_Props/Table_07_Exercise/Group_exercise/Group_exercise_Sign_exercise pos (-0.869,-0.621,-6.527) bounds Center: (-0.90, -0.59, -6.91), Extents: (0.11, 0.03, 0.03) scale (1.000,1.000,1.000) comps MeshFilter,MeshRenderer
+- HealthChoice_Room/Room_Shell/Doorway_Floor pos (1.096,-1.433,-1.686) bounds Center: (1.10, -1.43, -1.69), Extents: (0.52, 0.05, 0.26) scale (1.000,0.100,0.450) comps MeshFilter,BoxCollider,MeshRenderer
+- AF_Guide_ToHealthRoom/AF_Sign_Table pos (-0.002,-0.073,2.240) bounds Center: (0.00, -0.07, 2.24), Extents: (0.00, 0.00, 0.00) scale (0.001,0.001,0.001) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,GuideArrow
+- AF_Guide_ToHealthRoom/AF_Sign_Door pos (1.108,0.997,-1.536) bounds Center: (1.11, 1.00, -1.54), Extents: (0.00, 0.00, 0.00) scale (0.001,0.001,0.001) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,GuideArrow
+- AF_RoomIntro/AF_Sign_RoomIntro pos (-0.738,0.567,-3.844) bounds Center: (-0.74, 0.57, -3.84), Extents: (0.00, 0.00, 0.00) scale (0.001,0.001,0.001) comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas,GuideArrow
+- capture dump05_top.png
+- capture dump05_door_out.png
+- capture dump05_inside.png
+
+## Scene 06
+- screen ResultTablet/Screen pos (-0.148,-1.668,4.829) rot (9.546,299.982,0.000) lossy (0.000,0.000,0.000) rect (2000.00, 1470.00)
+- root ResultTablet bounds Center: (-0.22, -1.71, 4.88), Extents: (0.37, 0.47, 0.57)
+  - up: Screen comps Canvas,CanvasScaler,GraphicRaycaster,VRCanvas
+  - up: ResultTablet comps 
+- Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI pos (1.050,-2.450,5.079) bounds Center: (1.05, -2.37, 5.08), Extents: (0.13, 0.08, 0.07)
+- Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI/Tablet_Body pos (1.050,-2.372,5.058) bounds Center: (1.05, -2.37, 5.06), Extents: (0.13, 0.07, 0.05)
+- Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI/Tablet_Camera pos (1.050,-2.304,5.091) bounds Center: (1.05, -2.30, 5.09), Extents: (0.00, 0.00, 0.00)
+- Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI/Tablet_Screen pos (1.050,-2.369,5.054) bounds Center: (1.05, -2.37, 5.05), Extents: (0.12, 0.06, 0.04)
+- Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI/Tablet_Stand pos (1.050,-2.408,5.118) bounds Center: (1.05, -2.41, 5.12), Extents: (0.06, 0.04, 0.03)
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tray_Wall_B pos (-2.445,-2.404,5.738) bounds Center: (-2.44, -2.40, 5.74), Extents: (0.00, 0.02, 0.16)
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tray_Wall_F pos (-2.231,-2.404,5.738) bounds Center: (-2.23, -2.40, 5.74), Extents: (0.00, 0.02, 0.16)
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tray_Wall_L pos (-2.338,-2.404,5.581) bounds Center: (-2.34, -2.40, 5.58), Extents: (0.11, 0.02, 0.00)
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tray_Wall_R pos (-2.338,-2.404,5.895) bounds Center: (-2.34, -2.40, 5.90), Extents: (0.11, 0.02, 0.00)
+- exam_room/Wall_Back pos (0.000,-1.798,3.709) bounds Center: (0.00, -1.80, 3.71), Extents: (2.60, 1.40, 0.05)
+- exam_room/Wall_Left pos (2.650,-1.798,6.109) bounds Center: (2.65, -1.80, 6.11), Extents: (0.05, 1.40, 2.35)
+- exam_room/Wall_Left_Cap pos (2.570,-2.193,6.109) bounds Center: (2.57, -2.19, 6.11), Extents: (0.02, 0.01, 2.35)
+- exam_room/Wall_Left_Skirting pos (2.565,-3.158,6.109) bounds Center: (2.57, -3.16, 6.11), Extents: (0.01, 0.04, 2.35)
+- exam_room/Wall_Left_Wainscot pos (2.585,-2.698,6.109) bounds Center: (2.59, -2.70, 6.11), Extents: (0.02, 0.50, 2.35)
+- exam_room/Wall_Right pos (-2.650,-1.798,6.109) bounds Center: (-2.65, -1.80, 6.11), Extents: (0.05, 1.40, 2.35)
+- exam_room/Wall_Right_WoodPanel pos (-2.585,-1.798,5.859) bounds Center: (-2.59, -1.80, 5.86), Extents: (0.02, 1.40, 0.80)
+- exam_room/Wall_Front pos (0.000,-1.798,8.509) bounds Center: (0.00, -1.80, 8.51), Extents: (2.60, 1.40, 0.05)
+- ResultTablet pos (-0.162,-1.670,4.837) bounds Center: (-0.22, -1.71, 4.88), Extents: (0.37, 0.47, 0.57)
+- PatientSpot pos (0.280,-3.198,5.459) bounds Center: (0.30, -2.20, 5.36), Extents: (0.26, 0.50, 0.33)
+- rig (0.624,-2.698,4.383) rot (0.000,342.255,0.000) eye (0.624,-2.698,4.383) fwd (-0.305,0.000,0.952)
+- capture dump06_view.png
+

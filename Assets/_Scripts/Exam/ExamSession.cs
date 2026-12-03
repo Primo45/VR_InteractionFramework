@@ -17,16 +17,18 @@ public static class ExamSession
     public static bool ScaleZeroed, OnScale, WeightMeasured, HeightMeasured, AnthroSaved;
     // blood pressure
     public static string Cuff = "";
-    public static bool Rested, Positioned, CuffOn, BPSaved;
+    public static bool Rested, Positioned, CuffOn, BPSaved, CuffReturned;
     public static readonly List<Vector2Int> Readings = new List<Vector2Int>();
     // blood draw
     public static readonly List<string> BloodSteps = new List<string>();
     public static bool Gloves, Tourniquet, Alcohol, Drawn, Released, Labeled, LabelCorrect, Disposed;
-    public static bool SwabBinned, CottonBinned, GlovesOff;
+    public static bool SwabBinned, CottonBinned, GlovesOff, NeedleOut;
     public static float WipeProgress;
     // analyzer
     public static bool TubeLoaded, ResultReady, BloodSaved;
     public static string TestChosen = "";
+    /// <summary>The player ended the physical exam with the floating button before every exam was done.</summary>
+    public static bool EndedEarly;
 
     public static readonly List<string> Errors = new List<string>();
     public static readonly List<string> Log = new List<string>();
@@ -46,10 +48,10 @@ public static class ExamSession
     {
         PatientCode = null; Vitals = null;
         ScaleZeroed = OnScale = WeightMeasured = HeightMeasured = AnthroSaved = false;
-        Cuff = ""; Rested = Positioned = CuffOn = BPSaved = false; Readings.Clear();
+        Cuff = ""; Rested = Positioned = CuffOn = BPSaved = CuffReturned = false; Readings.Clear();
         BloodSteps.Clear(); Gloves = Tourniquet = Alcohol = Drawn = Released = Labeled = LabelCorrect = Disposed = false;
-        SwabBinned = CottonBinned = GlovesOff = false; WipeProgress = 0f;
-        TubeLoaded = ResultReady = BloodSaved = false; TestChosen = "";
+        SwabBinned = CottonBinned = GlovesOff = NeedleOut = false; WipeProgress = 0f;
+        TubeLoaded = ResultReady = BloodSaved = false; TestChosen = ""; EndedEarly = false;
         Errors.Clear(); Log.Clear();
     }
 
@@ -61,7 +63,11 @@ public static class ExamSession
     /// <summary>Used things are in the right bins (needle in the sharps box, swab + cotton in the waste bin) and the gloves are off.</summary>
     public static bool BloodCleanUp => Disposed && SwabBinned && CottonBinned && GlovesOff;
     public static bool BloodDone => Labeled && ResultReady && BloodSaved && TestChosen == Vitals?.BloodTest && BloodCleanUp;
-    public static bool RequiredDone => Vitals != null && AnthroSaved && (!NeedsBP || BPSaved) && (!NeedsBlood || BloodDone);
+    /// <summary>BP is complete once the average is saved and the cuff is taken off the arm and put back on the monitor.</summary>
+    public static bool BPDone => BPSaved && CuffReturned;
+    public static bool RequiredDone => Vitals != null && AnthroSaved && (!NeedsBP || BPDone) && (!NeedsBlood || BloodDone);
+    /// <summary>The exam is over: everything required is done, or the player ended it early.</summary>
+    public static bool Finished => RequiredDone || EndedEarly;
 
     public static Vector2Int BPAverage
     {
@@ -87,10 +93,12 @@ public static class ExamSession
         Item(true, AnthroSaved, "ชั่งน้ำหนัก/วัดส่วนสูง");
         Item(NeedsBP, BPSaved, "วัดความดันโลหิต");
         Item(NeedsBP, Readings.Count >= 2, "วัดความดันครั้งที่ 2");
+        Item(NeedsBP, CuffReturned, "ถอดผ้าพันแขนและเก็บคืนที่เดิม");
         Item(NeedsBlood, Labeled && Drawn, "เจาะเลือดและติดฉลาก");
         Item(NeedsBlood, Disposed, "ทิ้งเข็มลงภาชนะของมีคม");
         Item(NeedsBlood, SwabBinned && CottonBinned && GlovesOff, "ทิ้งสำลี/ถอดถุงมือลงถังขยะติดเชื้อ");
         Item(NeedsBlood, ResultReady && BloodSaved && TestChosen == Vitals?.BloodTest, "ตรวจวิเคราะห์และบันทึกผลเลือด (" + (Vitals?.BloodTestName ?? "") + ")");
+        if (EndedEarly && s.Missing.Count > 0) s.Missing.Insert(0, "สิ้นสุดการตรวจร่างกายก่อนตรวจครบ");
         int pct = s.Required > 0 ? Mathf.RoundToInt(100f * s.Done / s.Required) : 0;
         s.Score = Mathf.Clamp(pct - 10 * Errors.Count, 0, 100);
         s.Measured = MeasuredText();

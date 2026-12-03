@@ -132,5 +132,32 @@ PrefabInstance:
     - {fileID: 3535981195166916968, guid: 6cbcd66754703ed47a950b7c9a0b2a00, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 497997690948949926, guid: 6cbcd66754703ed47a950b7c9a0b2a00,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5647378197242044764}
   m_SourcePrefab: {fileID: 100100000, guid: 6cbcd66754703ed47a950b7c9a0b2a00, type: 3}
+--- !u!1 &3540160835953306592 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 497997690948949926, guid: 6cbcd66754703ed47a950b7c9a0b2a00,
+    type: 3}
+  m_PrefabInstance: {fileID: 4019484404144749638}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5647378197242044764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3540160835953306592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d018b660f03515f4686547cf3afe8ee8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientBodyInfo
+  forearmRadius: 0.05604347
+  upperArmRadius: 0.06446482
+  headTopAboveHeadBone: 0.19078791
+  hasLongSleeve: 0
+  rollSeconds: 1.2

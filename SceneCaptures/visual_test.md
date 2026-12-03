@@ -1,0 +1,15 @@
+- patient DL03: long sleeve True, forearm r 0.056, head top 0.191
+- shot vis_1_chair_sleeve_down.png
+- at the bed: sleeve rolled 1.00, target circle True
+- shot vis_2_bed_sleeve_rolled.png
+- gloves on True, gloved meshes 23
+- shot vis_3_wipe_guide.png
+- wipe 1.00 alcohol True, deepest 0.0 cm into the arm
+- laser on the target True, laser shown True
+- shot vis_4_laser.png
+- drawn True
+- shot vis_5_needle_in.png
+- shot vis_6_blood_table_runtime.png
+- shot vis_7_bp_table_runtime.png
+- toolbar showing True
+- shot vis_8_toolbar.png

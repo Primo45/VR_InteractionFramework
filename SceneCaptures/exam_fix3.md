@@ -1,0 +1,23 @@
+# Exam fix round 3
+
+- BP monitor turned 0° (front now +z, towards the player), at the back of the table (-2.13, -2.35, 4.55)
+- 4 cuffs folded, in a row at the front edge (x -2.51..-1.75)
+- unpacked prefab instance Blood_Collection_Set
+  - Tool_Gloves: 14 meshes moved inside
+  - Tool_Tourniquet: 1 meshes moved inside
+  - Tool_Needle: 10 meshes moved inside
+  - Tool_AlcoholSwab: 3 meshes moved inside
+- old swab pads + single cotton ball replaced by the cotton jar + alcohol bottle
+- cotton jar with 5 cotton balls at (2.29, -2.43, 7.66)
+- labels: gloves, tourniquet, needle, cotton jar, alcohol bottle, tubes (alternating heights, 4 cm behind)
+- target circle on the skin, needle laser, glove material (both hands)
+- BP START: large key on the monitor front (finger or laser + trigger)
+- scale ON/ZERO: large key above the control box (turns to the player)
+- SmoothLocomotion jump [None] sprint [None]
+- LocomotionManager toggle [LeftThumbstickDown]
+- toolbar (zoom ×5 + สิ้นสุดการตรวจร่างกาย + confirm page), ViewZoom on the rig
+- capture fix3_bp_player.png
+- capture fix3_bp_close.png
+- capture fix3_blood_table.png
+- capture fix3_jar_close.png
+- capture fix3_toolbar.png

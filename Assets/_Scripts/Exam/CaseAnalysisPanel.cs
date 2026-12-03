@@ -81,12 +81,15 @@ public class CaseAnalysisPanel : MonoBehaviour
         // physical exam: grouped values the player measured and saved
         var v = ExamSession.Vitals;
         var e = new StringBuilder();
+        const string NotDone = "   <color=#C0392B>ไม่ได้ตรวจ — ไม่มีข้อมูล</color>\n";
+        if (ExamSession.EndedEarly)
+            e.Append("<color=#E0901F><b>สิ้นสุดการตรวจก่อนครบ</b> — แสดงเฉพาะผลที่บันทึกไว้จริง</color>\n\n");
         if (v != null)
         {
             e.Append("<b><color=#2F7DE1>สัดส่วนร่างกาย</color></b>\n");
             if (ExamSession.AnthroSaved)
                 e.Append($"   น้ำหนัก <b>{v.WeightKg.ToString("0.0", CultureInfo.InvariantCulture)}</b> kg   ส่วนสูง <b>{v.HeightCm:0}</b> cm\n   BMI <b>{v.BMI.ToString("0.0", CultureInfo.InvariantCulture)}</b> kg/m²  ({v.BmiText(v.BMI)})\n");
-            else e.Append("   <color=#8A93A0>ยังไม่ได้บันทึก</color>\n");
+            else e.Append(NotDone);
             e.Append("\n<b><color=#2F7DE1>ความดันโลหิต</color></b>\n");
             if (ExamSession.BPSaved)
             {
@@ -94,10 +97,10 @@ public class CaseAnalysisPanel : MonoBehaviour
                 var a = ExamSession.BPAverage;
                 e.Append($"   ค่าเฉลี่ย <b>{a.x}/{a.y}</b> mmHg  (ผ้าพันแขน {ExamSession.Cuff})\n");
             }
-            else e.Append(ExamSession.NeedsBP ? "   <color=#8A93A0>ยังไม่ได้บันทึก</color>\n" : "   <color=#8A93A0>ไม่ได้ตรวจในเคสนี้</color>\n");
+            else e.Append(ExamSession.NeedsBP ? NotDone : "   <color=#8A93A0>ไม่ต้องตรวจในเคสนี้</color>\n");
             e.Append("\n<b><color=#2F7DE1>ผลตรวจเลือด</color></b>\n");
             if (ExamSession.BloodSaved) e.Append("   ").Append(v.BloodResultText().Replace("\n", "\n   ")).Append('\n');
-            else e.Append(ExamSession.NeedsBlood ? "   <color=#8A93A0>ยังไม่ได้บันทึก</color>\n" : "   <color=#8A93A0>ไม่ได้ตรวจในเคสนี้</color>\n");
+            else e.Append(ExamSession.NeedsBlood ? NotDone : "   <color=#8A93A0>ไม่ต้องตรวจในเคสนี้</color>\n");
         }
         if (txtExam) txtExam.text = e.ToString().TrimEnd();
     }

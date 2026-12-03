@@ -1,0 +1,32 @@
+# Patients: body info + sleeves
+
+- DL01: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.6 cm, long-sleeve meshes 0
+- DL02: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.5 cm, long-sleeve meshes 0
+- DL03: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.1 cm, long-sleeve meshes 4 (new, 334 vertices roll)
+- DL04: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.5 cm, long-sleeve meshes 0
+- DL05: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.1 cm, long-sleeve meshes 4
+- DL06: forearm r 4.0 cm, upper arm r 4.8 cm, head top +18.4 cm, long-sleeve meshes 0
+- DL07: forearm r 5.6 cm, upper arm r 6.4 cm, head top +17.3 cm, long-sleeve meshes 5 (new, 1051 vertices roll)
+- DL08: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.5 cm, long-sleeve meshes 4 (new, 486 vertices roll)
+- DL09: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.7 cm, long-sleeve meshes 4
+- DL10: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.4 cm, long-sleeve meshes 0
+- HT01: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.7 cm, long-sleeve meshes 4 (new, 1034 vertices roll)
+- HT02: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.4 cm, long-sleeve meshes 4
+- HT03: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.6 cm, long-sleeve meshes 0
+- HT04: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.3 cm, long-sleeve meshes 0
+- HT05: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.1 cm, long-sleeve meshes 0
+- HT06: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.4 cm, long-sleeve meshes 0
+- HT07: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.7 cm, long-sleeve meshes 5
+- HT08: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.5 cm, long-sleeve meshes 5 (new, 757 vertices roll)
+- HT09: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.7 cm, long-sleeve meshes 4 (new, 319 vertices roll)
+- HT10: forearm r 5.6 cm, upper arm r 6.4 cm, head top +17.3 cm, long-sleeve meshes 0
+- P01: forearm r 5.6 cm, upper arm r 6.4 cm, head top +21.5 cm, long-sleeve meshes 5 (new, 1016 vertices roll)
+- P02: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.4 cm, long-sleeve meshes 5 (new, 1075 vertices roll)
+- P03: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.7 cm, long-sleeve meshes 4
+- P04: forearm r 4.0 cm, upper arm r 4.8 cm, head top +18.4 cm, long-sleeve meshes 4
+- P05: forearm r 5.6 cm, upper arm r 6.4 cm, head top +17.3 cm, long-sleeve meshes 0
+- P06: forearm r 4.0 cm, upper arm r 4.8 cm, head top +18.4 cm, long-sleeve meshes 0
+- P07: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.7 cm, long-sleeve meshes 0
+- P08: forearm r 5.6 cm, upper arm r 6.4 cm, head top +19.1 cm, long-sleeve meshes 4
+- P09: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.7 cm, long-sleeve meshes 4
+- P10: forearm r 4.0 cm, upper arm r 4.8 cm, head top +19.4 cm, long-sleeve meshes 4 (new, 745 vertices roll)

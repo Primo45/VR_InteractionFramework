@@ -21,6 +21,9 @@ public class GazeFollowPanel : MonoBehaviour
     public float clearAngle = 36f;
     public float smooth = 4f;
     public bool follow = true;
+    [Tooltip("Never inside a wall: if a wall is closer than the panel, the panel comes in front of it")]
+    public bool avoidWalls = true;
+    public float minDistance = 0.45f;
 
     public float minZoom = 0.7f, maxZoom = 1.7f, zoomStep = 0.15f;
     static float savedZoom = 1f;
@@ -83,7 +86,18 @@ public class GazeFollowPanel : MonoBehaviour
         }
 
         Vector3 dir = Quaternion.Euler(0, yaw, 0) * Vector3.forward;
-        Vector3 target = head.position + dir * distance;
+        float dist = distance;
+        if (avoidWalls)
+        {
+            Vector3 to = dir * distance + Vector3.up * heightOffset;
+            foreach (var h in Physics.RaycastAll(head.position, to.normalized, to.magnitude + 0.12f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (!h.collider || h.collider.transform.IsChildOf(transform) || h.collider.transform.IsChildOf(head.root)) continue;
+                if (h.collider.attachedRigidbody && !h.collider.attachedRigidbody.isKinematic) continue;
+                dist = Mathf.Min(dist, Mathf.Max(minDistance, (h.distance - 0.12f) * distance / Mathf.Max(0.01f, to.magnitude)));
+            }
+        }
+        Vector3 target = head.position + dir * dist;
         target.y = head.position.y + heightOffset;
         float k = placed ? 1f - Mathf.Exp(-smooth * Time.deltaTime) : 1f;
         if (follow || !placed)
