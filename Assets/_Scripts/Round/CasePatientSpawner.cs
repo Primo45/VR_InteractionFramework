@@ -22,6 +22,14 @@ public class CasePatientSpawner : MonoBehaviour
     public TextMeshProUGUI caseLabel;
     public Transform labelRoot;
     public float labelHeight = 0.78f;
+    [Tooltip("Play mode: show the label only briefly, in the middle of the player's view, then fade it out (not above the patient's head)")]
+    public bool labelAsIntro = true;
+    const float introDelay = 1.5f, introSeconds = 5f, introFade = 1.2f, introDistance = 1.1f, introScale = 2f;
+    Camera introCam;
+
+    CanvasGroup introGroup;
+    float introStart = -1f;
+    bool introPlaced;
 
     public GameObject Current { get; private set; }
     public string CurrentCode { get; private set; }
@@ -34,6 +42,51 @@ public class CasePatientSpawner : MonoBehaviour
         if (!spawnOnStart) return;
         if (driveRound) CaseRound.EnsureStarted();
         Show(PatientRecordDatabase.GetOrSelectCurrentPatient());
+        if (labelAsIntro && Application.isPlaying) BeginIntro();
+    }
+
+    /// <summary>"เคสที่ n" in front of the player for a few seconds, then it fades away.</summary>
+    void BeginIntro()
+    {
+        if (labelRoot == null) return;
+        if (caseLabel != null && CaseRound.Active) caseLabel.text = $"เคสที่ {CaseRound.Number}";
+        introGroup = labelRoot.GetComponent<CanvasGroup>();
+        if (introGroup == null) introGroup = labelRoot.gameObject.AddComponent<CanvasGroup>();
+        introGroup.alpha = 0f; introGroup.interactable = false; introGroup.blocksRaycasts = false;
+        labelRoot.localScale *= introScale;
+        labelRoot.gameObject.SetActive(true);
+        introStart = Time.time; introPlaced = false;
+    }
+
+    /// <summary>The camera the player actually sees through (VRIF: CenterEyeAnchor), else Camera.main.</summary>
+    static Camera ViewCamera()
+    {
+        foreach (var c in Camera.allCameras)
+            if (c.name == "CenterEyeAnchor" && c.isActiveAndEnabled) return c;
+        Camera best = null;
+        foreach (var c in Camera.allCameras)
+            if (c.isActiveAndEnabled && c.targetTexture == null && (best == null || c.depth > best.depth)) best = c;
+        return best != null ? best : Camera.main;
+    }
+
+    void UpdateIntro()
+    {
+        if (introStart < 0f || labelRoot == null) return;
+        if (introCam == null || !introCam.isActiveAndEnabled) introCam = ViewCamera();
+        var cam = introCam;
+        if (cam != null)
+        {
+            var c = cam.transform;
+            Vector3 target = c.position + Flat(c.forward) * introDistance + Vector3.down * 0.05f;
+            labelRoot.position = introPlaced ? Vector3.Lerp(labelRoot.position, target, 1f - Mathf.Exp(-6f * Time.deltaTime)) : target;
+            introPlaced = true;
+            var d = labelRoot.position - c.position; d.y = 0;
+            if (d.sqrMagnitude > 1e-4f) labelRoot.rotation = Quaternion.LookRotation(d.normalized, Vector3.up);
+        }
+        float t = Time.time - introStart - introDelay;   // wait for the scene fade-in first
+        float a = t < 0f ? 0f : t < 0.3f ? t / 0.3f : t < introSeconds ? 1f : 1f - (t - introSeconds) / Mathf.Max(0.01f, introFade);
+        introGroup.alpha = Mathf.Clamp01(a);
+        if (t >= introSeconds + introFade) { introStart = -1f; labelRoot.gameObject.SetActive(false); }
     }
 
     public static string Key(string code) => (code ?? "").Replace(" ", "").ToUpperInvariant();
@@ -79,6 +132,7 @@ public class CasePatientSpawner : MonoBehaviour
     void LateUpdate()
     {
         Pin();
+        if (labelAsIntro && Application.isPlaying) { UpdateIntro(); return; }
         if (labelRoot != null && Camera.main != null)
         {
             var d = labelRoot.position - Camera.main.transform.position; d.y = 0;
@@ -97,7 +151,7 @@ public class CasePatientSpawner : MonoBehaviour
     {
         if (caseLabel != null)
             caseLabel.text = CaseRound.Active ? $"ผู้ป่วยเคสที่ {CaseRound.Number} / {CaseRound.Total}" : "ผู้ป่วย";
-        if (labelRoot != null)
+        if (labelRoot != null && !(labelAsIntro && Application.isPlaying))
         {
             Transform at = seatPoint != null ? seatPoint : transform;
             labelRoot.position = at.position + Vector3.up * labelHeight;
