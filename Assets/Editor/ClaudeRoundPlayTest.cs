@@ -185,6 +185,7 @@ public static class ClaudeRoundPlayTest
         Q("height", () => Click(c.btnHeight), 5f);
         Q("shot height", () => { var at = c.stadiometerSpot.position + Vector3.up * 1.0f; Shot($"exam_play_{tag}2_height.png", at + new Vector3(-1.4f, 0.5f, -1.5f), at); }, 0.2f);
         Q("save anthro", () => Click(c.btnSaveAnthro), 0.5f);
+        Q("shot bmi", () => { if (c.bmiPointer) { var t = c.bmiPointer.transform; Shot($"exam_play_{tag}2b_bmi.png", t.position - t.forward * 0.9f + Vector3.up * 0.15f, t.position - t.right * 0.2f); } }, 0.2f);
         Q("back to chair", () => Click(c.btnBackToChair), 7f);
         if (v.HasBP)
         {
@@ -202,17 +203,19 @@ public static class ClaudeRoundPlayTest
         {
             Q("go bed", () => Click(c.btnGoBed), 8f);
             Q("shot bed", () => { var at = c.bedSeat.position + Vector3.up * 0.3f; Shot($"exam_play_{tag}4_bed.png", at + new Vector3(-1.5f, 0.5f, 0.3f), at); }, 0.2f);
-            if (mistakes) { Q("alcohol first", () => Click(c.btnAlcohol), 0.3f); Q("gloves", () => Click(c.btnGloves), 0.3f); Q("tourniquet", () => Click(c.btnTourniquet), 0.3f); }
-            else { Q("gloves", () => Click(c.btnGloves), 0.3f); Q("tourniquet", () => Click(c.btnTourniquet), 0.3f); Q("alcohol", () => Click(c.btnAlcohol), 0.3f); }
-            Q("draw", () => Click(c.btnDraw), 3f);
-            Q("release", () => Click(c.btnRelease), 0.3f);
+            // the blood steps are done with the real instruments on the tray (hand tools touch the patient's arm)
+            if (mistakes) { Q("alcohol first", () => c.UseTool("alcohol"), 0.3f); Q("gloves", () => c.UseTool("gloves"), 0.3f); Q("tourniquet", () => c.UseTool("tourniquet"), 0.3f); }
+            else { Q("gloves", () => c.UseTool("gloves"), 0.3f); Q("tourniquet", () => c.UseTool("tourniquet"), 0.3f); Q("alcohol", () => c.UseTool("alcohol"), 0.3f); }
+            Q("shot arm", () => { var at = c.ArmPoint(); Shot($"exam_play_{tag}4b_arm.png", at + new Vector3(-0.9f, 0.35f, 0.5f), at); }, 0.2f);
+            Q("draw", () => c.UseTool("draw"), 3f);
+            Q("release", () => c.UseTool("release"), 0.3f);
             Q("label", () =>
             {
                 int k = 0;
                 for (int i = 0; i < c.txtLabels.Length; i++) if (c.txtLabels[i].text.Contains(ExamSession.PatientCode)) k = i;
                 Click(c.btnLabels[k]);
             }, 0.3f);
-            Q("dispose", () => Click(c.btnDispose), 0.3f);
+            Q("dispose", () => c.UseTool("dispose"), 0.3f);
             Q("load tube", () => Click(c.btnLoadTube), 0.3f);
             if (mistakes) { Q("wrong test", () => Click(v.BloodTest == "lipid" ? c.btnTestGlucose : c.btnTestLipid), 0.3f); Q("run wrong", () => Click(c.btnRunTest), 5f); }
             Q("test", () => Click(v.BloodTest == "lipid" ? c.btnTestLipid : c.btnTestGlucose), 0.3f);

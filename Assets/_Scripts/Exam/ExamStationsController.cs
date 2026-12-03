@@ -47,6 +47,13 @@ public class ExamStationsController : MonoBehaviour
     public Button btnLoadTube, btnTestGlucose, btnTestLipid, btnRunTest;
     [Header("5 EMR")]
     public TextMeshProUGUI txtEMR;
+    [Tooltip("Live BMI screen laid over the EMR tablet on the desk")]
+    public TextMeshProUGUI txtTabletBMI;
+    [Tooltip("Arrow + 'ดูผลการบันทึก BMI ได้ที่นี่', shown once the BMI is recorded")]
+    public GameObject bmiPointer;
+    [Header("Real instruments")]
+    [Tooltip("Opening of the sharps container (needle is dropped here)")]
+    public Transform sharpsPoint;
 
     [Tooltip("Seconds that stand for the 5-minute rest before measuring blood pressure")]
     public float restSeconds = 5f;
@@ -102,6 +109,31 @@ public class ExamStationsController : MonoBehaviour
         RefreshAll();
     }
 
+    /// <summary>A hand-held instrument touched the patient's arm (or the sharps box): do that blood-draw step.</summary>
+    public void UseTool(string step)
+    {
+        if (!Gate()) return;
+        if (step == "draw") StartCoroutine(Draw());
+        else BloodStep(step);
+    }
+
+    public bool HasPatientArm => spawner && spawner.Anim;
+
+    /// <summary>Inside of the elbow of the arm used for blood draws (right arm).</summary>
+    public Vector3 ArmPoint()
+    {
+        var pose = spawner && spawner.Current ? PatientArmPose.On(spawner.Current) : null;
+        return pose ? pose.ElbowPoint(false) : Vector3.one * 9999f;
+    }
+
+    void ArmPose(bool leftArm, PatientArmPose.Kind k)
+    {
+        if (!spawner || !spawner.Current) return;
+        PatientArmPose.On(spawner.Current).Set(leftArm, k);
+    }
+
+    void ArmsDown() { if (spawner && spawner.Current) PatientArmPose.On(spawner.Current).Clear(); }
+
     void Wire(Button b, Action a) { if (b) b.onClick.AddListener(() => { if (Gate()) a(); }); }
 
     /// <summary>Instruments are used after the 6 history topics are saved.</summary>
@@ -128,6 +160,7 @@ public class ExamStationsController : MonoBehaviour
         busy = true;
         Status(txtAnthroStatus, "เชิญผู้ป่วยถอดรองเท้าแล้วขึ้นยืนบนเครื่องชั่ง…");
         ExamSession.Event("patient to scale");
+        ArmsDown();
         if (cuffVisual && cuffVisual.activeSelf) { cuffVisual.SetActive(false); ExamSession.CuffOn = false; }
         yield return spawner.WalkTo(scaleSpot.position, scaleSpot.forward);
         ExamSession.OnScale = true;
@@ -192,6 +225,7 @@ public class ExamStationsController : MonoBehaviour
         busy = true;
         if (headPlate) headPlate.position = new Vector3(headPlate.position.x, headPlateTopY, headPlate.position.z);
         if (tourniquetVisual) tourniquetVisual.SetActive(false);
+        ArmsDown();
         yield return spawner.ReturnToChair();
         ExamSession.OnScale = false;
         busy = false;
@@ -229,6 +263,7 @@ public class ExamStationsController : MonoBehaviour
     {
         if (!spawner.OnMainChair) { Status(txtBPStatus, "ให้ผู้ป่วยกลับไปนั่งที่เก้าอี้ก่อน"); return; }
         ExamSession.Positioned = true; ExamSession.Event("posture ok");
+        ArmPose(true, PatientArmPose.Kind.RestOnTable);
         Status(txtBPStatus, "จัดท่าแล้ว: นั่งพิงพนัก เท้าวางราบ ไม่ไขว่ห้าง แขนวางระดับหัวใจ");
         RefreshAll();
     }
@@ -294,6 +329,7 @@ public class ExamStationsController : MonoBehaviour
         Status(txtBPStatus, "<color=#28A862>บันทึกความดันแล้ว</color> — ถอดผ้าพันแขนแล้ว");
         if (cuffVisual) cuffVisual.SetActive(false);
         ExamSession.CuffOn = false;
+        ArmPose(true, PatientArmPose.Kind.None);
         RefreshAll();
     }
 
@@ -311,9 +347,12 @@ public class ExamStationsController : MonoBehaviour
         busy = true;
         Status(txtBloodStatus, "เชิญผู้ป่วยนั่งที่เตียงตรวจ เหยียดแขน…");
         if (cuffVisual) cuffVisual.SetActive(false);
+        ArmsDown();
         yield return spawner.WalkTo(bedFeet.position, bedSeat.forward, bedSeat);
+        ArmPose(false, PatientArmPose.Kind.Extended);
+        yield return new WaitForSeconds(0.8f);
         busy = false;
-        Status(txtBloodStatus, "ผู้ป่วยนั่งพร้อมแล้ว เริ่มจาก: สวมถุงมือ");
+        Status(txtBloodStatus, "ผู้ป่วยนั่งเหยียดแขนขวาพร้อมแล้ว — หยิบอุปกรณ์บนถาดด้วยมือ แล้วนำไปที่ข้อพับแขนผู้ป่วย");
         RefreshAll();
     }
 
@@ -504,7 +543,12 @@ public class ExamStationsController : MonoBehaviour
             string m = ExamSession.MeasuredText();
             txtEMR.text = $"<b>EMR · {v.Code}</b>  {v.Name}\n<size=80%>{req}</size>\n" + (string.IsNullOrEmpty(m) ? "<color=#6B7685>ยังไม่มีผลตรวจ</color>" : m.Replace("  ", "\n"));
         }
-        if (!HistorySession.AllSaved) SetAll("ซักประวัติให้ครบ 6 หัวข้อก่อน แล้วเริ่มตรวจตามลูกศร");
+        if (txtTabletBMI)
+            txtTabletBMI.text = ExamSession.AnthroSaved
+                ? $"<size=70%><color=#6B7685>น้ำหนัก {v.WeightKg.ToString("0.0", CultureInfo.InvariantCulture)} kg · ส่วนสูง {v.HeightCm:0} cm</color></size>\n<b>BMI <size=160%>{v.BMI.ToString("0.0", CultureInfo.InvariantCulture)}</size></b> <size=65%>kg/m²</size>\n<size=80%>{v.BmiText(v.BMI)}</size>"
+                : "<size=80%><color=#6B7685>รอบันทึกน้ำหนัก / ส่วนสูง</color></size>";
+        if (bmiPointer && bmiPointer.activeSelf != ExamSession.AnthroSaved) bmiPointer.SetActive(ExamSession.AnthroSaved);
+        if (!HistorySession.AllSaved) SetAll("ซักประวัติให้ครบ 6 หัวข้อก่อน แล้วจึงเริ่มตรวจร่างกาย");
     }
 
     void Update()
