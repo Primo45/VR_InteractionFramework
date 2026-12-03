@@ -1,0 +1,44 @@
+# Scene 04: panels face the player
+
+- tag  Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/BP_Btn_Start/StartLabel (scale 0.00060)
+- tag  Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_S/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_M/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_L/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_XL/NameTag (scale 0.00068)
+- skip Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI/EMR_LiveBMI
+- tag  Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Gloves/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Tourniquet/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_AlcoholSwab/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Needle/NameTag (scale 0.00068)
+- tag  Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Cotton/NameTag (scale 0.00068)
+- skip NextPanel
+- face CasePatient/CaseLabel (w 0.48 m)
+- tag  CasePatient/PatientSpeech (scale 0.00090)
+- skip HistoryFolder
+- tag  HistoryReadyBanner (scale 0.00110)
+- tag  InstrumentArrows/Arrow_Station_1_Weight_Height/Sign (scale 0.00090)
+- tag  InstrumentArrows/Arrow_BP_Monitor_Cuffs/Sign (scale 0.00090)
+- tag  InstrumentArrows/Arrow_Blood_Collection_Set/Sign (scale 0.00090)
+- tag  InstrumentArrows/Arrow_Blood_Analyzer/Sign (scale 0.00090)
+- skip InstrumentArrows/Arrow_07_EMR_Tablet_BMI/Sign
+- face ExamStations/Station1_Panel (w 0.81 m)
+- face ExamStations/Station2_BP_Panel (w 0.90 m)
+- face ExamStations/Station3_Blood_Panel (w 0.90 m)
+- face ExamStations/Station4_Analyzer_Panel (w 0.72 m)
+- face ExamStations/Station5_EMR_Panel (w 0.72 m)
+- tag  ExamStations/Scale_ControlBox/ZeroButton/Label (scale 0.00059)
+- tag  ExamStations/HeadPlate_Handle/NameTag (scale 0.00068)
+- skip ExamStations/WipeGuide
+- skip BMI_Pointer
+- skip CaseAnalysis
+- 4 cuff tags spaced 7.5 cm apart
+
+faced 6, tags 18, skipped 7
+  - Station1_Panel rect 900x820, masks 0
+- face_anthro.png: panel Station1_Panel, angle to the eye after turning 0.0°
+  - Station2_BP_Panel rect 1000x1000, masks 0
+- face_bp.png: panel Station2_BP_Panel, angle to the eye after turning 0.0°
+  - Station3_Blood_Panel rect 1000x1060, masks 0
+- face_blood.png: panel Station3_Blood_Panel, angle to the eye after turning 0.0°
+  - Station4_Analyzer_Panel rect 800x1000, masks 0
+- face_analyzer.png: panel Station4_Analyzer_Panel, angle to the eye after turning 0.0°

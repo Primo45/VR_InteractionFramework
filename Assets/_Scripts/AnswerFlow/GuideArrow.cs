@@ -19,7 +19,7 @@ public class GuideArrow : MonoBehaviour
         if (!faceCamera) transform.localScale = baseScale * (1f + 0.08f * s);
         else
         {
-            if (!cam) cam = Camera.main;
+            if (!cam || !cam.isActiveAndEnabled) cam = GazeFollowPanel.ViewCamera();
             if (cam)
             {
                 var d = transform.position - cam.transform.position; d.y = 0;
