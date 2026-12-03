@@ -34,12 +34,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Eyes_Copy
-  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: 8e614ef7dd1fb2341b3919faca78e41d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _GLOSSYREFLECTIONS_OFF
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -126,6 +126,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _Iris:
         m_Texture: {fileID: 2800000, guid: 2040565ba6dceff47ae04078c18a8970, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _IrisTex:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -217,6 +221,10 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Sclera:
+        m_Texture: {fileID: 2800000, guid: fedb3d84308d4884d84be95992a95010, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ScleraTex:
         m_Texture: {fileID: 2800000, guid: fedb3d84308d4884d84be95992a95010, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -339,9 +347,12 @@ Material:
     - _Ior: 1.5
     - _IridescenceMask: 1
     - _IridescenceThickness: 1
+    - _IrisAspect: 0.9680161
+    - _IrisRadius: 0.17908075
     - _Iris_Brightness: 4
     - _Iris_Normal_Strength: 0.15
     - _Iris_Size: 2
+    - _Limbal: 0.7
     - _Limbal_Ring_Multiply: 1
     - _Limbal_Ring_Opacity: 1.4
     - _Limbal_Ring_Power: 0.5
@@ -362,6 +373,7 @@ Material:
     - _PPDPrimitiveLength: 1
     - _PPDPrimitiveWidth: 1
     - _Parallax: 0.005
+    - _PupilSize: 0.4
     - _Pupil_Size: 5.5
     - _QueueControl: 1
     - _QueueOffset: 0
@@ -434,7 +446,10 @@ Material:
     - _Eye_Color_Inner: {r: 0.5943396, g: 0.57166386, b: 0.08130119, a: 0}
     - _InvPrimScale: {r: 1, g: 1, b: 0, a: 0}
     - _IridescenceThicknessRemap: {r: 0, g: 1, b: 0, a: 0}
+    - _IrisCenter: {r: 0.4402036, g: 0.52421033, b: 0.51946384, a: 0.5080609}
+    - _IrisColor: {r: 0.2048, g: 0.12560001, b: 0.0696, a: 1}
     - _Rotation_Axis: {r: 1, g: 0, b: 0, a: 0}
+    - _ScleraTint: {r: 0.96, g: 0.94, b: 0.91, a: 1}
     - _Sclera_Tint: {r: 1, g: 1, b: 1, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
@@ -444,3 +459,4 @@ Material:
     - _UVMappingMask: {r: 1, g: 0, b: 0, a: 0}
     - _UVMappingMaskEmissive: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

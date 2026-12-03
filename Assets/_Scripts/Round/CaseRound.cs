@@ -23,13 +23,24 @@ public static class CaseRound
         public bool HasHealth;
         public int HealthScore;           // 0-100
         public int HealthGood, HealthBad;
+        // history taking
+        public bool HasHistory;
+        public int HistoryScore;          // key information obtained, 0-100
+        public int HistoryAsked, HistoryTopicsSaved, HistoryKeyGot, HistoryKeyTotal, HistoryQuickSaves;
+        public List<int> HistoryTopicsMissed = new List<int>();
+        public List<int> HistoryTopicsFull = new List<int>();
+        public List<string> HistoryMissedKey = new List<string>();
+        public List<string> HealthGoodNames = new List<string>(), HealthBadNames = new List<string>(), HealthMissingGroups = new List<string>();
+        public int Total;                 // weighted case score (ScoringRubric)
     }
 
     public struct Summary
     {
         public int Cases, Done, ColorCorrect;
-        public int AvgColorScore, AvgHealthScore, AvgTotal;
-        public bool Passed, PassColor, PassHealth;
+        public int AvgColorScore, AvgHealthScore, AvgHistoryScore, AvgTotal;
+        public bool Passed, PassColor, PassHealth, PassHistory, PassTotal;
+        public int[] TopicMissCount;      // per history topic: cases where key information was not obtained
+        public int QuickSaves;            // topics saved after asking at most one question while key info remained
     }
 
     static readonly List<string> codes = new List<string>();
@@ -50,9 +61,11 @@ public static class CaseRound
 
     /// <summary>Starts a new round of <paramref name="count"/> different patients in random order.
     /// <paramref name="firstCode"/> (optional) is kept as case 1.</summary>
-    public static void StartNew(int count = DefaultCaseCount, string firstCode = null)
+    public static void StartNew(int count = -1, string firstCode = null)
     {
+        if (count <= 0) count = ScoringRubric.Current.caseCount;
         codes.Clear(); Records.Clear(); Index = 0;
+        HistorySession.Clear();
         var all = new List<string>();
         foreach (var p in PatientRecordDatabase.AllPatients) all.Add(p.Code);
         for (int i = all.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (all[i], all[j]) = (all[j], all[i]); }
@@ -80,6 +93,7 @@ public static class CaseRound
     {
         if (!Active || IsLastCase) return false;
         Index++;
+        HistorySession.Clear();
         SelectCurrent();
         return true;
     }
@@ -98,6 +112,21 @@ public static class CaseRound
             HasHealth = hasHealth, HealthScore = hasHealth ? h.Score : 0,
             HealthGood = hasHealth ? h.Good : 0, HealthBad = hasHealth ? h.Bad : 0,
         };
+        if (hasHealth)
+        {
+            if (h.GoodNames != null) rec.HealthGoodNames = h.GoodNames;
+            if (h.BadNames != null) rec.HealthBadNames = h.BadNames;
+            if (h.MissingGroups != null) rec.HealthMissingGroups = h.MissingGroups;
+        }
+        if (HistorySession.HasData && HistorySession.PatientCode == p.Code)
+        {
+            var hs = HistorySession.Evaluate();
+            rec.HasHistory = true; rec.HistoryScore = hs.Score; rec.HistoryAsked = hs.QuestionsAsked;
+            rec.HistoryTopicsSaved = hs.TopicsSaved; rec.HistoryKeyGot = hs.KeyGot; rec.HistoryKeyTotal = hs.KeyTotal;
+            rec.HistoryQuickSaves = hs.QuickSaves; rec.HistoryTopicsMissed = hs.TopicsMissed; rec.HistoryTopicsFull = hs.TopicsFull;
+            rec.HistoryMissedKey = hs.MissedKeyQuestions;
+        }
+        rec.Total = ScoringRubric.Current.CaseTotal(rec.HistoryScore, rec.ColorScore, rec.HealthScore);
         if (r.HasChoice && System.Enum.TryParse(r.Chosen != null ? FindColorKey(r.Chosen) : "", out JarColor c)) rec.ChosenColor = c;
         Records.RemoveAll(x => x.Index == Index);
         Records.Add(rec);
@@ -113,24 +142,42 @@ public static class CaseRound
 
     /// <summary>Round verdict. Pass = at least <paramref name="minCorrect"/> colours correct
     /// AND an average 3อ. 3ส. score of at least <paramref name="minHealthAvg"/> %.</summary>
-    public static Summary Evaluate(int minCorrect, int minHealthAvg)
+    public static Summary Evaluate(int minCorrect, int minHealthAvg) => Evaluate(minCorrect, minHealthAvg, 0);
+
+    /// <summary>Round verdict. Pass = at least <paramref name="minCorrect"/> colours correct, an average
+    /// 3อ. 3ส. score of at least <paramref name="minHealthAvg"/> % and an average history (key information)
+    /// score of at least <paramref name="minHistoryAvg"/> %.</summary>
+    public static Summary Evaluate(int minCorrect, int minHealthAvg, int minHistoryAvg)
     {
-        var s = new Summary { Cases = Mathf.Max(Total, Records.Count), Done = Records.Count };
-        int colorSum = 0, healthSum = 0;
+        var s = new Summary { Cases = Mathf.Max(Total, Records.Count), Done = Records.Count, TopicMissCount = new int[HistorySession.TopicCount] };
+        int colorSum = 0, healthSum = 0, histSum = 0;
         foreach (var r in Records)
         {
             if (r.ColorCorrect) s.ColorCorrect++;
             colorSum += r.ColorScore;
             healthSum += r.HealthScore;
+            histSum += r.HistoryScore;
+            foreach (var t in r.HistoryTopicsMissed) if (t >= 0 && t < s.TopicMissCount.Length) s.TopicMissCount[t]++;
+            s.QuickSaves += r.HistoryQuickSaves;
         }
         int n = Mathf.Max(1, s.Cases);
         s.AvgColorScore = Mathf.RoundToInt((float)colorSum / n);
         s.AvgHealthScore = Mathf.RoundToInt((float)healthSum / n);
-        s.AvgTotal = Mathf.RoundToInt((s.AvgColorScore + s.AvgHealthScore) / 2f);
+        s.AvgHistoryScore = Mathf.RoundToInt((float)histSum / n);
+        s.AvgTotal = ScoringRubric.Current.CaseTotal(s.AvgHistoryScore, s.AvgColorScore, s.AvgHealthScore);
         s.PassColor = s.ColorCorrect >= minCorrect;
         s.PassHealth = s.AvgHealthScore >= minHealthAvg;
-        s.Passed = s.Done >= s.Cases && s.PassColor && s.PassHealth;
+        s.PassHistory = s.AvgHistoryScore >= minHistoryAvg;
+        s.PassTotal = s.AvgTotal >= ScoringRubric.Current.passTotal;
+        s.Passed = s.Done >= s.Cases && s.PassColor && s.PassHealth && s.PassHistory && s.PassTotal;
         return s;
+    }
+
+    /// <summary>Round verdict with the pass marks of the current rubric (rubric.json).</summary>
+    public static Summary Evaluate()
+    {
+        var r = ScoringRubric.Current;
+        return Evaluate(r.minCorrectCases, r.minHealth, r.minHistory);
     }
 
 #if UNITY_EDITOR
@@ -146,7 +193,16 @@ public static class CaseRound
             JarColor chosen = ok ? p.CorrectColor : (p.CorrectColor == JarColor.Yellow ? JarColor.Orange : JarColor.Yellow);
             var r = CaseResultData.Evaluate(p, true, chosen);
             int hs = healthScore(i);
+            // history: ask everything except topic (i % 6) question 1 when i is odd
+            HistorySession.Begin(p.Code);
+            for (int t = 0; t < HistorySession.TopicCount; t++)
+            {
+                for (int q = 0; q < PatientHistoryDatabase.QuestionsPerTopic; q++)
+                    if (!(i % 2 == 1 && (t == i % 6 || t == 4) && q == 1)) HistorySession.Ask(t, q);
+                HistorySession.Save(t);
+            }
             RecordCurrent(p, r, true, new HealthChoiceSession.Summary { Score = hs, Good = hs / 20, Bad = (100 - hs) / 20 });
+            HistorySession.Clear();
         }
         Index = count - 1;
     }

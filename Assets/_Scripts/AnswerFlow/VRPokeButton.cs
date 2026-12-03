@@ -41,7 +41,16 @@ public class VRPokeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         if (HasFingertips) foreach (var u in GetComponentsInChildren<UIButtonCollider>(true)) u.enabled = false;
     }
 
-    void OnDisable() { laser = finger = armed = false; if (rt) rt.localScale = baseScale; if (body) body.color = bodyColor; }
+    void OnEnable() { if (glow) glow.gameObject.SetActive(true); }
+    void OnDisable() { laser = finger = armed = false; if (rt) rt.localScale = baseScale; if (body) body.color = bodyColor; if (glow) glow.gameObject.SetActive(false); }
+
+    /// <summary>Changes the button's normal colour (the hover tint is applied on top of it).</summary>
+    public void SetBaseColor(Color c)
+    {
+        if (!btn) Awake();
+        bodyColor = c;
+        if (body && !(finger || laser)) body.color = c;
+    }
 
     public void OnPointerEnter(PointerEventData e) { laser = true; }
     public void OnPointerExit(PointerEventData e) { laser = false; }

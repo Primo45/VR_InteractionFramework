@@ -33,7 +33,7 @@ public static class ClaudeRoundPlayTest
     [InitializeOnLoadMethod]
     static void Resume()
     {
-        if (SessionState.GetBool("ClaudeRoundPT", false)) { EditorApplication.update -= Tick; EditorApplication.update += Tick; }
+        if (SessionState.GetBool("ClaudeRoundPT", false)) { EditorApplication.update -= Tick; EditorApplication.update += Tick; next = EditorApplication.timeSinceStartup + 4; }
     }
 
     static void Tick()
@@ -63,11 +63,36 @@ public static class ClaudeRoundPlayTest
                 var doc = GameObject.Find("Chair_Doctor");
                 if (doc && sp) { var eye = doc.transform.position + Vector3.up * 1.25f; ClaudeSceneCapture.Capture(Path.Combine(OutDir, $"round_play_s04_case{CaseRound.Number}.png"), eye, Quaternion.LookRotation(sp.seatPoint.position + Vector3.up * 0.5f - eye), 55f, null); }
             }
+            // history taking through the folder UI: odd cases ask everything, even cases only question 1
+            var hp = Object.FindFirstObjectByType<HistoryTakingPanel>();
+            bool nextHidden = hp && hp.nextPanel && !hp.nextPanel.activeInHierarchy;
+            if (hp)
+            {
+                for (int t = 0; t < HistorySession.TopicCount; t++)
+                {
+                    hp.Select(t);
+                    hp.Ask(0);
+                    if (CaseRound.Number % 2 == 1) hp.Ask(1);
+                    hp.Ask(0);                              // asking twice must not double count
+                    hp.SaveTopic();
+                    hp.Select(t); hp.Ask(1);                // locked topic must ignore new questions
+                }
+            }
+            var hs = HistorySession.Evaluate();
+            log.AppendLine($"  history: panel {(hp ? "ok" : "MISSING")}, next panel hidden before {nextHidden}, saved {hs.TopicsSaved}/6, asked {hs.QuestionsAsked}/12, key {hs.KeyGot}/{hs.KeyTotal} = {hs.Score}%, banner {(hp && hp.readyBanner ? hp.readyBanner.activeSelf : false)}");
+            step = 5; Wait(7f);
+        }
+        else if (step == 5)   // 6-second banner done → arrows + next panel
+        {
+            var hp = Object.FindFirstObjectByType<HistoryTakingPanel>();
+            var p = PatientRecordDatabase.CurrentPatient;
+            if (hp) log.AppendLine($"  after 7 s: banner {hp.readyBanner.activeSelf}, arrows {hp.instrumentArrows.activeSelf}, next panel {(hp.nextPanel ? hp.nextPanel.activeSelf : false)}");
             // answer: case 3 and 7 wrong, others right; 3อ3ส: mostly healthy
             bool right = CaseRound.Number != 3 && CaseRound.Number != 7;
             var chosen = right ? p.CorrectColor : (p.CorrectColor == PingPongJarTrigger.JarColor.Yellow ? PingPongJarTrigger.JarColor.Orange : PingPongJarTrigger.JarColor.Yellow);
             AssessmentSession.SetSelected(chosen);
-            HealthChoiceSession.Set(new[] { "brown_rice", "steamed_fish", "water", "running_shoes", CaseRound.Number % 2 == 0 ? "soda" : "water" });
+            if (CaseRound.Number == 1) HealthChoiceSession.Set(new[] { "brown_rice", "yoga_mat", "meditation_cushion", "hotline_1600", "hotline_1413" });   // perfect 3อ3ส
+            else HealthChoiceSession.Set(new[] { "brown_rice", "steamed_fish", "water", "running_shoes", CaseRound.Number % 2 == 0 ? "soda" : "postit_sleep" });
             SceneManager.LoadScene("Scene_06_Result");
             step = 1; Wait(3);
         }
@@ -78,6 +103,7 @@ public static class ClaudeRoundPlayTest
             var spawner = Object.FindFirstObjectByType<CasePatientSpawner>();
             string label = ctrl.btnNext.GetComponentInChildren<TextMeshProUGUI>(true).text;
             var rec = CaseRound.Records.LastOrDefault();
+            if (CaseRound.Records.Count > 0) { var lr = CaseRound.Records[CaseRound.Records.Count - 1]; log.AppendLine($"  scores: history {lr.HistoryScore} colour {lr.ColorScore} 3อ3ส {lr.HealthScore} (missing groups {string.Join(",", lr.HealthMissingGroups)}) total {lr.Total}; extra text has history {ctrl.txtExtra.text.Contains("ผลการซักประวัติ")}"); }
             log.AppendLine($"  S06: records {CaseRound.Records.Count}, last {rec?.Code} colour {(rec != null && rec.ColorCorrect ? "correct" : "wrong")} {rec?.ColorScore}% / 3อ3ส {rec?.HealthScore}%, model {(spawner && spawner.Current ? spawner.Current.name : "NONE")}, title '{ctrl.txtTitle?.text}', button '{label}'");
             if (CaseRound.Number == 1 || CaseRound.IsLastCase)
             {
@@ -102,7 +128,10 @@ public static class ClaudeRoundPlayTest
             var panel = ctrl.roundSummary;
             var s = CaseRound.Evaluate(panel.minCorrectCases, panel.minHealthAverage);
             log.AppendLine($"\n- summary shown: {panel.gameObject.activeInHierarchy}, next button hidden: {!ctrl.btnNext.gameObject.activeInHierarchy}");
-            log.AppendLine($"- result: colour correct {s.ColorCorrect}/{s.Cases}, avg colour {s.AvgColorScore}%, avg 3อ3ส {s.AvgHealthScore}%, verdict '{panel.txtVerdict.text}' (passed {s.Passed})");
+            log.AppendLine($"- result: colour correct {s.ColorCorrect}/{s.Cases}, avg colour {s.AvgColorScore}%, avg history {s.AvgHistoryScore}%, avg 3อ3ส {s.AvgHealthScore}%, total {s.AvgTotal}%, verdict '{panel.txtVerdict.text}' (passed {s.Passed})");
+            log.AppendLine($"- rubric file: {ScoringRubric.FilePath} exists {System.IO.File.Exists(ScoringRubric.FilePath)}; ai config exists {System.IO.File.Exists(AIEvaluator.ConfigPath)}");
+            log.AppendLine($"- data info: {panel.txtDataInfo?.text}");
+            log.AppendLine($"- analysis: {panel.txtFeedback.text.Replace("\n", " | ")}");
             log.AppendLine($"- codes: {string.Join(", ", CaseRound.Records.Select(r => r.Code))} (distinct {CaseRound.Records.Select(r => r.Code).Distinct().Count()})");
             var screen = panel.transform.parent;
             var eye = screen.position - screen.forward * 0.55f;

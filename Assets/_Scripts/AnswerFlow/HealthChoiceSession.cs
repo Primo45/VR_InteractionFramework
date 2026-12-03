@@ -20,20 +20,44 @@ public static class HealthChoiceSession
     public struct Summary
     {
         public int Good, Bad, Score;
-        public List<string> GoodNames, BadNames;
+        public int Precision;                      // healthy share of the crate (0-100)
+        public int GroupsCovered, GroupsRequired;
+        public List<string> GoodNames, BadNames, MissingGroups;
     }
 
-    /// <summary>Score = share of healthy items among what was put in the crate (0–100).</summary>
+    // post-its count toward the 3อ. 3ส. group they belong to
+    static readonly Dictionary<string, string> PostitGroup = new Dictionary<string, string>
+    {
+        { "postit_bike", "ออกกำลังกาย" }, { "postit_stairs", "ออกกำลังกาย" },
+        { "postit_breathing", "อารมณ์" }, { "postit_guitar", "อารมณ์" }, { "postit_sleep", "อารมณ์" },
+        { "postit_dark_room", "อารมณ์" }, { "postit_hotline", "อารมณ์" },
+    };
+
+    /// <summary>
+    /// Score = (healthy items ÷ all items in the crate) × (3อ. 3ส. groups covered by a healthy item ÷ groups required).
+    /// 100 % = only healthy items and at least one from every required group (see ScoringRubric).
+    /// </summary>
     public static Summary Evaluate()
     {
-        var s = new Summary { GoodNames = new List<string>(), BadNames = new List<string>() };
+        var s = new Summary { GoodNames = new List<string>(), BadNames = new List<string>(), MissingGroups = new List<string>() };
+        var covered = new HashSet<string>();
         foreach (var k in Picked)
         {
             if (!HealthChoiceCatalog.TryGet(k, out var e)) continue;
-            if (e.Good) { s.Good++; s.GoodNames.Add(e.Thai); } else { s.Bad++; s.BadNames.Add(e.Thai); }
+            if (e.Good)
+            {
+                s.Good++; s.GoodNames.Add(e.Thai);
+                covered.Add(PostitGroup.TryGetValue(k, out var g) ? g : e.Group);
+            }
+            else { s.Bad++; s.BadNames.Add(e.Thai); }
         }
+        var req = ScoringRubric.Current.healthRequiredGroups;
+        s.GroupsRequired = req.Length;
+        foreach (var g in req) { if (covered.Contains(g)) s.GroupsCovered++; else s.MissingGroups.Add(g); }
         int n = s.Good + s.Bad;
-        s.Score = n == 0 ? 0 : Mathf.RoundToInt(100f * s.Good / n);
+        float precision = n == 0 ? 0f : (float)s.Good / n;
+        s.Precision = Mathf.RoundToInt(100f * precision);
+        s.Score = Mathf.RoundToInt(100f * precision * s.GroupsCovered / Mathf.Max(1, s.GroupsRequired));
         return s;
     }
 }

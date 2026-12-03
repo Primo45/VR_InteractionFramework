@@ -64,7 +64,7 @@ public class ResultCaseController : MonoBehaviour
         if (!HealthChoiceSession.HasResult && !string.IsNullOrEmpty(editorPreviewHealthItems))
             HealthChoiceSession.Set(editorPreviewHealthItems.Split(','));
 #endif
-        if (!CaseRound.Active && p != null) CaseRound.StartNew(CaseRound.DefaultCaseCount, p.Code);   // scene played on its own
+        if (!CaseRound.Active && p != null) CaseRound.StartNew(-1, p.Code);   // scene played on its own
         Show(p, has, chosen);
         RecordRound(p);
         UpdateRoundUi();
@@ -157,6 +157,8 @@ public class ResultCaseController : MonoBehaviour
         }
         Set(txtAdvice, sb.ToString());
         string extra = r.ExtraAdvice.Count > 0 ? "<b>เพิ่มเติมสำหรับผู้ป่วยรายนี้</b>\n" + string.Join("\n", r.ExtraAdvice.ConvertAll(x => "• " + x)) : "";
+        string hist = HistorySession.PatientCode == p.Code ? HistorySession.ResultText() : "";
+        if (hist.Length > 0) extra = extra.Length > 0 ? extra + "\n\n" + hist : hist;
         string hc = HealthChoiceText();
         if (hc.Length > 0) extra = extra.Length > 0 ? extra + "\n\n" + hc : hc;
         Set(txtExtra, extra);
@@ -189,6 +191,7 @@ public class ResultCaseController : MonoBehaviour
         t.Append($"<b>ผลการเลือกสิ่งของ 3อ. 3ส.</b>  <color={col}><b>{h.Score}%</b></color>  (เหมาะสม {h.Good} / ควรหลีกเลี่ยง {h.Bad})");
         if (h.GoodNames.Count > 0) t.Append("\n<color=#28A862><b>เหมาะสม:</b></color> ").Append(string.Join(", ", h.GoodNames));
         if (h.BadNames.Count > 0) t.Append("\n<color=#E05A38><b>ควรหลีกเลี่ยง:</b></color> ").Append(string.Join(", ", h.BadNames));
+        if (h.MissingGroups != null && h.MissingGroups.Count > 0) t.Append("\n<color=#E0901F><b>หมวดที่ยังไม่มีของที่เหมาะสม:</b></color> ").Append(string.Join(", ", h.MissingGroups));
         return t.ToString();
     }
 

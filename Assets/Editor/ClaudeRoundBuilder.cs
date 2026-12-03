@@ -242,6 +242,15 @@ public static class ClaudeRoundBuilder
         return cv != null ? cv.Evaluate(t) : def;
     }
 
+    [MenuItem("Tools/Claude Look/Round: rebuild summary panel (Scene 06)")]
+    public static void RebuildSummaryOnly()
+    {
+        log.Clear(); log.AppendLine("# summary rebuild\n");
+        Directory.CreateDirectory(OutDir);
+        BuildScene06();
+        File.WriteAllText(Path.Combine(OutDir, "round_build.md"), log.ToString());
+    }
+
     // ====================================================================== 3) Scene 06
     static void BuildScene06()
     {
@@ -322,7 +331,7 @@ public static class ClaudeRoundBuilder
         CaseRound.DebugFill(10, 6, i => 40 + (i * 11) % 45);
         panel.Fill(); Refresh(screen);
         ClaudeSceneCapture.Capture(Path.Combine(OutDir, "round_summary_fail.png"), eye, Quaternion.LookRotation(screen.position - eye), 36f, rig ? rig.gameObject : null);
-        log.AppendLine($"- summary pass check: {CaseRound.Evaluate(panel.minCorrectCases, panel.minHealthAverage).Passed} (expected False for 6/10)");
+        log.AppendLine($"- summary pass check: {CaseRound.Evaluate().Passed} (expected False for 6/10)");
 
         // restore the scene state
         panel.gameObject.SetActive(false);
@@ -402,18 +411,21 @@ public static class ClaudeRoundBuilder
 
         // right column
         var side = Img(root, "Card_Stats", 1350, top, 620, 1120, Color.white, sRound).transform;
-        Txt(side, "RingTitle", 28, 18, 560, 50, "คะแนนเฉลี่ยรวม", 30, Sub, TextAlignmentOptions.Left, font).fontStyle = FontStyles.Bold;
-        Img(side, "RingBg", 190, 80, 240, 240, Hex("E6EAF0"), sRing).type = Image.Type.Simple;
-        panel.imgRing = Img(side, "Ring", 190, 80, 240, 240, Hex("28A862"), sRing);
+        Txt(side, "RingTitle", 200, 22, 400, 50, "คะแนนเฉลี่ยรวม", 30, Sub, TextAlignmentOptions.Left, font).fontStyle = FontStyles.Bold;
+        Img(side, "RingBg", 24, 20, 160, 160, Hex("E6EAF0"), sRing).type = Image.Type.Simple;
+        panel.imgRing = Img(side, "Ring", 24, 20, 160, 160, Hex("28A862"), sRing);
         panel.imgRing.type = Image.Type.Filled; panel.imgRing.fillMethod = Image.FillMethod.Radial360; panel.imgRing.fillOrigin = (int)Image.Origin360.Top; panel.imgRing.fillClockwise = true;
-        panel.txtRing = Txt(side, "RingText", 190, 150, 240, 100, "85%", 64, Ink, TextAlignmentOptions.Center, font);
+        panel.txtRing = Txt(side, "RingText", 24, 66, 160, 70, "85%", 46, Ink, TextAlignmentOptions.Center, font);
         panel.txtRing.fontStyle = FontStyles.Bold;
-        panel.txtStats = Txt(side, "Stats", 28, 350, 564, 230, "", 31, Ink, TextAlignmentOptions.TopLeft, font);
-        panel.txtStats.lineSpacing = 20f;
-        var crit = Img(side, "CriteriaBox", 20, 600, 580, 230, Hex("EEF4FF"), sRound).transform;
-        panel.txtCriteria = Txt(crit, "Criteria", 22, 16, 536, 200, "", 28, Ink, TextAlignmentOptions.TopLeft, font);
-        panel.txtFeedback = Txt(side, "Feedback", 28, 850, 564, 250, "", 28, Ink, TextAlignmentOptions.TopLeft, font);
-        panel.txtFeedback.enableAutoSizing = true; panel.txtFeedback.fontSizeMax = 28; panel.txtFeedback.fontSizeMin = 18;
+        panel.txtStats = Txt(side, "Stats", 200, 70, 400, 130, "", 22, Ink, TextAlignmentOptions.TopLeft, font);
+        panel.txtStats.enableAutoSizing = true; panel.txtStats.fontSizeMax = 22; panel.txtStats.fontSizeMin = 14; panel.txtStats.lineSpacing = 4f;
+        var crit = Img(side, "CriteriaBox", 20, 200, 580, 200, Hex("EEF4FF"), sRound).transform;
+        panel.txtCriteria = Txt(crit, "Criteria", 20, 14, 540, 176, "", 25, Ink, TextAlignmentOptions.TopLeft, font);
+        panel.txtCriteria.enableAutoSizing = true; panel.txtCriteria.fontSizeMax = 25; panel.txtCriteria.fontSizeMin = 16;
+        var ana = Img(side, "AnalysisBox", 20, 418, 580, 684, Hex("FFF8EC"), sRound).transform;
+        Txt(ana, "AnalysisTitle", 20, 12, 540, 46, "วิเคราะห์ผลการเล่น", 28, Ink, TextAlignmentOptions.Left, font).fontStyle = FontStyles.Bold;
+        panel.txtFeedback = Txt(ana, "Analysis", 20, 64, 540, 606, "", 26, Ink, TextAlignmentOptions.TopLeft, font);
+        panel.txtFeedback.enableAutoSizing = true; panel.txtFeedback.fontSizeMax = 26; panel.txtFeedback.fontSizeMin = 16; panel.txtFeedback.lineSpacing = 8f;
 
         // restart button = copy of the existing "next patient" button (keeps the laser / finger press set-up)
         if (ctrl.btnNext != null)
@@ -425,7 +437,8 @@ public static class ClaudeRoundBuilder
             var b = copy.GetComponent<Button>(); b.onClick = new Button.ButtonClickedEvent();
             var lbl = copy.GetComponentInChildren<TextMeshProUGUI>(true); if (lbl) lbl.text = "<b>เริ่มรอบใหม่ (สุ่ม 10 เคส)</b>";
             panel.btnRestart = b;
-            Txt(root, "Hint", 40, 1330, 1250, 90, "ชี้เลเซอร์ที่ปุ่มแล้วกดไก หรือแตะปุ่มด้วยนิ้ว เพื่อเริ่มสุ่มผู้ป่วย 10 เคสใหม่", 26, Sub, TextAlignmentOptions.Left, font);
+            panel.txtDataInfo = Txt(root, "DataInfo", 36, 1306, 1270, 150, "", 21, Sub, TextAlignmentOptions.TopLeft, font);
+            panel.txtDataInfo.enableAutoSizing = true; panel.txtDataInfo.fontSizeMax = 21; panel.txtDataInfo.fontSizeMin = 13;
         }
         panel.clickSound = ctrl.clickSound;
         root.SetAsLastSibling();
