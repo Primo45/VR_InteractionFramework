@@ -55,6 +55,7 @@ public class RoundSummaryPanel : MonoBehaviour
         Fill();
         if (!Application.isPlaying) return;           // editor previews: no files / no network
         reportPath = RoundReport.Build().Save();
+        AIKnowledge.EnsureFolder();
         RunAI();
     }
 
@@ -80,8 +81,11 @@ public class RoundSummaryPanel : MonoBehaviour
         var sb = new StringBuilder();
         sb.Append("<b>ไฟล์เกณฑ์ / ตั้งค่า AI / ผลการเล่น:</b> ").Append(ScoringRubric.Folder.Replace('\\', '/'));
         sb.Append("\n• rubric.json = น้ำหนักคะแนน เกณฑ์ผ่าน และเกณฑ์เพิ่มเติม (extraCriteria)   • ai_config.json = ใส่ apiKey ของ AI ฟรี   • results/ = ผลการเล่นแต่ละรอบ");
+        sb.Append("\n• knowledge/ = คลังความรู้ของ AI (เกณฑ์ 7 สี, 3อ. 3ลด, การซักประวัติ, เวชระเบียน 30 ราย) เพิ่ม/แก้ไฟล์ .txt ได้");
+        if (AIEvaluator.LastKnowledgeFiles != null && AIEvaluator.LastKnowledgeFiles.Count > 0)
+            sb.Append("\n<color=#6B7685>AI ใช้ข้อมูลจาก: ").Append(string.Join(", ", AIEvaluator.LastKnowledgeFiles)).Append("</color>");
         if (missing != null && missing.Length > 0)
-            sb.Append("\n<color=#E0901F><b>AI ต้องการข้อมูลเพิ่ม:</b></color> ").Append(string.Join(" · ", missing)).Append("  → เพิ่มใน extraCriteria ของ rubric.json");
+            sb.Append("\n<color=#E0901F><b>AI ต้องการข้อมูลเพิ่ม:</b></color> ").Append(string.Join(" · ", missing)).Append("  → เพิ่มเป็นไฟล์ .txt ในโฟลเดอร์ knowledge/ หรือใน extraCriteria ของ rubric.json");
         Set(txtDataInfo, sb.ToString());
     }
 

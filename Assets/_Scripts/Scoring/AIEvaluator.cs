@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -35,6 +37,7 @@ public class AIEvaluator : MonoBehaviour
         public string[] misses = new string[0];
         public string[] pain_points = new string[0];
         public string[] recommendations = new string[0];
+        public string[] case_feedback = new string[0];
         public string rubric_check = "";
         public string[] missing_data = new string[0];
     }
@@ -55,6 +58,9 @@ public class AIEvaluator : MonoBehaviour
     }
 
     public bool Busy { get; private set; }
+
+    /// <summary>Knowledge files sent with the last request (shown on the summary screen).</summary>
+    public static List<string> LastKnowledgeFiles = new List<string>();
 
     /// <summary>Runs the review. onDone(result, error): result null when the AI is off / unreachable.</summary>
     public void Evaluate(RoundReport report, Action<Result, string> onDone)
@@ -155,16 +161,21 @@ public class AIEvaluator : MonoBehaviour
 
     static string Prompt(RoundReport report)
     {
+        string knowledge = AIKnowledge.Build(report.caseList.Select(c => c.code), out var used);
+        LastKnowledgeFiles = used;
         return
             "คุณคืออาจารย์ผู้ประเมินผลการฝึกในเกม VR \"ประเมินความเสี่ยงโรคด้วยปิงปอง 7 สี\" " +
             "ผู้เล่นทำ 10 เคส: ซักประวัติ 6 หัวข้อ → ตรวจร่างกาย → เลือกสีปิงปอง (กลุ่มเสี่ยง) → เลือกสิ่งของตามหลัก 3อ. 3ส.\n" +
             "คะแนนทางการคำนวณตามเกณฑ์ด้านล่างแล้ว ห้ามเปลี่ยนคะแนน ให้ตรวจว่าคะแนนสอดคล้องกับเกณฑ์หรือไม่ และวิเคราะห์การเล่นอย่างเป็นรูปธรรมโดยอ้างอิงเคส/หัวข้อจริง\n\n" +
             "เกณฑ์การให้คะแนน:\n" + report.rubricText + "\n\n" +
             "เกณฑ์เพิ่มเติมจากอาจารย์:\n- " + string.Join("\n- ", report.extraCriteria) + "\n\n" +
+            "คลังความรู้ (ข้อมูลผู้ป่วยในไฟล์ผู้ป่วยผ่านการตรวจสอบโดยแพทย์แล้ว ให้ถือเฉลยสี เหตุผล และคำแนะนำในนั้นเป็นคำตอบที่ถูกต้อง " +
+            "ห้ามตัดสินขัดแย้งกับเฉลย ใช้เกณฑ์เพื่ออธิบายสาเหตุที่ผู้เล่นตอบผิด และอ้างอิงเฉพาะข้อมูลในคลังความรู้นี้):\n" + knowledge + "\n\n" +
             "ข้อมูลการเล่นทั้งหมด (JSON):\n" + report.ToJson() + "\n\n" +
             "ตอบเป็น JSON ภาษาไทยเท่านั้น ตามรูปแบบนี้ (แต่ละรายการสั้น กระชับ ไม่เกิน 4 รายการต่อหัวข้อ):\n" +
             "{\"overall_comment\":\"สรุปภาพรวม 1-2 ประโยค\",\"strengths\":[\"จุดแข็ง\"],\"misses\":[\"จุดที่พลาด\"]," +
             "\"pain_points\":[\"รูปแบบปัญหาที่เกิดซ้ำ\"],\"recommendations\":[\"สิ่งที่ควรฝึกต่อ\"]," +
+            "\"case_feedback\":[\"เฉพาะเคสที่เลือกสีผิดหรือคำแนะนำ 3อ. ขาด: รหัส — สีที่ถูกคือ… เพราะ… (อ้างอิงค่าจากเฉลย) / ควรแนะนำ…\"]," +
             "\"rubric_check\":\"คะแนนสอดคล้องกับเกณฑ์หรือไม่ เพราะอะไร\"," +
             "\"missing_data\":[\"ข้อมูลที่ยังขาดและจำเป็นต่อการประเมินให้แม่นยำขึ้น (ถ้าไม่มีให้เป็นอาร์เรย์ว่าง)\"]}";
     }
@@ -196,6 +207,8 @@ public class AIEvaluator : MonoBehaviour
         List(sb, "จุดที่พลาด", "#E05A38", r.misses);
         List(sb, "Pain points", "#E0901F", r.pain_points);
         List(sb, "ควรฝึกต่อ", "#2F7DE1", r.recommendations);
+        if (r.case_feedback != null && r.case_feedback.Length > 0)
+            sb.Append("<b><color=#7A4FD0>รายเคส:</color></b>\n• ").Append(string.Join("\n• ", r.case_feedback)).Append('\n');
         if (!string.IsNullOrEmpty(r.rubric_check)) sb.Append("<b>ตรวจเกณฑ์:</b> ").Append(r.rubric_check).Append('\n');
         return sb.ToString().TrimEnd();
     }
