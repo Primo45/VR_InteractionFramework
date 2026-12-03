@@ -12,7 +12,11 @@ using UnityEngine.UI;
 ///  1 Weight scale + stadiometer   2 Blood-pressure monitor (cuff size, rest, posture, 2 readings)
 ///  3 Blood collection set (gloves → tourniquet → alcohol → draw → release → label → sharps)   4 Blood analyzer   5 EMR tablet
 /// Everything is logged in ExamSession (values, step order, mistakes) for scoring and the AI report.
-/// The "exam finished" panel (NextPanel) appears only when history taking AND the required exams are done.
+/// Progressive UI: no station panel is shown before the history folder closes; afterwards only the panel of the
+/// station the player is at (or whose instrument they hold) is shown. The instruments are used by hand: scale ON/ZERO
+/// button, stadiometer head plate pulled down to the head, cuff wrapped on the arm + START button, blood draw with the
+/// tray instruments (wipe motion checked), tube into the analyzer. When every required exam is saved, the analysis
+/// tablet (history + all results) appears in front of the player.
 /// </summary>
 public class ExamStationsController : MonoBehaviour
 {
@@ -44,7 +48,7 @@ public class ExamStationsController : MonoBehaviour
     public TextMeshProUGUI[] txtLabels = new TextMeshProUGUI[3];
     [Header("4 Analyzer")]
     public TextMeshProUGUI txtAnalyzerLcd, txtAnalyzerStatus;
-    public Button btnLoadTube, btnTestGlucose, btnTestLipid, btnRunTest;
+    public Button btnLoadTube, btnTestGlucose, btnTestLipid, btnRunTest, btnSaveBlood;
     [Header("5 EMR")]
     public TextMeshProUGUI txtEMR;
     [Tooltip("Live BMI screen laid over the EMR tablet on the desk")]
@@ -54,6 +58,23 @@ public class ExamStationsController : MonoBehaviour
     [Header("Real instruments")]
     [Tooltip("Opening of the sharps container (needle is dropped here)")]
     public Transform sharpsPoint;
+    [Tooltip("Opening of the infectious-waste bin (swab, cotton, gloves)")]
+    public Transform wastePoint;
+    public HeightSlider heightSlider;
+    public BloodTool tubeTool;
+    public BloodTool[] cuffTools = new BloodTool[0];
+    [Tooltip("Circle + arrows on the arm that show how to wipe with alcohol (Image 'Progress' = filled radial)")]
+    public GameObject wipeGuide;
+    public Image wipeProgress;
+    [Tooltip("Turns of circular wiping needed")]
+    public float wipeTurns = 1.5f;
+
+    [Header("Progressive UI")]
+    public GameObject panelAnthro, panelBP, panelBlood, panelAnalyzer, panelEMR;
+    public Transform anchorAnthro, anchorBP, anchorBlood, anchorAnalyzer;
+    [Tooltip("A station's panel opens when the player's head is this close (m, horizontal)")]
+    public float stationRadius = 1.6f;
+    public CaseAnalysisPanel analysisPanel;
 
     [Tooltip("Seconds that stand for the 5-minute rest before measuring blood pressure")]
     public float restSeconds = 5f;
@@ -101,10 +122,15 @@ public class ExamStationsController : MonoBehaviour
         Wire(btnTestGlucose, () => ChooseTest("glucose"));
         Wire(btnTestLipid, () => ChooseTest("lipid"));
         Wire(btnRunTest, () => StartCoroutine(RunAnalyzer()));
+        Wire(btnSaveBlood, SaveBlood);
+        foreach (var pnl in new[] { panelAnthro, panelBP, panelBlood, panelAnalyzer, panelEMR }) if (pnl) pnl.SetActive(false);
+        if (wipeGuide) wipeGuide.SetActive(false);
+        if (analysisPanel) analysisPanel.gameObject.SetActive(false);
 
         MakeLabels();
         if (cuffVisual) cuffVisual.SetActive(false);
         if (tubeVisual) tubeVisual.SetActive(false);
+        HandTouch.SetGloves(false);
         if (tourniquetVisual) tourniquetVisual.SetActive(false);
         RefreshAll();
     }
@@ -113,8 +139,73 @@ public class ExamStationsController : MonoBehaviour
     public void UseTool(string step)
     {
         if (!Gate()) return;
-        if (step == "draw") StartCoroutine(Draw());
-        else BloodStep(step);
+        switch (step)
+        {
+            case "scale_zero": ScaleZero(); return;
+            case "bp_start": StartCoroutine(MeasureBP()); return;
+            case "draw": StartCoroutine(Draw()); return;
+            case "tube": LoadTube(); return;
+            case "waste_alcohol": Bin("swab"); return;
+            case "waste_cotton": Bin("cotton"); return;
+            case "gloves_off": GlovesOff(); return;
+            case "alcohol": BloodStep("alcohol"); return;
+        }
+        if (step.StartsWith("cuff_")) { CuffOnArm(step.Substring(5)); return; }
+        BloodStep(step);
+    }
+
+    string heldTool; float heldUntil;
+    /// <summary>An instrument is in the player's hand: its station panel is the one shown.</summary>
+    public void NoteToolHeld(string tool) { heldTool = tool; heldUntil = Time.time + 0.5f; }
+
+    public Vector3 LeftUpperArmPoint()
+    {
+        var an = spawner ? spawner.Anim : null;
+        var up = an ? an.GetBoneTransform(HumanBodyBones.LeftUpperArm) : null;
+        var low = an ? an.GetBoneTransform(HumanBodyBones.LeftLowerArm) : null;
+        return up && low ? Vector3.Lerp(up.position, low.position, 0.5f) : Vector3.one * 9999f;
+    }
+
+    /// <summary>Point on the right arm: 0 = shoulder … 1 = elbow (default: inside of the elbow).</summary>
+    public Vector3 ArmPoint(float alongUpperArm)
+    {
+        var an = spawner ? spawner.Anim : null;
+        var up = an ? an.GetBoneTransform(HumanBodyBones.RightUpperArm) : null;
+        var low = an ? an.GetBoneTransform(HumanBodyBones.RightLowerArm) : null;
+        return up && low ? Vector3.Lerp(up.position, low.position, alongUpperArm) : Vector3.one * 9999f;
+    }
+
+    // ---------------------------------------------------------------- alcohol wipe (motion checked)
+    float wipeAngle; bool wipeHasLast; float wipeLast; float wipeSeen;
+
+    /// <summary>The alcohol swab tip is at p this frame: circular wiping around the puncture site counts.</summary>
+    public void WipeSample(Vector3 p)
+    {
+        if (ExamSession.Alcohol || !ExamSession.Tourniquet) { if (!ExamSession.Tourniquet && Time.time > wipeSeen) { wipeSeen = Time.time + 3f; Status(txtBloodStatus, "<color=#E0901F>รัดสายรัดเหนือจุดเจาะก่อน แล้วจึงทำความสะอาดผิวหนัง</color>"); } return; }
+        Vector3 site = ArmPoint();
+        Vector3 v = p - site;
+        if (Mathf.Abs(v.y) > 0.09f) { wipeHasLast = false; return; }
+        v.y = 0;
+        float r = v.magnitude;
+        if (r < 0.004f || r > 0.075f) { wipeHasLast = false; return; }
+        float a = Mathf.Atan2(v.z, v.x) * Mathf.Rad2Deg;
+        if (wipeHasLast) wipeAngle += Mathf.DeltaAngle(wipeLast, a);
+        wipeLast = a; wipeHasLast = true;
+        ExamSession.WipeProgress = Mathf.Clamp01(Mathf.Abs(wipeAngle) / (360f * wipeTurns));
+        if (ExamSession.WipeProgress >= 1f) BloodStep("alcohol");
+    }
+
+    void UpdateWipeGuide()
+    {
+        if (!wipeGuide) return;
+        bool show = heldTool == "alcohol" && Time.time < heldUntil && !ExamSession.Alcohol && HasPatientArm;
+        if (wipeGuide.activeSelf != show) wipeGuide.SetActive(show);
+        if (!show) return;
+        wipeGuide.transform.position = ArmPoint() + Vector3.up * 0.045f;
+        var cam = Camera.main;
+        Vector3 f = cam ? cam.transform.forward : Vector3.forward; f.y = 0;
+        if (f.sqrMagnitude > 1e-4f) wipeGuide.transform.rotation = Quaternion.LookRotation(Vector3.down, f.normalized);
+        if (wipeProgress) wipeProgress.fillAmount = ExamSession.WipeProgress;
     }
 
     public bool HasPatientArm => spawner && spawner.Anim;
@@ -154,9 +245,20 @@ public class ExamStationsController : MonoBehaviour
     }
 
     // ===================================================================== 1 weight / height
+    void ScaleZero()
+    {
+        if (ExamSession.OnScale && spawner && !spawner.Seated) { Status(txtAnthroStatus, "<color=#E0901F>ต้องกด ON/ZERO ก่อนผู้ป่วยขึ้นเครื่องชั่ง</color>"); return; }
+        ExamSession.ScaleZeroed = true;
+        ExamSession.Event("scale zeroed");
+        Lcd(txtScaleLcd, "<b>0.0</b> kg  <size=60%>พร้อมชั่ง</size>");
+        Status(txtAnthroStatus, "เครื่องชั่งพร้อม (0.0 kg) — เชิญผู้ป่วยถอดรองเท้าแล้วขึ้นเครื่องชั่ง");
+        RefreshAll();
+    }
+
     IEnumerator StepOnScale()
     {
         if (!spawner || !spawner.Current || !scaleSpot) yield break;
+        if (!ExamSession.ScaleZeroed) { Status(txtAnthroStatus, "<color=#E0901F>กดปุ่ม ON/ZERO ที่เครื่องชั่งก่อน ให้หน้าจอขึ้น 0.0 kg</color>"); yield break; }
         busy = true;
         Status(txtAnthroStatus, "เชิญผู้ป่วยถอดรองเท้าแล้วขึ้นยืนบนเครื่องชั่ง…");
         ExamSession.Event("patient to scale");
@@ -177,30 +279,47 @@ public class ExamStationsController : MonoBehaviour
         ExamSession.WeightMeasured = true;
         ExamSession.Event($"weight {w} kg");
         busy = false;
-        Status(txtAnthroStatus, "อ่านน้ำหนักแล้ว ต่อไป: ให้ผู้ป่วยยืนชิดเสาวัดส่วนสูง แล้วเลื่อนไม้วัดลงถึงศีรษะ");
+        Status(txtAnthroStatus, "อ่านน้ำหนักแล้ว — เชิญผู้ป่วยยืนชิดเสาวัดส่วนสูง");
         RefreshAll();
     }
 
     IEnumerator MeasureHeight()
     {
-        if (!ExamSession.OnScale) { Status(txtAnthroStatus, "ให้ผู้ป่วยขึ้นเครื่องชั่ง/ยืนที่จุดวัดก่อน"); yield break; }
+        if (!ExamSession.WeightMeasured) { Status(txtAnthroStatus, "ชั่งน้ำหนักก่อน แล้วจึงวัดส่วนสูง"); yield break; }
         busy = true;
         if (stadiometerSpot) yield return spawner.WalkTo(stadiometerSpot.position, stadiometerSpot.forward);
-        Status(txtAnthroStatus, "ยืนตัวตรง ส้นเท้า ก้น หลัง ชิดเสา มองตรง — กำลังเลื่อนไม้วัดลง…");
-        float headY = HeadTop();
-        if (headPlate)
-        {
-            Vector3 p0 = headPlate.position, p1 = new Vector3(p0.x, headY, p0.z);
-            float t = 0;
-            while (t < 1.6f) { t += Time.deltaTime; headPlate.position = Vector3.Lerp(p0, p1, Mathf.SmoothStep(0, 1, t / 1.6f)); yield return null; }
-        }
-        float h = ExamSession.Vitals.HeightCm;
-        Lcd(txtScaleLcd, $"{ExamSession.Vitals.WeightKg.ToString("0.0", CultureInfo.InvariantCulture)} kg   |   <b>{h:0}</b> cm");
-        ExamSession.HeightMeasured = true;
-        ExamSession.Event($"height {h} cm");
+        ExamSession.OnScale = true;
+        standY = spawner ? spawner.transform.position.y : 0f;
+        headTop = HeadTop();
+        if (heightSlider) { heightSlider.minY = headTop; heightSlider.active = true; }
         busy = false;
-        Status(txtAnthroStatus, "อ่านส่วนสูงแล้ว กด \"บันทึกน้ำหนัก/ส่วนสูง\" แล้วให้ผู้ป่วยกลับไปนั่ง");
+        Status(txtAnthroStatus, "ผู้ป่วยยืนตัวตรง ส้นเท้า ก้น หลัง ชิดเสา มองตรง\n<b>จับไม้วัดที่เหนือศีรษะ แล้วดึงลงมาจนแตะศีรษะ</b>");
         RefreshAll();
+    }
+
+    float standY, headTop;
+
+    /// <summary>The head plate moved (player's hand): the reading follows where it is; touching the head = measured.</summary>
+    public void OnHeadPlateMoved(float y)
+    {
+        if (!heightSlider || !heightSlider.active || ExamSession.Vitals == null || ExamSession.AnthroSaved) return;
+        float rec = ExamSession.Vitals.HeightCm;
+        float model = Mathf.Max(0.5f, headTop - standY);
+        float cm = rec * (y - standY) / model;
+        bool touching = y <= headTop + 0.006f;
+        Lcd(txtScaleLcd, $"{ExamSession.Vitals.WeightKg.ToString("0.0", CultureInfo.InvariantCulture)} kg   |   <b>{cm:0.0}</b> cm" + (touching ? "  <size=55%>แตะศีรษะ</size>" : ""));
+        if (touching && !ExamSession.HeightMeasured)
+        {
+            ExamSession.HeightMeasured = true;
+            ExamSession.Event($"height {rec} cm (head plate on the head)");
+            Status(txtAnthroStatus, "ไม้วัดแตะศีรษะแล้ว อ่านค่าส่วนสูง แล้วกด \"บันทึกน้ำหนัก/ส่วนสูง\"");
+            RefreshAll();
+        }
+        else if (!touching && ExamSession.HeightMeasured)
+        {
+            ExamSession.HeightMeasured = false;            // lifted again before saving
+            RefreshAll();
+        }
     }
 
     float HeadTop()
@@ -215,15 +334,20 @@ public class ExamStationsController : MonoBehaviour
         if (!ExamSession.WeightMeasured || !ExamSession.HeightMeasured) { Status(txtAnthroStatus, "ยังวัดไม่ครบ: ต้องชั่งน้ำหนักและวัดส่วนสูงก่อนบันทึก"); return; }
         ExamSession.AnthroSaved = true;
         ExamSession.Event("anthro saved");
-        Status(txtAnthroStatus, $"<color=#28A862>บันทึกแล้ว</color> BMI {ExamSession.Vitals.BMI.ToString("0.0", CultureInfo.InvariantCulture)} — ส่งเข้าแท็บเล็ต EMR แล้ว");
+        var v = ExamSession.Vitals;
+        Lcd(txtScaleLcd, $"<b>{v.WeightKg.ToString("0.0", CultureInfo.InvariantCulture)}</b> kg   |   <b>{v.HeightCm:0}</b> cm  <size=55%>บันทึกแล้ว</size>");
+        Status(txtAnthroStatus, $"<color=#28A862>บันทึกแล้ว</color> น้ำหนัก {v.WeightKg.ToString("0.0", CultureInfo.InvariantCulture)} kg · ส่วนสูง {v.HeightCm:0} cm · BMI {v.BMI.ToString("0.0", CultureInfo.InvariantCulture)} — ผู้ป่วยกลับไปนั่ง");
+        if (heightSlider) heightSlider.active = false;
         RefreshAll();
+        StartCoroutine(BackToChair());
     }
 
     IEnumerator BackToChair()
     {
         if (!spawner || spawner.OnMainChair) yield break;
         busy = true;
-        if (headPlate) headPlate.position = new Vector3(headPlate.position.x, headPlateTopY, headPlate.position.z);
+        if (heightSlider) heightSlider.ResetTop();
+        else if (headPlate) headPlate.position = new Vector3(headPlate.position.x, headPlateTopY, headPlate.position.z);
         if (tourniquetVisual) tourniquetVisual.SetActive(false);
         ArmsDown();
         yield return spawner.ReturnToChair();
@@ -268,13 +392,22 @@ public class ExamStationsController : MonoBehaviour
         RefreshAll();
     }
 
+    /// <summary>A cuff was brought to the patient's left upper arm by hand.</summary>
+    void CuffOnArm(string size)
+    {
+        if (!spawner.OnMainChair) { Status(txtBPStatus, "ให้ผู้ป่วยนั่งที่เก้าอี้ก่อน แล้วจึงพันผ้าพันแขน"); return; }
+        if (ExamSession.CuffOn) return;
+        PickCuff(size);
+        WrapCuff();
+    }
+
     void WrapCuff()
     {
         if (string.IsNullOrEmpty(ExamSession.Cuff)) { Status(txtBPStatus, "เลือกขนาดผ้าพันแขนก่อน"); return; }
         if (!spawner.OnMainChair) { Status(txtBPStatus, "ให้ผู้ป่วยกลับไปนั่งที่เก้าอี้ก่อน"); return; }
         ExamSession.CuffOn = true; ExamSession.Event("cuff on upper arm");
         AttachCuff();
-        Status(txtBPStatus, "พันผ้าที่ต้นแขนเหนือข้อพับ ~2-3 ซม. แล้ว พร้อมวัด");
+        Status(txtBPStatus, $"พันผ้าขนาด {ExamSession.Cuff} ที่ต้นแขนซ้ายเหนือข้อพับ ~2-3 ซม. แล้ว — กดปุ่ม START ที่เครื่องวัด");
         RefreshAll();
     }
 
@@ -329,6 +462,7 @@ public class ExamStationsController : MonoBehaviour
         Status(txtBPStatus, "<color=#28A862>บันทึกความดันแล้ว</color> — ถอดผ้าพันแขนแล้ว");
         if (cuffVisual) cuffVisual.SetActive(false);
         ExamSession.CuffOn = false;
+        foreach (var ct in cuffTools) if (ct) ct.Restore();      // the cuff goes back on the monitor
         ArmPose(true, PatientArmPose.Kind.None);
         RefreshAll();
     }
@@ -371,10 +505,11 @@ public class ExamStationsController : MonoBehaviour
                 break;
             }
         if (step == "dispose" && !ExamSession.Drawn) { Status(txtBloodStatus, "ยังไม่ได้ใช้เข็ม"); return; }
+        if (step == "release" && !ExamSession.Drawn) { Status(txtBloodStatus, "ยังไม่ได้เจาะเลือด"); return; }
         ExamSession.BloodSteps.Add(step);
         switch (step)
         {
-            case "gloves": ExamSession.Gloves = true; break;
+            case "gloves": ExamSession.Gloves = true; HandTouch.SetGloves(true); break;
             case "tourniquet": ExamSession.Tourniquet = true; if (tourniquetVisual) AttachTourniquet(); break;
             case "alcohol": ExamSession.Alcohol = true; break;
             case "release": ExamSession.Released = true; if (tourniquetVisual) tourniquetVisual.SetActive(false); break;
@@ -404,11 +539,22 @@ public class ExamStationsController : MonoBehaviour
         if (!ExamSession.NeedsBlood) { Status(txtBloodStatus, "เคสนี้ไม่ต้องเจาะเลือด"); yield break; }
         if (!AtBed) { Status(txtBloodStatus, "เชิญผู้ป่วยไปนั่งที่เตียงตรวจก่อน"); yield break; }
         if (ExamSession.Drawn) yield break;
-        if (!ExamSession.Gloves) ExamSession.Error("เจาะเลือดโดยไม่สวมถุงมือ");
-        BloodStepOrderCheck("draw");
+        // the draw cannot happen before the preparation (gloves, tourniquet, cleaned site)
+        string missing = !ExamSession.Gloves ? "สวมถุงมือ" : !ExamSession.Tourniquet ? "รัดสายรัด" : !ExamSession.Alcohol ? "ทำความสะอาดผิวหนังด้วยแอลกอฮอล์" : null;
+        if (missing != null)
+        {
+            ExamSession.Error($"พยายามเจาะเลือดก่อน{missing}");
+            Status(txtBloodStatus, $"<color=#E05A38>ยังเจาะเลือดไม่ได้</color> — ต้อง{missing}ก่อน");
+            yield break;
+        }
         busy = true;
         Status(txtBloodStatus, "แทงเข็มทำมุม 15-30° เลือดไหลเข้าหลอด…");
-        if (tubeVisual) { tubeVisual.SetActive(true); if (tubeAtSet) tubeVisual.transform.SetPositionAndRotation(tubeAtSet.position, tubeAtSet.rotation); }
+        if (tubeVisual)
+        {
+            tubeVisual.SetActive(true);
+            if (tubeAtSet) tubeVisual.transform.SetPositionAndRotation(tubeAtSet.position, tubeAtSet.rotation);
+            if (tubeTool) tubeTool.SaveHome();
+        }
         yield return new WaitForSeconds(2.2f);
         ExamSession.Drawn = true;
         ExamSession.BloodSteps.Add("draw");
@@ -458,16 +604,51 @@ public class ExamStationsController : MonoBehaviour
 
     string NextBloodHint()
     {
-        foreach (var s in BloodOrder) if (!ExamSession.BloodSteps.Contains(s)) return $"\n<size=85%>ขั้นต่อไป: {BloodName[s]}</size>";
-        return "\n<size=85%>ครบทุกขั้นตอน นำหลอดเลือดไปใส่เครื่องวิเคราะห์</size>";
+        if (!ExamSession.Disposed && ExamSession.Labeled) return "\n<size=85%>นำเข็มที่ใช้แล้วทิ้งลงถังของมีคม (สีเหลือง)</size>";
+        return "";
+    }
+
+    void Bin(string what)
+    {
+        if (what == "swab") { if (ExamSession.SwabBinned) return; ExamSession.SwabBinned = true; }
+        else { if (ExamSession.CottonBinned) return; ExamSession.CottonBinned = true; }
+        ExamSession.Event(what + " into the infectious-waste bin");
+        Status(txtBloodStatus, (what == "swab" ? "ทิ้งสำลีแอลกอฮอล์" : "ทิ้งสำลีแห้ง") + "ลงถังขยะติดเชื้อแล้ว" + CleanUpHint());
+        RefreshAll();
+    }
+
+    void GlovesOff()
+    {
+        if (!ExamSession.Gloves || ExamSession.GlovesOff) return;
+        if (!ExamSession.Disposed || !ExamSession.SwabBinned || !ExamSession.CottonBinned)
+        {
+            if (Time.time > glovesMsg) { glovesMsg = Time.time + 3f; Status(txtBloodStatus, "<color=#E0901F>ทิ้งเข็มและสำลีให้เรียบร้อยก่อน แล้วจึงถอดถุงมือ</color>"); }
+            return;
+        }
+        ExamSession.GlovesOff = true;
+        HandTouch.SetGloves(false);
+        ExamSession.Event("gloves off into the infectious-waste bin");
+        Status(txtBloodStatus, "<color=#28A862>ถอดถุงมือทิ้งลงถังขยะติดเชื้อแล้ว</color> — เก็บอุปกรณ์เรียบร้อย");
+        RefreshAll();
+    }
+    float glovesMsg;
+
+    string CleanUpHint()
+    {
+        if (!ExamSession.Disposed) return "\n<size=85%>ทิ้งเข็มลงถังของมีคม</size>";
+        if (!ExamSession.SwabBinned || !ExamSession.CottonBinned) return "\n<size=85%>ทิ้งสำลีที่ใช้แล้วลงถังขยะติดเชื้อ</size>";
+        if (!ExamSession.GlovesOff) return "\n<size=85%>ถอดถุงมือ: นำมือไปที่ถังขยะติดเชื้อ</size>";
+        return "";
     }
 
     // ===================================================================== 4 analyzer
     void LoadTube()
     {
         if (!ExamSession.Drawn || !ExamSession.Labeled) { Status(txtAnalyzerStatus, "ต้องมีหลอดเลือดที่ติดฉลากแล้วก่อน"); return; }
+        if (ExamSession.TubeLoaded) return;
         ExamSession.TubeLoaded = true; ExamSession.Event("tube loaded");
-        if (tubeVisual && tubeAtAnalyzer) tubeVisual.transform.SetPositionAndRotation(tubeAtAnalyzer.position, tubeAtAnalyzer.rotation);
+        if (tubeTool && tubeAtAnalyzer) tubeTool.PlaceAt(tubeAtAnalyzer);
+        else if (tubeVisual && tubeAtAnalyzer) tubeVisual.transform.SetPositionAndRotation(tubeAtAnalyzer.position, tubeAtAnalyzer.rotation);
         Status(txtAnalyzerStatus, "ใส่หลอดเลือดแล้ว เลือกรายการตรวจ");
         RefreshAll();
     }
@@ -500,10 +681,19 @@ public class ExamStationsController : MonoBehaviour
         {
             ExamSession.ResultReady = true;
             Lcd(txtAnalyzerLcd, $"<size=60%>{v.BloodResultText()}</size>");
-            Status(txtAnalyzerStatus, "<color=#28A862>ได้ผลตรวจแล้ว</color> — ส่งเข้าแท็บเล็ต EMR แล้ว");
+            Status(txtAnalyzerStatus, "<color=#28A862>ได้ผลตรวจแล้ว</color> — ตรวจสอบค่า แล้วกด \"บันทึกผลตรวจเลือด\"");
             ExamSession.Event("analyzer result " + pendingTest);
         }
         busy = false;
+        RefreshAll();
+    }
+
+    public void SaveBlood()
+    {
+        if (!ExamSession.ResultReady) { Status(txtAnalyzerStatus, "ยังไม่มีผลตรวจที่ถูกต้องให้บันทึก"); return; }
+        ExamSession.BloodSaved = true;
+        ExamSession.Event("blood result saved");
+        Status(txtAnalyzerStatus, "<color=#28A862>บันทึกผลตรวจเลือดแล้ว</color>" + CleanUpHint());
         RefreshAll();
     }
 
@@ -536,6 +726,7 @@ public class ExamStationsController : MonoBehaviour
         for (int i = 0; i < btnLabels.Length; i++) SetDone(btnLabels[i], ExamSession.Labeled && labelCodes[i] == ExamSession.PatientCode, !ExamSession.Labeled);
         SetDone(btnLoadTube, ExamSession.TubeLoaded); SetDone(btnTestGlucose, pendingTest == "glucose"); SetDone(btnTestLipid, pendingTest == "lipid");
         SetDone(btnRunTest, ExamSession.ResultReady);
+        SetDone(btnSaveBlood, ExamSession.BloodSaved, ExamSession.ResultReady);
 
         if (txtEMR)
         {
@@ -551,18 +742,84 @@ public class ExamStationsController : MonoBehaviour
         if (!HistorySession.AllSaved) SetAll("ซักประวัติให้ครบ 6 หัวข้อก่อน แล้วจึงเริ่มตรวจร่างกาย");
     }
 
+    string activeStation;
+
+    /// <summary>Exam phase = history saved and the folder put away.</summary>
+    public static bool ExamPhase => HistorySession.AllSaved && HistoryTakingPanel.FolderClosed;
+
+    void UpdatePanels()
+    {
+        string want = null;
+        if (ExamPhase && !ExamSession.RequiredDone)
+        {
+            // an instrument in the hand decides; otherwise the nearest station the player stands at
+            if (Time.time < heldUntil && heldTool != null)
+                want = heldTool == "tube" ? "analyzer" : heldTool.StartsWith("cuff_") ? "bp" : "blood";
+            else
+            {
+                var cam = Camera.main;
+                Vector3 h = cam ? cam.transform.position : Vector3.one * 9999f;
+                if (cam)
+                {
+                    float best = stationRadius;
+                    foreach (var (k, a) in new[] { ("anthro", anchorAnthro), ("bp", anchorBP), ("blood", anchorBlood), ("analyzer", anchorAnalyzer) })
+                    {
+                        if (!a) continue;
+                        if (k == "bp" && !ExamSession.NeedsBP) continue;
+                        if ((k == "blood" || k == "analyzer") && !ExamSession.NeedsBlood) continue;
+                        var d = a.position - h; d.y = 0;
+                        if (d.magnitude < best) { best = d.magnitude; want = k; }
+                    }
+                }
+                // blood set and analyzer stand side by side: the step decides which of the two is meant
+                if (want == "analyzer" && !ExamSession.Drawn) want = "blood";
+                if (want == "blood" && ExamSession.Labeled && !ExamSession.BloodSaved && anchorAnalyzer)
+                {
+                    var d = anchorAnalyzer.position - h; d.y = 0;
+                    if (d.magnitude < stationRadius) want = "analyzer";
+                }
+                if (want == null) want = activeStation;       // keep the last one (its result stays readable)
+            }
+        }
+        activeStation = want;
+        Show(panelAnthro, want == "anthro"); Show(panelBP, want == "bp"); Show(panelBlood, want == "blood"); Show(panelAnalyzer, want == "analyzer");
+        Show(panelEMR, false);
+    }
+
+    static void Show(GameObject g, bool on) { if (g && g.activeSelf != on) g.SetActive(on); }
+
+    /// <summary>Play test: open a station's panel as if the player walked up to it.</summary>
+    public void DebugOpenStation(string k) { activeStation = k; }
+
+    /// <summary>The patient's arms follow the exam state (robust against walks / reloads):
+    /// on the exam bed the right arm is stretched out for the draw; on the chair, once positioned for BP, the left arm rests on the table.</summary>
+    void UpdateArmPose()
+    {
+        if (!spawner || !spawner.Current) return;
+        var pose = PatientArmPose.On(spawner.Current);
+        if (spawner.Moving) { pose.Clear(); return; }
+        pose.Set(false, AtBed ? PatientArmPose.Kind.Extended : PatientArmPose.Kind.None);
+        bool bpArm = spawner.OnMainChair && ExamSession.Positioned && !ExamSession.BPSaved;
+        pose.Set(true, bpArm ? PatientArmPose.Kind.RestOnTable : PatientArmPose.Kind.None);
+    }
+
     void Update()
     {
+        UpdatePanels();
+        UpdateArmPose();
+        UpdateWipeGuide();
+        if (ExamSession.Gloves && !ExamSession.GlovesOff && wastePoint && HandTouch.Within(wastePoint.position, 0.2f)) UseTool("gloves_off");
         bool hist = HistorySession.AllSaved;
         SetArrow(arrowAnthro, hist && !ExamSession.AnthroSaved);
         SetArrow(arrowBP, hist && ExamSession.NeedsBP && !ExamSession.BPSaved);
         SetArrow(arrowBlood, hist && ExamSession.NeedsBlood && !(ExamSession.Labeled && ExamSession.Disposed));
         SetArrow(arrowAnalyzer, hist && ExamSession.NeedsBlood && ExamSession.Labeled && !ExamSession.BloodDone);
         SetArrow(arrowEMR, false);
-        if (nextPanel && !nextPanel.activeSelf && hist && ExamSession.RequiredDone && (!spawner || !spawner.Moving))
+        if (hist && ExamSession.RequiredDone && (!spawner || !spawner.Moving))
         {
             if (spawner && !spawner.OnMainChair && !busy) StartCoroutine(BackToChair());
-            else nextPanel.SetActive(true);
+            else if (analysisPanel) { if (!analysisPanel.gameObject.activeSelf && !analysisPanel.Done) analysisPanel.Open(); }
+            else if (nextPanel && !nextPanel.activeSelf) nextPanel.SetActive(true);
         }
     }
 
@@ -572,13 +829,14 @@ public class ExamStationsController : MonoBehaviour
     public void DebugCompleteAll()
     {
         var v = ExamSession.Vitals; if (v == null) return;
-        ExamSession.WeightMeasured = ExamSession.HeightMeasured = ExamSession.AnthroSaved = true;
+        ExamSession.ScaleZeroed = ExamSession.WeightMeasured = ExamSession.HeightMeasured = ExamSession.AnthroSaved = true;
         if (v.HasBP) { ExamSession.Cuff = v.CorrectCuff; ExamSession.Rested = ExamSession.Positioned = true; ExamSession.Readings.Clear(); ExamSession.Readings.Add(v.Reading(1)); ExamSession.Readings.Add(v.Reading(2)); ExamSession.BPSaved = true; }
         if (v.NeedsBlood)
         {
             ExamSession.BloodSteps.Clear(); ExamSession.BloodSteps.AddRange(BloodOrder);
             ExamSession.Gloves = ExamSession.Tourniquet = ExamSession.Alcohol = ExamSession.Drawn = ExamSession.Released = ExamSession.Labeled = ExamSession.LabelCorrect = ExamSession.Disposed = true;
-            ExamSession.TubeLoaded = true; ExamSession.TestChosen = v.BloodTest; ExamSession.ResultReady = true;
+            ExamSession.TubeLoaded = true; ExamSession.TestChosen = v.BloodTest; ExamSession.ResultReady = true; ExamSession.BloodSaved = true;
+            ExamSession.SwabBinned = ExamSession.CottonBinned = ExamSession.GlovesOff = true;
         }
         RefreshAll();
     }

@@ -14,7 +14,7 @@ public static class ExamSession
     public static bool HasData => !string.IsNullOrEmpty(PatientCode);
 
     // weight / height
-    public static bool OnScale, WeightMeasured, HeightMeasured, AnthroSaved;
+    public static bool ScaleZeroed, OnScale, WeightMeasured, HeightMeasured, AnthroSaved;
     // blood pressure
     public static string Cuff = "";
     public static bool Rested, Positioned, CuffOn, BPSaved;
@@ -22,8 +22,10 @@ public static class ExamSession
     // blood draw
     public static readonly List<string> BloodSteps = new List<string>();
     public static bool Gloves, Tourniquet, Alcohol, Drawn, Released, Labeled, LabelCorrect, Disposed;
+    public static bool SwabBinned, CottonBinned, GlovesOff;
+    public static float WipeProgress;
     // analyzer
-    public static bool TubeLoaded, ResultReady;
+    public static bool TubeLoaded, ResultReady, BloodSaved;
     public static string TestChosen = "";
 
     public static readonly List<string> Errors = new List<string>();
@@ -43,10 +45,11 @@ public static class ExamSession
     public static void Clear()
     {
         PatientCode = null; Vitals = null;
-        OnScale = WeightMeasured = HeightMeasured = AnthroSaved = false;
+        ScaleZeroed = OnScale = WeightMeasured = HeightMeasured = AnthroSaved = false;
         Cuff = ""; Rested = Positioned = CuffOn = BPSaved = false; Readings.Clear();
         BloodSteps.Clear(); Gloves = Tourniquet = Alcohol = Drawn = Released = Labeled = LabelCorrect = Disposed = false;
-        TubeLoaded = ResultReady = false; TestChosen = "";
+        SwabBinned = CottonBinned = GlovesOff = false; WipeProgress = 0f;
+        TubeLoaded = ResultReady = BloodSaved = false; TestChosen = "";
         Errors.Clear(); Log.Clear();
     }
 
@@ -55,7 +58,9 @@ public static class ExamSession
 
     public static bool NeedsBP => Vitals != null && Vitals.HasBP;
     public static bool NeedsBlood => Vitals != null && Vitals.NeedsBlood;
-    public static bool BloodDone => Labeled && Disposed && ResultReady && TestChosen == Vitals?.BloodTest;
+    /// <summary>Used things are in the right bins (needle in the sharps box, swab + cotton in the waste bin) and the gloves are off.</summary>
+    public static bool BloodCleanUp => Disposed && SwabBinned && CottonBinned && GlovesOff;
+    public static bool BloodDone => Labeled && ResultReady && BloodSaved && TestChosen == Vitals?.BloodTest && BloodCleanUp;
     public static bool RequiredDone => Vitals != null && AnthroSaved && (!NeedsBP || BPSaved) && (!NeedsBlood || BloodDone);
 
     public static Vector2Int BPAverage
@@ -84,7 +89,8 @@ public static class ExamSession
         Item(NeedsBP, Readings.Count >= 2, "วัดความดันครั้งที่ 2");
         Item(NeedsBlood, Labeled && Drawn, "เจาะเลือดและติดฉลาก");
         Item(NeedsBlood, Disposed, "ทิ้งเข็มลงภาชนะของมีคม");
-        Item(NeedsBlood, ResultReady && TestChosen == Vitals?.BloodTest, "ตรวจวิเคราะห์เลือด (" + (Vitals?.BloodTestName ?? "") + ")");
+        Item(NeedsBlood, SwabBinned && CottonBinned && GlovesOff, "ทิ้งสำลี/ถอดถุงมือลงถังขยะติดเชื้อ");
+        Item(NeedsBlood, ResultReady && BloodSaved && TestChosen == Vitals?.BloodTest, "ตรวจวิเคราะห์และบันทึกผลเลือด (" + (Vitals?.BloodTestName ?? "") + ")");
         int pct = s.Required > 0 ? Mathf.RoundToInt(100f * s.Done / s.Required) : 0;
         s.Score = Mathf.Clamp(pct - 10 * Errors.Count, 0, 100);
         s.Measured = MeasuredText();

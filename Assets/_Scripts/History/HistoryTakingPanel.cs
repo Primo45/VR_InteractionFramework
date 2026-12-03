@@ -51,6 +51,12 @@ public class HistoryTakingPanel : MonoBehaviour
     public GameObject nextPanel;
     public AudioSource clickSound;
 
+    /// <summary>The 6 topics are saved and the folder has been put away (the physical exam can start).</summary>
+    public static bool FolderClosed { get; private set; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => FolderClosed = false;
+    void OnDestroy() { if (!HistorySession.AllSaved) FolderClosed = false; }
+
     static readonly Color TopicIdle = Color.white, TopicSelected = new Color(0.86f, 0.92f, 1f), TopicDone = new Color(0.89f, 0.97f, 0.91f);
     static readonly Color Green = new Color(0.16f, 0.66f, 0.38f), Grey = new Color(0.62f, 0.66f, 0.72f);
     static readonly Color QBlue = new Color(0.18f, 0.49f, 0.88f), QAsked = new Color(0.80f, 0.83f, 0.87f);
@@ -88,6 +94,8 @@ public class HistoryTakingPanel : MonoBehaviour
 
         current = FirstOpenTopic();
         Refresh();
+        FolderClosed = finished;
+        if (finished) gameObject.SetActive(false);        // history already done for this case: the folder stays away
     }
 
     int FirstOpenTopic()
@@ -126,6 +134,9 @@ public class HistoryTakingPanel : MonoBehaviour
         if (readyBanner) readyBanner.SetActive(false);
         if (instrumentArrows) instrumentArrows.SetActive(true);
         if (nextPanel && ExamStationsController.Instance == null) nextPanel.SetActive(true);
+        // the folder is put away during the physical exam (it comes back in the analysis tablet)
+        FolderClosed = true;
+        if (ExamStationsController.Instance != null) gameObject.SetActive(false);
     }
 
     void Say(string text)

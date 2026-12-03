@@ -102,7 +102,7 @@ public static class ClaudeRoundPlayTest
             if (examQueue.Count > 0) { var e = examQueue.Dequeue(); try { e.act(); } catch (Exception x) { log.AppendLine($"  !! {e.what}: {x.Message}"); } Wait(e.wait); return; }
             var es = ExamSession.Evaluate();
             var hp = Object.FindFirstObjectByType<HistoryTakingPanel>();
-            log.AppendLine($"  exam: score {es.Score}% ({es.Done}/{es.Required}), measured [{es.Measured}], errors [{string.Join(" | ", es.Errors)}], missing [{string.Join(", ", es.Missing)}], next panel now {(hp && hp.nextPanel ? hp.nextPanel.activeSelf : false)}");
+            log.AppendLine($"  exam: score {es.Score}% ({es.Done}/{es.Required}), measured [{es.Measured}], errors [{string.Join(" | ", es.Errors)}], missing [{string.Join(", ", es.Missing)}], analysis tablet {(ExamStationsController.Instance && ExamStationsController.Instance.analysisPanel ? ExamStationsController.Instance.analysisPanel.gameObject.activeSelf : false)}");
             step = 7; Wait(0.2f);
         }
         else if (step == 7)
@@ -172,7 +172,9 @@ public static class ClaudeRoundPlayTest
 
     static void Click(UnityEngine.UI.Button b) { if (b) b.onClick.Invoke(); else throw new Exception("button missing"); }
 
-    /// <summary>Uses the instrument panels like a player. <paramref name="mistakes"/>: wrong cuff, no rest, one BP reading, wrong order, wrong test.</summary>
+    /// <summary>Uses the instruments like a player (hand actions are simulated: buttons touched, plate pulled, swab wiped,
+    /// tools brought to their targets). <paramref name="mistakes"/>: no ZERO first, wrong cuff, no rest, one BP reading,
+    /// needle before the preparation, wrong blood test.</summary>
     static void QueueRealExam(ExamStationsController c, bool mistakes)
     {
         var v = ExamSession.Vitals;
@@ -180,51 +182,108 @@ public static class ClaudeRoundPlayTest
         void Q(string w, Action a, float t) => examQueue.Enqueue((w, a, t));
         void Shot(string file, Vector3 eye, Vector3 at) => ClaudeSceneCapture.Capture(Path.Combine(OutDir, file), eye, Quaternion.LookRotation(at - eye), 60f, null);
         string tag = mistakes ? "b" : "a";
+        Q("panels before", () => log.AppendLine($"  panels at start of exam: {OpenPanels(c)}; folder visible {(Object.FindFirstObjectByType<HistoryTakingPanel>() != null)}"), 0.1f);
+        Q("open anthro", () => c.DebugOpenStation("anthro"), 0.3f);
+        Q("panels anthro", () => log.AppendLine($"  at the scale: {OpenPanels(c)}"), 0.1f);
+        if (mistakes) Q("step on before zero", () => { Click(c.btnStepOn); log.AppendLine($"  step on before ZERO → on scale {ExamSession.OnScale} (expected False)"); }, 0.5f);
+        Q("zero", () => c.UseTool("scale_zero"), 0.3f);
         Q("step on scale", () => Click(c.btnStepOn), 8.5f);
         Q("shot scale", () => { var at = c.scaleSpot.position + Vector3.up * 1.0f; Shot($"exam_play_{tag}1_scale.png", at + new Vector3(-1.6f, 0.4f, -1.4f), at); }, 0.2f);
-        Q("height", () => Click(c.btnHeight), 5f);
+        Q("to stadiometer", () => Click(c.btnHeight), 7f);
+        Q("pull plate", () => c.StartCoroutine(SimPull(c)), 3.5f);
+        Q("plate check", () => log.AppendLine($"  head plate: y {c.heightSlider.PlateY:F3}, limit (head) {c.heightSlider.minY:F3}, measured {ExamSession.HeightMeasured}"), 0.1f);
         Q("shot height", () => { var at = c.stadiometerSpot.position + Vector3.up * 1.0f; Shot($"exam_play_{tag}2_height.png", at + new Vector3(-1.4f, 0.5f, -1.5f), at); }, 0.2f);
         Q("save anthro", () => Click(c.btnSaveAnthro), 0.5f);
         Q("shot bmi", () => { if (c.bmiPointer) { var t = c.bmiPointer.transform; Shot($"exam_play_{tag}2b_bmi.png", t.position - t.forward * 0.9f + Vector3.up * 0.15f, t.position - t.right * 0.2f); } }, 0.2f);
-        Q("back to chair", () => Click(c.btnBackToChair), 7f);
+        Q("back to chair (auto)", () => { }, 7.5f);
         if (v.HasBP)
         {
             string cuff = mistakes ? (v.CorrectCuff == "M" ? "L" : "M") : v.CorrectCuff;
-            Q("cuff " + cuff, () => Click(cuff == "S" ? c.btnCuffS : cuff == "M" ? c.btnCuffM : cuff == "L" ? c.btnCuffL : c.btnCuffXL), 0.4f);
+            Q("open bp", () => c.DebugOpenStation("bp"), 0.3f);
+            Q("panels bp", () => log.AppendLine($"  at the BP monitor: {OpenPanels(c)}"), 0.1f);
             if (!mistakes) Q("rest", () => Click(c.btnRest), c.restSeconds + 1f);
-            Q("position", () => Click(c.btnPosition), 0.4f);
-            Q("wrap", () => Click(c.btnWrap), 0.5f);
+            Q("position", () => Click(c.btnPosition), 1.2f);
+            Q("cuff " + cuff + " to the arm", () => c.UseTool("cuff_" + cuff), 0.5f);
             Q("shot cuff", () => { var at = sp.seatPoint.position + Vector3.up * 0.35f; Shot($"exam_play_{tag}3_cuff.png", at + sp.seatPoint.forward * 1.0f + Vector3.up * 0.3f + sp.seatPoint.right * -0.5f, at); }, 0.2f);
-            Q("measure 1", () => Click(c.btnStartBP), 7f);
-            if (!mistakes) Q("measure 2", () => Click(c.btnStartBP), 7f);
+            Q("START 1", () => c.UseTool("bp_start"), 7f);
+            if (!mistakes) Q("START 2", () => c.UseTool("bp_start"), 7f);
             Q("save bp", () => Click(c.btnSaveBP), 0.5f);
         }
         if (v.NeedsBlood)
         {
-            Q("go bed", () => Click(c.btnGoBed), 8f);
+            Q("open blood", () => c.DebugOpenStation("blood"), 0.2f);
+            Q("go bed", () => Click(c.btnGoBed), 10f);
             Q("shot bed", () => { var at = c.bedSeat.position + Vector3.up * 0.3f; Shot($"exam_play_{tag}4_bed.png", at + new Vector3(-1.5f, 0.5f, 0.3f), at); }, 0.2f);
-            // the blood steps are done with the real instruments on the tray (hand tools touch the patient's arm)
-            if (mistakes) { Q("alcohol first", () => c.UseTool("alcohol"), 0.3f); Q("gloves", () => c.UseTool("gloves"), 0.3f); Q("tourniquet", () => c.UseTool("tourniquet"), 0.3f); }
-            else { Q("gloves", () => c.UseTool("gloves"), 0.3f); Q("tourniquet", () => c.UseTool("tourniquet"), 0.3f); Q("alcohol", () => c.UseTool("alcohol"), 0.3f); }
-            Q("shot arm", () => { var at = c.ArmPoint(); Shot($"exam_play_{tag}4b_arm.png", at + new Vector3(-0.9f, 0.35f, 0.5f), at); }, 0.2f);
+            Q("gloves", () => { c.UseTool("gloves"); log.AppendLine($"  gloves on → hand tint {HandTouch.GlovesOn}"); }, 0.3f);
+            if (mistakes) Q("needle too early", () => { c.UseTool("draw"); log.AppendLine($"  needle before tourniquet/alcohol → drawn {ExamSession.Drawn} (expected False)"); }, 0.5f);
+            Q("tourniquet", () => c.UseTool("tourniquet"), 0.3f);
+            Q("wipe", () => c.StartCoroutine(SimWipe(c, tag)), 3.2f);
+            Q("wipe check", () => log.AppendLine($"  wipe progress {ExamSession.WipeProgress:F2}, alcohol done {ExamSession.Alcohol}"), 0.1f);
             Q("draw", () => c.UseTool("draw"), 3f);
-            Q("release", () => c.UseTool("release"), 0.3f);
+            Q("release (cotton)", () => c.UseTool("release"), 0.3f);
             Q("label", () =>
             {
                 int k = 0;
                 for (int i = 0; i < c.txtLabels.Length; i++) if (c.txtLabels[i].text.Contains(ExamSession.PatientCode)) k = i;
                 Click(c.btnLabels[k]);
             }, 0.3f);
-            Q("dispose", () => c.UseTool("dispose"), 0.3f);
-            Q("load tube", () => Click(c.btnLoadTube), 0.3f);
+            Q("open analyzer", () => c.DebugOpenStation("analyzer"), 0.2f);
+            Q("tube into analyzer", () => c.UseTool("tube"), 0.3f);
             if (mistakes) { Q("wrong test", () => Click(v.BloodTest == "lipid" ? c.btnTestGlucose : c.btnTestLipid), 0.3f); Q("run wrong", () => Click(c.btnRunTest), 5f); }
             Q("test", () => Click(v.BloodTest == "lipid" ? c.btnTestLipid : c.btnTestGlucose), 0.3f);
             Q("run", () => Click(c.btnRunTest), 5f);
-            Q("shot analyzer", () => { var t = c.txtAnalyzerLcd.canvas.transform; Shot($"exam_play_{tag}5_analyzer.png", t.position - t.forward * 1.1f, t.position); }, 0.2f);
+            Q("save blood", () => Click(c.btnSaveBlood), 0.3f);
+            Q("shot analyzer", () => { if (c.panelAnalyzer) c.panelAnalyzer.SetActive(true); var t = c.panelAnalyzer ? c.panelAnalyzer.transform : c.txtAnalyzerLcd.transform; Shot($"exam_play_{tag}5_analyzer.png", t.position - t.forward * 1.1f, t.position); }, 0.2f);
+            Q("needle → sharps", () => c.UseTool("dispose"), 0.3f);
+            Q("swab → bin", () => c.UseTool("waste_alcohol"), 0.3f);
+            Q("cotton → bin", () => c.UseTool("waste_cotton"), 0.3f);
+            Q("gloves off", () => { c.UseTool("gloves_off"); log.AppendLine($"  gloves off → hand tint {HandTouch.GlovesOn}, clean-up done {ExamSession.BloodCleanUp}"); }, 0.3f);
         }
-        Q("wait auto return", () => { }, 9f);
-        Q("shot emr", () => { var t = c.txtEMR.canvas.transform; Shot($"exam_play_{tag}6_emr.png", t.position - t.forward * 0.9f, t.position); }, 0.2f);
+        Q("wait for the analysis tablet", () => { }, 9f);
+        Q("analysis", () =>
+        {
+            var ap = c.analysisPanel;
+            log.AppendLine($"  analysis tablet open {(ap ? ap.gameObject.activeSelf : false)}, station panels now: {OpenPanels(c)}");
+            if (ap && ap.gameObject.activeSelf)
+            {
+                var t = ap.transform; Shot($"exam_play_{tag}6_analysis_intro.png", t.position - t.forward * 1.25f, t.position);
+                ap.StartAnalysis(); Canvas.ForceUpdateCanvases();
+            }
+        }, 0.5f);
+        Q("analysis data", () => { var ap = c.analysisPanel; if (ap && ap.Analysing) { var t = ap.transform; Shot($"exam_play_{tag}7_analysis_data.png", t.position - t.forward * 1.25f, t.position); } }, 0.2f);
     }
+
+    static string OpenPanels(ExamStationsController c)
+    {
+        var l = new List<string>();
+        foreach (var (n, g) in new[] { ("anthro", c.panelAnthro), ("bp", c.panelBP), ("blood", c.panelBlood), ("analyzer", c.panelAnalyzer), ("emr", c.panelEMR) })
+            if (g && g.activeSelf) l.Add(n);
+        return l.Count == 0 ? "none" : string.Join(",", l);
+    }
+
+    static System.Collections.IEnumerator SimPull(ExamStationsController c)
+    {
+        var hs = c.heightSlider; if (!hs) yield break;
+        float y = hs.topY;
+        while (y > hs.minY - 0.08f) { y -= 0.7f * Time.deltaTime; hs.SetY(y); yield return null; }   // tries to go 8 cm into the head: clamped
+    }
+
+    static System.Collections.IEnumerator SimWipe(ExamStationsController c, string tag)
+    {
+        float t = 0; bool shot = false;
+        while (t < 3f && !ExamSession.Alcohol)
+        {
+            t += Time.deltaTime;
+            c.NoteToolHeld("alcohol");
+            var site = c.ArmPoint();
+            float a = t * Mathf.PI * 2f / 0.8f, r = 0.012f + 0.02f * Mathf.Clamp01(t / 2f);
+            c.WipeSample(site + new Vector3(Mathf.Cos(a) * r, 0.02f, Mathf.Sin(a) * r));
+            if (!shot && t > 0.9f) { shot = true; Shot2($"exam_play_{tag}4b_wipe.png", site + new Vector3(-0.55f, 0.45f, 0.25f), site); }
+            yield return null;
+        }
+    }
+
+    static void Shot2(string file, Vector3 eye, Vector3 at) => ClaudeSceneCapture.Capture(Path.Combine(OutDir, file), eye, Quaternion.LookRotation(at - eye), 55f, null);
 
     static void Finish()
     {

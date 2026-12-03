@@ -2,28 +2,41 @@ using BNG;
 using UnityEngine;
 
 /// <summary>
-/// A real blood-draw instrument on the tray (gloves, tourniquet, alcohol swab, needle, dry cotton).
-/// The player picks it up by hand and brings it to the patient's arm (needle: then to the sharps container);
-/// that performs the step in ExamStationsController. Put down, it goes back to the tray.
+/// A real instrument the player picks up by hand (Scene 04). What it does depends on <see cref="tool"/>:
+///  gloves      grab = put the gloves on (hands turn blue)
+///  tourniquet  bring to the patient's arm
+///  alcohol     wipe the puncture site in circles (the motion is checked), then into the waste bin
+///  needle      bring to the cleaned site = draw blood, then into the sharps container
+///  cotton      press on the site after the draw, then into the waste bin
+///  tube        the blood tube: into the analyzer slot
+///  cuff_S / cuff_M / cuff_L / cuff_XL  blood-pressure cuff: wrap it on the patient's left upper arm
+/// Put down anywhere else, the instrument goes back to its place on the tray.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class BloodTool : MonoBehaviour
 {
-    [Tooltip("gloves | tourniquet | alcohol | needle | cotton")]
     public string tool = "gloves";
-    [Tooltip("How close (m) the tool must come to the elbow / sharps opening")]
+    [Tooltip("How close (m) the instrument must come to its target")]
     public float reach = 0.17f;
+    [Tooltip("Play test: behave as if held")]
+    public bool debugHeld;
 
     Grabbable grab; Rigidbody rb;
     Vector3 homePos; Quaternion homeRot; Transform homeParent;
     bool wasHeld, wasNear, used; float backIn;
+    bool homeSet;
 
-    public bool IsHeld => grab != null && grab.BeingHeld;
+    public bool IsHeld => debugHeld || (grab != null && grab.BeingHeld);
 
     void Awake()
     {
         grab = GetComponent<Grabbable>(); rb = GetComponent<Rigidbody>();
-        homeParent = transform.parent; homePos = transform.position; homeRot = transform.rotation;
+        SaveHome();
+    }
+
+    public void SaveHome()
+    {
+        homeParent = transform.parent; homePos = transform.position; homeRot = transform.rotation; homeSet = true;
     }
 
     void Update()
@@ -32,30 +45,23 @@ public class BloodTool : MonoBehaviour
         bool held = IsHeld;
         if (held && c != null)
         {
-            if (tool == "gloves")
-            {
-                if (!wasHeld) { c.UseTool("gloves"); if (ExamSession.Gloves) Worn(); }
-            }
+            c.NoteToolHeld(tool);
+            if (tool == "gloves") { if (!wasHeld) { c.UseTool("gloves"); if (ExamSession.Gloves) Gone(); } }
             else
             {
-                bool near;
-                string step;
-                if (tool == "needle" && ExamSession.Drawn)
+                Vector3 tip = Tip();
+                if (tool == "alcohol" && !ExamSession.Alcohol && c.HasPatientArm) c.WipeSample(tip);
+                if (Target(c, out Vector3 target, out string step))
                 {
-                    near = c.sharpsPoint && Vector3.Distance(transform.position, c.sharpsPoint.position) < reach;
-                    step = "dispose";
+                    bool near = Vector3.Distance(tip, target) < reach;
+                    if (near && !wasNear)
+                    {
+                        c.UseTool(step);
+                        if (Finished(step)) Gone();
+                    }
+                    wasNear = near;
                 }
-                else
-                {
-                    near = c.HasPatientArm && Vector3.Distance(Tip(), c.ArmPoint()) < reach;
-                    step = tool == "needle" ? "draw" : tool == "cotton" ? "release" : tool;
-                }
-                if (near && !wasNear)
-                {
-                    c.UseTool(step);
-                    if (step == "dispose" && ExamSession.Disposed) Worn();
-                }
-                wasNear = near;
+                else wasNear = false;
             }
         }
         else wasNear = false;
@@ -64,24 +70,82 @@ public class BloodTool : MonoBehaviour
         wasHeld = held;
     }
 
-    Vector3 Tip()
+    /// <summary>Where this instrument has to go next, and the step that happens there.</summary>
+    bool Target(ExamStationsController c, out Vector3 p, out string step)
     {
-        // the far end of the tool from the hand: the renderer bounds point farthest from the grab point
-        var r = GetComponentInChildren<Renderer>();
-        return r ? r.bounds.center : transform.position;
+        p = Vector3.zero; step = null;
+        switch (tool)
+        {
+            case "tourniquet": if (ExamSession.Tourniquet || !c.HasPatientArm) return false; p = c.ArmPoint(0.55f); step = "tourniquet"; return true;
+            case "alcohol": if (!ExamSession.Alcohol || ExamSession.SwabBinned || !c.wastePoint) return false; p = c.wastePoint.position; step = "waste_alcohol"; return true;
+            case "needle":
+                if (!ExamSession.Drawn) { if (!c.HasPatientArm) return false; p = c.ArmPoint(); step = "draw"; return true; }
+                if (ExamSession.Disposed || !c.sharpsPoint) return false;
+                p = c.sharpsPoint.position; step = "dispose"; return true;
+            case "cotton":
+                if (!ExamSession.Drawn) return false;
+                if (!ExamSession.Released) { p = c.ArmPoint(); step = "release"; return true; }
+                if (ExamSession.CottonBinned || !c.wastePoint) return false;
+                p = c.wastePoint.position; step = "waste_cotton"; return true;
+            case "tube": if (ExamSession.TubeLoaded || !c.tubeAtAnalyzer) return false; p = c.tubeAtAnalyzer.position; step = "tube"; return true;
+        }
+        if (tool.StartsWith("cuff_"))
+        {
+            if (ExamSession.CuffOn || !c.HasPatientArm) return false;
+            p = c.LeftUpperArmPoint(); step = tool; return true;
+        }
+        return false;
     }
 
-    /// <summary>Gloves on the hands / needle in the sharps box: the tool leaves the tray.</summary>
-    void Worn()
+    static bool Finished(string step)
+    {
+        switch (step)
+        {
+            case "tourniquet": return ExamSession.Tourniquet;
+            case "waste_alcohol": return ExamSession.SwabBinned;
+            case "dispose": return ExamSession.Disposed;
+            case "waste_cotton": return ExamSession.CottonBinned;
+            case "tube": return false;          // the controller places the tube in the analyzer
+        }
+        return step.StartsWith("cuff_") && ExamSession.CuffOn;
+    }
+
+    Vector3 Tip()
+    {
+        var col = GetComponent<Collider>();
+        return col ? col.bounds.center : transform.position;
+    }
+
+    /// <summary>The instrument leaves the scene (worn, on the patient or in a bin).</summary>
+    void Gone()
     {
         used = true;
+        debugHeld = false;
         if (grab && grab.BeingHeld) grab.DropItem(false, true);
         gameObject.SetActive(false);
     }
 
+    /// <summary>Back on the tray / table (e.g. the cuff after the measurement).</summary>
+    public void Restore()
+    {
+        used = false;
+        gameObject.SetActive(true);
+        Home();
+    }
+
+    /// <summary>Released by the player and fixed at a place (tube in the analyzer).</summary>
+    public void PlaceAt(Transform at)
+    {
+        used = true; debugHeld = false;
+        if (grab && grab.BeingHeld) grab.DropItem(false, true);
+        if (rb) { if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; } rb.isKinematic = true; }
+        transform.SetPositionAndRotation(at.position, at.rotation);
+        if (grab) grab.enabled = false;
+    }
+
     public void Home()
     {
-        if (IsHeld || used) return;
+        if (IsHeld || used || !homeSet) return;
         if (rb && !rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
         if (rb) rb.isKinematic = true;
         transform.SetParent(homeParent, true);
