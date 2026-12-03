@@ -23,6 +23,10 @@ public class RoundReport
         public int historyQuestionsAsked, historyTopicsSaved, historyKeyGot, historyKeyTotal, historyQuickSaves;
         public List<string> historyMissedKeyQuestions = new List<string>();
         public List<string> healthGood = new List<string>(), healthBad = new List<string>(), healthMissingGroups = new List<string>();
+        // physical examination (instruments): measured values, mistakes, missing required exams, step log
+        public int examScore;
+        public string examMeasured;
+        public List<string> examErrors = new List<string>(), examMissing = new List<string>(), examSteps = new List<string>();
     }
 
     public string game = "PingPong 7 Colors VR";
@@ -60,6 +64,8 @@ public class RoundReport
                 historyMissedKeyQuestions = new List<string>(c.HistoryMissedKey),
                 healthGood = new List<string>(c.HealthGoodNames), healthBad = new List<string>(c.HealthBadNames),
                 healthMissingGroups = new List<string>(c.HealthMissingGroups),
+                examScore = c.ExamScore, examMeasured = c.ExamMeasured,
+                examErrors = new List<string>(c.ExamErrors), examMissing = new List<string>(c.ExamMissing), examSteps = new List<string>(c.ExamLog),
             });
         }
         return r;

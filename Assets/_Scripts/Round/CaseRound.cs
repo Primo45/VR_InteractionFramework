@@ -32,6 +32,11 @@ public static class CaseRound
         public List<string> HistoryMissedKey = new List<string>();
         public List<string> HealthGoodNames = new List<string>(), HealthBadNames = new List<string>(), HealthMissingGroups = new List<string>();
         public int Total;                 // weighted case score (ScoringRubric)
+        // physical examination with the instruments
+        public bool HasExam;
+        public int ExamScore;             // required exams done − 10 per mistake, 0-100
+        public string ExamMeasured = "";
+        public List<string> ExamErrors = new List<string>(), ExamMissing = new List<string>(), ExamLog = new List<string>();
     }
 
     public struct Summary
@@ -65,7 +70,7 @@ public static class CaseRound
     {
         if (count <= 0) count = ScoringRubric.Current.caseCount;
         codes.Clear(); Records.Clear(); Index = 0;
-        HistorySession.Clear();
+        HistorySession.Clear(); ExamSession.Clear();
         var all = new List<string>();
         foreach (var p in PatientRecordDatabase.AllPatients) all.Add(p.Code);
         for (int i = all.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (all[i], all[j]) = (all[j], all[i]); }
@@ -93,7 +98,7 @@ public static class CaseRound
     {
         if (!Active || IsLastCase) return false;
         Index++;
-        HistorySession.Clear();
+        HistorySession.Clear(); ExamSession.Clear();
         SelectCurrent();
         return true;
     }
@@ -125,6 +130,12 @@ public static class CaseRound
             rec.HistoryTopicsSaved = hs.TopicsSaved; rec.HistoryKeyGot = hs.KeyGot; rec.HistoryKeyTotal = hs.KeyTotal;
             rec.HistoryQuickSaves = hs.QuickSaves; rec.HistoryTopicsMissed = hs.TopicsMissed; rec.HistoryTopicsFull = hs.TopicsFull;
             rec.HistoryMissedKey = hs.MissedKeyQuestions;
+        }
+        if (ExamSession.HasData && ExamSession.PatientCode == p.Code)
+        {
+            var ex = ExamSession.Evaluate();
+            rec.HasExam = true; rec.ExamScore = ex.Score; rec.ExamMeasured = ex.Measured;
+            rec.ExamErrors = ex.Errors; rec.ExamMissing = ex.Missing; rec.ExamLog = new List<string>(ExamSession.Log);
         }
         rec.Total = ScoringRubric.Current.CaseTotal(rec.HistoryScore, rec.ColorScore, rec.HealthScore);
         if (r.HasChoice && System.Enum.TryParse(r.Chosen != null ? FindColorKey(r.Chosen) : "", out JarColor c)) rec.ChosenColor = c;

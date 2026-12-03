@@ -1,5 +1,7 @@
 // Play-mode smoke test of the 10-case round: Scene 04 → (answer) → Scene 06 → next … → final summary.
 // Menu: Tools > Claude Look > Round: play test (10 cases)
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -8,12 +10,14 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
 
 public static class ClaudeRoundPlayTest
 {
     const string Scene04 = "Assets/_Scenes/Scene_04_PhysicalExam.unity";
     static readonly StringBuilder log = new StringBuilder();
     static int step; static double next; static int loops; static string lastCode;
+    static readonly Queue<(string what, Action act, float wait)> examQueue = new Queue<(string, Action, float)>();
     static string OutDir => Path.Combine(Directory.GetParent(Application.dataPath).FullName, "SceneCaptures");
 
     [MenuItem("Tools/Claude Look/Round: play test (10 cases)")]
@@ -82,11 +86,28 @@ public static class ClaudeRoundPlayTest
             log.AppendLine($"  history: panel {(hp ? "ok" : "MISSING")}, next panel hidden before {nextHidden}, saved {hs.TopicsSaved}/6, asked {hs.QuestionsAsked}/12, key {hs.KeyGot}/{hs.KeyTotal} = {hs.Score}%, banner {(hp && hp.readyBanner ? hp.readyBanner.activeSelf : false)}");
             step = 5; Wait(7f);
         }
-        else if (step == 5)   // 6-second banner done → arrows + next panel
+        else if (step == 5)   // 6-second banner done → arrows; next panel must wait for the physical exam
         {
             var hp = Object.FindFirstObjectByType<HistoryTakingPanel>();
+            var ex = ExamStationsController.Instance;
+            if (hp) log.AppendLine($"  after 7 s: banner {hp.readyBanner.activeSelf}, arrows {hp.instrumentArrows.activeSelf}, next panel before exam {(hp.nextPanel ? hp.nextPanel.activeSelf : false)} (expected False)");
+            if (ex == null) { log.AppendLine("  !! ExamStationsController missing"); step = 7; Wait(0.2f); return; }
+            examQueue.Clear();
+            if (CaseRound.Number == 1 || CaseRound.Number == 2) QueueRealExam(ex, CaseRound.Number == 2);
+            else examQueue.Enqueue(("debug complete", () => ex.DebugCompleteAll(), 1.5f));
+            step = 6; Wait(0.5f);
+        }
+        else if (step == 6)   // drive the instruments
+        {
+            if (examQueue.Count > 0) { var e = examQueue.Dequeue(); try { e.act(); } catch (Exception x) { log.AppendLine($"  !! {e.what}: {x.Message}"); } Wait(e.wait); return; }
+            var es = ExamSession.Evaluate();
+            var hp = Object.FindFirstObjectByType<HistoryTakingPanel>();
+            log.AppendLine($"  exam: score {es.Score}% ({es.Done}/{es.Required}), measured [{es.Measured}], errors [{string.Join(" | ", es.Errors)}], missing [{string.Join(", ", es.Missing)}], next panel now {(hp && hp.nextPanel ? hp.nextPanel.activeSelf : false)}");
+            step = 7; Wait(0.2f);
+        }
+        else if (step == 7)
+        {
             var p = PatientRecordDatabase.CurrentPatient;
-            if (hp) log.AppendLine($"  after 7 s: banner {hp.readyBanner.activeSelf}, arrows {hp.instrumentArrows.activeSelf}, next panel {(hp.nextPanel ? hp.nextPanel.activeSelf : false)}");
             // answer: case 3 and 7 wrong, others right; 3อ3ส: mostly healthy
             bool right = CaseRound.Number != 3 && CaseRound.Number != 7;
             var chosen = right ? p.CorrectColor : (p.CorrectColor == PingPongJarTrigger.JarColor.Yellow ? PingPongJarTrigger.JarColor.Orange : PingPongJarTrigger.JarColor.Yellow);
@@ -148,6 +169,59 @@ public static class ClaudeRoundPlayTest
     }
 
     static void Wait(float s) => next = EditorApplication.timeSinceStartup + s;
+
+    static void Click(UnityEngine.UI.Button b) { if (b) b.onClick.Invoke(); else throw new Exception("button missing"); }
+
+    /// <summary>Uses the instrument panels like a player. <paramref name="mistakes"/>: wrong cuff, no rest, one BP reading, wrong order, wrong test.</summary>
+    static void QueueRealExam(ExamStationsController c, bool mistakes)
+    {
+        var v = ExamSession.Vitals;
+        var sp = c.spawner;
+        void Q(string w, Action a, float t) => examQueue.Enqueue((w, a, t));
+        void Shot(string file, Vector3 eye, Vector3 at) => ClaudeSceneCapture.Capture(Path.Combine(OutDir, file), eye, Quaternion.LookRotation(at - eye), 60f, null);
+        string tag = mistakes ? "b" : "a";
+        Q("step on scale", () => Click(c.btnStepOn), 8.5f);
+        Q("shot scale", () => { var at = c.scaleSpot.position + Vector3.up * 1.0f; Shot($"exam_play_{tag}1_scale.png", at + new Vector3(-1.6f, 0.4f, -1.4f), at); }, 0.2f);
+        Q("height", () => Click(c.btnHeight), 5f);
+        Q("shot height", () => { var at = c.stadiometerSpot.position + Vector3.up * 1.0f; Shot($"exam_play_{tag}2_height.png", at + new Vector3(-1.4f, 0.5f, -1.5f), at); }, 0.2f);
+        Q("save anthro", () => Click(c.btnSaveAnthro), 0.5f);
+        Q("back to chair", () => Click(c.btnBackToChair), 7f);
+        if (v.HasBP)
+        {
+            string cuff = mistakes ? (v.CorrectCuff == "M" ? "L" : "M") : v.CorrectCuff;
+            Q("cuff " + cuff, () => Click(cuff == "S" ? c.btnCuffS : cuff == "M" ? c.btnCuffM : cuff == "L" ? c.btnCuffL : c.btnCuffXL), 0.4f);
+            if (!mistakes) Q("rest", () => Click(c.btnRest), c.restSeconds + 1f);
+            Q("position", () => Click(c.btnPosition), 0.4f);
+            Q("wrap", () => Click(c.btnWrap), 0.5f);
+            Q("shot cuff", () => { var at = sp.seatPoint.position + Vector3.up * 0.35f; Shot($"exam_play_{tag}3_cuff.png", at + sp.seatPoint.forward * 1.0f + Vector3.up * 0.3f + sp.seatPoint.right * -0.5f, at); }, 0.2f);
+            Q("measure 1", () => Click(c.btnStartBP), 7f);
+            if (!mistakes) Q("measure 2", () => Click(c.btnStartBP), 7f);
+            Q("save bp", () => Click(c.btnSaveBP), 0.5f);
+        }
+        if (v.NeedsBlood)
+        {
+            Q("go bed", () => Click(c.btnGoBed), 8f);
+            Q("shot bed", () => { var at = c.bedSeat.position + Vector3.up * 0.3f; Shot($"exam_play_{tag}4_bed.png", at + new Vector3(-1.5f, 0.5f, 0.3f), at); }, 0.2f);
+            if (mistakes) { Q("alcohol first", () => Click(c.btnAlcohol), 0.3f); Q("gloves", () => Click(c.btnGloves), 0.3f); Q("tourniquet", () => Click(c.btnTourniquet), 0.3f); }
+            else { Q("gloves", () => Click(c.btnGloves), 0.3f); Q("tourniquet", () => Click(c.btnTourniquet), 0.3f); Q("alcohol", () => Click(c.btnAlcohol), 0.3f); }
+            Q("draw", () => Click(c.btnDraw), 3f);
+            Q("release", () => Click(c.btnRelease), 0.3f);
+            Q("label", () =>
+            {
+                int k = 0;
+                for (int i = 0; i < c.txtLabels.Length; i++) if (c.txtLabels[i].text.Contains(ExamSession.PatientCode)) k = i;
+                Click(c.btnLabels[k]);
+            }, 0.3f);
+            Q("dispose", () => Click(c.btnDispose), 0.3f);
+            Q("load tube", () => Click(c.btnLoadTube), 0.3f);
+            if (mistakes) { Q("wrong test", () => Click(v.BloodTest == "lipid" ? c.btnTestGlucose : c.btnTestLipid), 0.3f); Q("run wrong", () => Click(c.btnRunTest), 5f); }
+            Q("test", () => Click(v.BloodTest == "lipid" ? c.btnTestLipid : c.btnTestGlucose), 0.3f);
+            Q("run", () => Click(c.btnRunTest), 5f);
+            Q("shot analyzer", () => { var t = c.txtAnalyzerLcd.canvas.transform; Shot($"exam_play_{tag}5_analyzer.png", t.position - t.forward * 1.1f, t.position); }, 0.2f);
+        }
+        Q("wait auto return", () => { }, 9f);
+        Q("shot emr", () => { var t = c.txtEMR.canvas.transform; Shot($"exam_play_{tag}6_emr.png", t.position - t.forward * 0.9f, t.position); }, 0.2f);
+    }
 
     static void Finish()
     {

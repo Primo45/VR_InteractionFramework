@@ -83,7 +83,8 @@ public class HistoryTakingPanel : MonoBehaviour
         if (readyBanner) readyBanner.SetActive(false);
         finished = HistorySession.AllSaved;
         if (instrumentArrows) instrumentArrows.SetActive(finished);
-        if (nextPanel) nextPanel.SetActive(finished);
+        // with the instrument stations, the exam controller shows NextPanel once the exams are done as well
+        if (nextPanel) nextPanel.SetActive(finished && (ExamStationsController.Instance == null || ExamSession.RequiredDone));
 
         current = FirstOpenTopic();
         Refresh();
@@ -124,7 +125,7 @@ public class HistoryTakingPanel : MonoBehaviour
         yield return new WaitForSeconds(bannerSeconds);
         if (readyBanner) readyBanner.SetActive(false);
         if (instrumentArrows) instrumentArrows.SetActive(true);
-        if (nextPanel) nextPanel.SetActive(true);
+        if (nextPanel && ExamStationsController.Instance == null) nextPanel.SetActive(true);
     }
 
     void Say(string text)

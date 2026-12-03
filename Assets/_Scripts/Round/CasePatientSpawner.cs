@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -36,6 +37,14 @@ public class CasePatientSpawner : MonoBehaviour
 
     Animator anim;
     Transform hips;
+    Transform seatOverride;
+
+    /// <summary>The patient is walking between places (exam stations).</summary>
+    public bool Moving { get; private set; }
+    public bool Seated => sit && Current != null;
+    public Transform CurrentSeat => seatOverride != null ? seatOverride : seatPoint;
+    public Animator Anim => anim;
+    public bool OnMainChair => Seated && seatOverride == null;
 
     void Start()
     {
@@ -103,6 +112,7 @@ public class CasePatientSpawner : MonoBehaviour
         Current = Instantiate(prefab, at.position, Quaternion.LookRotation(Flat(at.forward), Vector3.up), transform);
         Current.name = "Patient_" + p.Code;
         CurrentCode = p.Code;
+        seatOverride = null; Moving = false;
         anim = Current.GetComponent<Animator>();
         if (anim == null) anim = Current.GetComponentInChildren<Animator>();
         hips = anim != null ? anim.GetBoneTransform(HumanBodyBones.Hips) : null;
@@ -143,8 +153,72 @@ public class CasePatientSpawner : MonoBehaviour
     /// <summary>Keeps the hips on the seat (the sit clip is authored around the hips).</summary>
     public void Pin()
     {
-        if (Current == null || !sit || seatPoint == null || hips == null) return;
-        Current.transform.position += seatPoint.position - hips.position;
+        var seat = CurrentSeat;
+        if (Current == null || !sit || seat == null || hips == null) return;
+        Current.transform.position += seat.position - hips.position;
+    }
+
+    void PlayState(string state)
+    {
+        if (anim != null && anim.runtimeAnimatorController != null && HasState(state)) anim.CrossFade(state, 0.2f, 0);
+    }
+
+    /// <summary>Stands up, walks to <paramref name="feet"/> (world, the y is used as the ground there) and either stands
+    /// facing <paramref name="face"/> or sits on <paramref name="sitOn"/> (a hips target like seatPoint).</summary>
+    public IEnumerator WalkTo(Vector3 feet, Vector3 face, Transform sitOn = null, float speed = 0.8f)
+    {
+        if (Current == null || Moving) yield break;
+        Moving = true;
+        float floorY = transform.position.y;
+        Vector3 start = hips != null ? new Vector3(hips.position.x, floorY, hips.position.z) : Current.transform.position;
+        sit = false; seatOverride = null;
+        Current.transform.position = start;
+        PlayState("Idle");
+        yield return new WaitForSeconds(0.35f);                     // stand up
+        Vector3 dir = feet - start; dir.y = 0;
+        if (dir.sqrMagnitude > 1e-4f)
+        {
+            PlayState("Walk");
+            Quaternion look = Quaternion.LookRotation(dir.normalized, Vector3.up);
+            float dur = Mathf.Max(0.5f, dir.magnitude / Mathf.Max(0.1f, speed)), t = 0;
+            Vector3 from = Current.transform.position;
+            while (t < dur && Current != null)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / dur);
+                var p = Vector3.Lerp(from, new Vector3(feet.x, floorY, feet.z), k);
+                p.y = Mathf.Lerp(floorY, feet.y, Mathf.Clamp01((k - 0.85f) / 0.15f));   // step up onto the scale at the end
+                Current.transform.position = p;
+                Current.transform.rotation = Quaternion.Slerp(Current.transform.rotation, look, 1f - Mathf.Exp(-10f * Time.deltaTime));
+                yield return null;
+            }
+        }
+        if (Current == null) { Moving = false; yield break; }
+        Current.transform.position = feet;
+        if (sitOn != null)
+        {
+            Current.transform.rotation = Quaternion.LookRotation(Flat(sitOn.forward), Vector3.up);
+            seatOverride = sitOn == seatPoint ? null : sitOn;
+            sit = true;
+            PlayState(sitState);
+            yield return null;
+            Pin();
+        }
+        else
+        {
+            face.y = 0; if (face.sqrMagnitude > 1e-4f) Current.transform.rotation = Quaternion.LookRotation(face.normalized, Vector3.up);
+            PlayState("Idle");
+        }
+        Moving = false;
+    }
+
+    /// <summary>Walks back to the patient chair and sits down.</summary>
+    public IEnumerator ReturnToChair()
+    {
+        if (seatPoint == null) yield break;
+        Vector3 front = seatPoint.position + Flat(seatPoint.forward) * 0.12f;   // the desk is in front of the chair
+        front.y = transform.position.y;
+        yield return WalkTo(front, seatPoint.forward, seatPoint);
     }
 
     void UpdateLabel(PatientRecordDatabase.PatientRecord p)
