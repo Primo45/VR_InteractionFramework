@@ -2,6 +2,7 @@
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="PhEngine.ThaiTextCare.csproj" />
+  <Project Path="UnityMCP.Editor.csproj" />
   <Project Path="BNGHandPoser.csproj" />
   <Project Path="PhEngine.ThaiTextCare.Editor.csproj" />
   <Project Path="BNGHandPoseID.csproj" />

@@ -270,6 +270,100 @@ public static class ClaudeFix5
         Write("fix5_exam.md");
     }
 
+    // ------------------------------------------------------------------ move the tool board to the open wall space
+    [MenuItem("Tools/Claude Look/Fix5: move tool board (Scene 04)")]
+    public static void MoveBoard()
+    {
+        log.Clear(); log.AppendLine("# Fix5: move tool board (Scene 04)\n");
+        Directory.CreateDirectory(OutDir);
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var scene = EditorSceneManager.OpenScene(Scene04, OpenSceneMode.Single);
+        LoadUi();
+        var ctl = Object.FindFirstObjectByType<ExamStationsController>();
+        var rig = Find("XR Rig Advanced");
+        var tb = ctl && ctl.toolbar ? ctl.toolbar : Object.FindFirstObjectByType<ExamToolbar>(FindObjectsInactive.Include);
+        if (!ctl || !tb) { log.AppendLine("- controller / board missing"); Write("fix5_board_move.md"); return; }
+        try
+        {
+            var cv = (RectTransform)tb.transform;
+            float floorY = ctl.spawner ? ctl.spawner.transform.position.y : 0f;
+            Vector3 col = ctl.heightSlider ? ctl.heightSlider.transform.position : cv.position; col.y = cv.position.y;
+            Vector3 dir = cv.forward; dir.y = 0; dir.Normalize();                 // into the wall (set by the first placement)
+            Vector3 along = Vector3.Cross(Vector3.up, dir);
+            float cur = Vector3.Dot(cv.position - col, along);
+            float sgn = Mathf.Sign(cur); if (sgn == 0) sgn = -1;
+            // the open stretch of wall the user marked: about 2.6 .. 4.8 m from the stadiometer on the same side
+            const float W = 1.40f, H = 0.75f, off = 3.75f, centreY = 1.62f;
+            Vector3 p = cv.position + along * (sgn * off - cur);
+            p.y = floorY + centreY;
+            cv.position = p;
+            BuildBoardUI(tb, W, H);
+            // anything in front of that spot?
+            var box = new Bounds(p - dir * 0.08f, new Vector3(Mathf.Abs(along.x) * W + Mathf.Abs(dir.x) * 0.14f, H, Mathf.Abs(along.z) * W + Mathf.Abs(dir.z) * 0.14f));
+            var hits = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
+                .Where(r => r.enabled && !r.transform.IsChildOf(cv) && !(r is LineRenderer) && r.bounds.size.magnitude < 6f && r.bounds.Intersects(box))
+                .Select(r => r.name).Distinct().ToList();
+            log.AppendLine($"- board moved from {cur:+0.00;-0.00} m to {sgn * off:+0.00;-0.00} m along the wall (from the stadiometer), centre {centreY:F2} m high");
+            log.AppendLine($"- size {W:F2} x {H:F2} m (canvas 900 x {900f * H / W:F0}), bottom edge {centreY - H / 2:F2} m, top {centreY + H / 2:F2} m");
+            log.AppendLine($"- things touching that spot: {(hits.Count == 0 ? "none" : string.Join(", ", hits))}");
+            EditorUtility.SetDirty(tb);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            // captures: like the player's view of the wall, and close up (pages shown for the picture only)
+            tb.content.SetActive(true);
+            Vector3 mid = (p + new Vector3(col.x, p.y, col.z)) / 2f;
+            Cap("fix5_board2_wall.png", new Vector3(mid.x, floorY + 1.6f, mid.z) - dir * 3.0f, new Vector3(mid.x, floorY + 1.55f, mid.z), 80f, rig);
+            Cap("fix5_board2_front.png", p - dir * 1.3f + Vector3.down * 0.05f, p, 65f, rig);
+            tb.mainPage.SetActive(false); tb.confirmPage.SetActive(true);
+            if (tb.txtConfirm) tb.txtConfirm.text = ExamToolbar.ConfirmText();
+            Cap("fix5_board2_confirm.png", p - dir * 1.3f + Vector3.down * 0.05f, p, 65f, rig);
+            tb.confirmPage.SetActive(false); tb.mainPage.SetActive(true);
+            tb.content.SetActive(false);
+        }
+        catch (System.Exception e) { log.AppendLine("- FAILED " + e); }
+        Write("fix5_board_move.md");
+    }
+
+    /// Rebuilds the board's pages for a w x h metre board (900 px wide canvas, taller buttons).
+    static void BuildBoardUI(ExamToolbar tb, float w, float h)
+    {
+        var cv = (RectTransform)tb.transform;
+        float H = 900f * h / w;
+        var oldC = cv.Find("Content"); if (oldC) Object.DestroyImmediate(oldC.gameObject);
+        cv.sizeDelta = new Vector2(900, H);
+        cv.localScale = Vector3.one * (w / 900f);
+        var content = Rect(cv, "Content", 0, 0, 900, H).gameObject;
+        var fr = Img(content.transform, "WallFrame", -14, -14, 928, H + 28, Hex("8A6A45"));
+        Img(content.transform, "Bg", 0, 0, 900, H, new Color(0.98f, 0.97f, 0.93f, 0.98f));
+        var main = Rect(content.transform, "Main", 0, 0, 900, H).gameObject;
+        Txt(main.transform, "Title", 26, 14, 848, 52, "<b>เครื่องมือ</b>   <size=74%><color=#6B7685>ซูมด้วยปุ่ม A/X (เข้า) · B/Y (ออก) หรือกดปุ่มด้านล่าง</color></size>", 34, Ink, TextAlignmentOptions.Left);
+        string[] zl = { "ซูมเข้า", "ซูมออก", "สูงขึ้น", "ต่ำลง", "ปกติ" };
+        float zy = 86, zh = (H - 86 - 36) * 0.46f, gap = 16, bw = (848 - 4 * gap) / 5f;
+        var zb = new Button[5];
+        for (int i = 0; i < 5; i++)
+        {
+            zb[i] = Btn(main.transform, "Btn_Zoom" + i, 26 + i * (bw + gap), zy, bw, zh, zl[i], Blue);
+            var lt = zb[i].GetComponentInChildren<TextMeshProUGUI>(true);
+            if (lt) { lt.textWrappingMode = TextWrappingModes.NoWrap; lt.fontSizeMax = 48; lt.fontSizeMin = 20; }
+        }
+        float ey = zy + zh + 26, eh = H - ey - 30;
+        var end = Btn(main.transform, "Btn_EndExam", 26, ey, 848, eh, "สิ้นสุดการตรวจร่างกาย", Red);
+        var conf = Rect(content.transform, "Confirm", 0, 0, 900, H).gameObject;
+        var txt = Txt(conf.transform, "Text", 26, 16, 848, H * 0.55f, "", 32, Ink, TextAlignmentOptions.TopLeft);
+        txt.enableAutoSizing = true; txt.fontSizeMax = 34; txt.fontSizeMin = 18;
+        float cy = H * 0.62f, ch = H - cy - 28;
+        var ok = Btn(conf.transform, "Btn_ConfirmEnd", 26, cy, 412, ch, "ยืนยันสิ้นสุดการตรวจ", Red);
+        var cancel = Btn(conf.transform, "Btn_Cancel", 462, cy, 412, ch, "กลับไปตรวจต่อ", Blue);
+        conf.SetActive(false);
+        tb.content = content; tb.mainPage = main; tb.confirmPage = conf; tb.txtConfirm = txt;
+        tb.btnCloser = zb[0]; tb.btnBack = zb[1]; tb.btnUp = zb[2]; tb.btnDown = zb[3]; tb.btnReset = zb[4];
+        tb.btnEnd = end; tb.btnConfirm = ok; tb.btnCancel = cancel;
+        // the runtime listeners are added in ExamToolbar.Awake from these fields
+        content.SetActive(false);
+        if (!cv.GetComponent<GraphicRaycaster>()) cv.gameObject.AddComponent<GraphicRaycaster>();
+        if (!cv.GetComponent<VRCanvas>()) cv.gameObject.AddComponent<VRCanvas>();
+    }
+
     static Vector3 WorldCenter(RectTransform rt)
     {
         if (!rt) return Vector3.zero;

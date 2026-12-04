@@ -109,3 +109,15 @@ ClaudeFix5:Tick () (at Assets/Editor/ClaudeFix5.cs:453)
 UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 
+## [LOG] (mode 8406016)
+[ClaudeConsoleDump] written
+UnityEngine.Debug:Log (object)
+ClaudeConsoleDump:Dump () (at Assets/Editor/ClaudeConsoleDump.cs:42)
+
+
+## [ERROR] (mode 270337)
+An error occurred while resolving packages:
+  Project has invalid dependencies:
+    com.emeryporter.unitymcp: No 'git' executable was found. Please install Git on your system then restart Unity and Unity Hub
+
+
