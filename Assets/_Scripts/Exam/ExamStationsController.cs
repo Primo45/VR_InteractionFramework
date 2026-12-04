@@ -810,18 +810,25 @@ public class ExamStationsController : MonoBehaviour
         RefreshAll();
     }
 
+    /// <summary>The tourniquet band wrapped around the patient's right upper arm, ~8 cm above the elbow (where the
+    /// player brought the strap), sized to the arm so it sits on the skin.</summary>
     void AttachTourniquet()
     {
         var an = spawner ? spawner.Anim : null;
         var up = an ? an.GetBoneTransform(HumanBodyBones.RightUpperArm) : null;
         var low = an ? an.GetBoneTransform(HumanBodyBones.RightLowerArm) : null;
         if (!up || !low) return;
+        Vector3 d = (low.position - up.position).normalized;
+        float armLen = Vector3.Distance(up.position, low.position);
+        float back = Mathf.Min(0.08f, armLen * 0.35f);
+        float dia = 2f * (UpperArmR + 0.006f);
         tourniquetVisual.SetActive(true);
         tourniquetVisual.transform.SetParent(null, false);
-        tourniquetVisual.transform.localScale = new Vector3(0.1f, 0.012f, 0.1f);
-        tourniquetVisual.transform.position = Vector3.Lerp(up.position, low.position, 0.8f);
-        tourniquetVisual.transform.rotation = Quaternion.FromToRotation(Vector3.up, (low.position - up.position).normalized);
+        tourniquetVisual.transform.localScale = new Vector3(dia, 0.0125f, dia);        // Unity cylinder: 1 wide, 2 high
+        tourniquetVisual.transform.position = low.position - d * back;
+        tourniquetVisual.transform.rotation = Quaternion.FromToRotation(Vector3.up, d);
         tourniquetVisual.transform.SetParent(up, true);
+        ExamSession.Event($"tourniquet wrapped on the right upper arm ({dia * 100f:0.0} cm band, {back * 100f:0} cm above the elbow)");
     }
 
     bool drawing;

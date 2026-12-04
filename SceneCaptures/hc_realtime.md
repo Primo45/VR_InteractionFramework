@@ -1,0 +1,28 @@
+# Health room: realtime lights (no bake)
+
+- Scene 05 reloaded from disk; ambient Trilight sky RGBA(0.440, 0.440, 0.440, 1.000)
+  - restored baked Point: 0.11 → 0.45
+  - restored baked Point: 0.00 → 0.45
+  - restored baked Point: 0.30 → 0.45
+  - restored baked Point: 0.26 → 0.45
+  - restored baked Point: 0.30 → 0.45
+  - restored baked Point: 0.30 → 0.45
+  - restored baked Point: 0.30 → 0.45
+  - restored baked Point: 0.30 → 0.45
+  - restored baked PanelArea: 2.20 → 4.00
+  - restored baked PanelArea: 2.20 → 4.00
+  - restored baked PanelArea: 2.20 → 4.00
+  - restored baked PanelArea: 2.20 → 4.00
+- ambient restored to sky RGBA(0.580, 0.580, 0.580, 1.000)
+- floor 5.58 x 5.77 m (room frame), height 2.80 m
+- ping-pong room lies on side -z of the room (cones never cross that wall)
+  - RT_Spot_00 at (0.96, 1.34, -2.69), cone 40° (footprint radius 0.99 m, nearest wall 0.96 m)
+  - RT_Spot_01 at (0.81, 1.34, -4.61), cone 84° (footprint radius 2.45 m, nearest wall 2.60 m)
+  - RT_Spot_02 at (0.66, 1.34, -6.53), cone 84° (footprint radius 2.45 m, nearest wall 2.60 m)
+  - RT_Spot_10 at (-1.82, 1.34, -2.47), cone 40° (footprint radius 0.99 m, nearest wall 0.96 m)
+  - RT_Spot_11 at (-1.97, 1.34, -4.39), cone 84° (footprint radius 2.45 m, nearest wall 2.60 m)
+  - RT_Spot_12 at (-2.12, 1.34, -6.31), cone 84° (footprint radius 2.45 m, nearest wall 2.60 m)
+- RoomRealtimeLighting on HealthChoice_Room: 6 realtime spots × 1.4, brightness 1.3 (Inspector slider), 292 renderers stop using baked light
+- not changed: lightmaps, baked lights, ambient (Trilight), anything outside HealthChoice_Room
+- rt_pingpong: ping-pong room picture before vs after: 35 of 1440000 pixels changed noticeably, mean difference 0.00
+- rt_pingpong2: ping-pong room picture before vs after: 24 of 1440000 pixels changed noticeably, mean difference 0.01
