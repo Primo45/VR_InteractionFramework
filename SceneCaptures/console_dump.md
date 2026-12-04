@@ -1,5 +1,5 @@
 ## [LOG] (mode 8406016)
-[CaseRound] new round: HT03, HT10, DL07, DL06, P08, P10, P03, HT05, P06, DL09
+[CaseRound] new round: P10, HT04, P08, DL02, P05, DL04, DL08, DL10, DL03, P03
 UnityEngine.Debug:Log (object)
 CaseRound:StartNew (int,string) (at Assets/_Scripts/Round/CaseRound.cs:80)
 CaseRound:EnsureStarted () (at Assets/_Scripts/Round/CaseRound.cs:86)
@@ -83,41 +83,56 @@ System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<AiEditorToolsSdk.Compon
 AiEditorToolsSdk.Application.InternalServices.SdkOperation.SdkOperationService/<ExecuteRequest>d__4`1<AiEditorToolsSdk.Components.GenerativeModels.Responses.ModelListV2.ModelListFullResult>:MoveNex …
 
 ## [LOG] (mode 8406016)
-[Exam] exam ended early by the player; not done: สิ้นสุดการตรวจร่างกายก่อนตรวจครบ, ชั่งน้ำหนัก/วัดส่วนสูง, วัดความดันโลหิต, วัดความดันครั้งที่ 2, ถอดผ้าพันแขนและเก็บคืนที่เดิม
+[Exam] save-all button: saved [] already [] no data [น้ำหนัก/ส่วนสูง, ความดันโลหิต, ผลตรวจเลือด]
 UnityEngine.Debug:Log (object)
 ExamSession:Event (string) (at Assets/_Scripts/Exam/ExamSession.cs:58)
-ExamStationsController:EndExamEarly () (at Assets/_Scripts/Exam/ExamStationsController.cs:1043)
-EndExamButton:Confirm () (at Assets/_Scripts/Exam/EndExamButton.cs:50)
-ClaudeFix5:End () (at Assets/Editor/ClaudeFix5.cs:565)
-ClaudeFix5:Tick () (at Assets/Editor/ClaudeFix5.cs:452)
+ExamStationsController:SaveRecorded () (at Assets/_Scripts/Exam/ExamStationsController.cs:1057)
+SaveExamButton:Save () (at Assets/_Scripts/Exam/SaveExamButton.cs:39)
+ClaudeWireSave:Tick () (at Assets/Editor/ClaudeWireSave.cs:115)
 UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 
 ## [LOG] (mode 8406016)
-# Fix5 play test (end)
-
-- station end buttons: 5 (Station3_Blood_Panel, Station4_Analyzer_Panel, Station2_BP_Panel, Station5_EMR_Panel, Station1_Panel)
-- wall board: (1.46, -1.75, 8.60), follows gaze: False
-- Ask → confirm page True; text: <b>สิ้นสุดการตรวจร่างกาย?</b> / <color=#E05A38>ยังไม่ได้ตรวจ:</color> น้ำหนัก/ส่วนสูง, ความดันโลหิต / <size=85%>ระบบจะนำไปวิเคราะห์เฉพาะข้อมูลที่บันทึกไว้จริง รายการที่ยังไม่ได้ตรวจจะแสดงว่า "ไม่ได้ตรวจ"</size>
-- immediate confirm ignored: EndedEarly=False
-- cancel → page False, EndedEarly=False
-- confirm → EndedEarly=True Finished=True analysis open=False
-
+[Exam] anthro saved
 UnityEngine.Debug:Log (object)
-ClaudeFix5:Flush () (at Assets/Editor/ClaudeFix5.cs:459)
-ClaudeFix5:Tick () (at Assets/Editor/ClaudeFix5.cs:453)
+ExamSession:Event (string) (at Assets/_Scripts/Exam/ExamSession.cs:58)
+ExamStationsController:SaveAnthro () (at Assets/_Scripts/Exam/ExamStationsController.cs:562)
+ExamStationsController:SaveRecorded () (at Assets/_Scripts/Exam/ExamStationsController.cs:1043)
+SaveExamButton:Save () (at Assets/_Scripts/Exam/SaveExamButton.cs:39)
+ClaudeWireSave:Tick () (at Assets/Editor/ClaudeWireSave.cs:118)
 UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 
 ## [LOG] (mode 8406016)
-[ClaudeConsoleDump] written
+[Exam] save-all button: saved [น้ำหนัก/ส่วนสูง] already [] no data [ความดันโลหิต, ผลตรวจเลือด]
 UnityEngine.Debug:Log (object)
-ClaudeConsoleDump:Dump () (at Assets/Editor/ClaudeConsoleDump.cs:42)
+ExamSession:Event (string) (at Assets/_Scripts/Exam/ExamSession.cs:58)
+ExamStationsController:SaveRecorded () (at Assets/_Scripts/Exam/ExamStationsController.cs:1057)
+SaveExamButton:Save () (at Assets/_Scripts/Exam/SaveExamButton.cs:39)
+ClaudeWireSave:Tick () (at Assets/Editor/ClaudeWireSave.cs:118)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 
-## [ERROR] (mode 270337)
-An error occurred while resolving packages:
-  Project has invalid dependencies:
-    com.emeryporter.unitymcp: No 'git' executable was found. Please install Git on your system then restart Unity and Unity Hub
+## [LOG] (mode 8406016)
+[Exam] save-all button: saved [] already [น้ำหนัก/ส่วนสูง] no data [ความดันโลหิต, ผลตรวจเลือด]
+UnityEngine.Debug:Log (object)
+ExamSession:Event (string) (at Assets/_Scripts/Exam/ExamSession.cs:58)
+ExamStationsController:SaveRecorded () (at Assets/_Scripts/Exam/ExamStationsController.cs:1057)
+SaveExamButton:Save () (at Assets/_Scripts/Exam/SaveExamButton.cs:39)
+ClaudeWireSave:Tick () (at Assets/Editor/ClaudeWireSave.cs:120)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+
+## [LOG] (mode 8406016)
+# Fix5 play test (save button)
+
+- save buttons: 1; patient P10, needs BP True, needs blood True
+- nothing measured → 'ยังไม่มีข้อมูลที่วัดแล้วให้บันทึก / <color=#E05A38>ยังไม่มีค่าให้บันทึก:</color> น้ำหนัก/ส่วนสูง, ความดันโลหิต, ผลตรวจเลือด', AnthroSaved=False
+- weight+height measured → '<color=#28A862><b>บันทึกแล้ว:</b></color> น้ำหนัก/ส่วนสูง / <color=#E05A38>ยังไม่มีค่าให้บันทึก:</color> ความดันโลหิต, ผลตรวจเลือด', AnthroSaved=True
+- pressed again → '<color=#6B7685>บันทึกไว้ก่อนแล้ว:</color> น้ำหนัก/ส่วนสูง / <color=#E05A38>ยังไม่มีค่าให้บันทึก:</color> ความดันโลหิต, ผลตรวจเลือด'
+
+UnityEngine.Debug:Log (object)
+ClaudeWireSave:Tick () (at Assets/Editor/ClaudeWireSave.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 

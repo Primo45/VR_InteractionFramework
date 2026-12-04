@@ -1032,6 +1032,37 @@ public class ExamStationsController : MonoBehaviour
         RefreshAll();
     }
 
+    // ===================================================================== save button on the station panels
+    /// <summary>"บันทึกข้อมูล": saves every measurement that is ready but not saved yet (weight/height, blood pressure,
+    /// blood result) exactly as the station's own save buttons do, and returns a short Thai summary for the panel.</summary>
+    public string SaveRecorded()
+    {
+        if (ExamSession.Finished) return "<color=#E0901F>การตรวจร่างกายสิ้นสุดแล้ว</color>";
+        var saved = new List<string>(); var already = new List<string>(); var none = new List<string>();
+        if (ExamSession.AnthroSaved) already.Add("น้ำหนัก/ส่วนสูง");
+        else if (ExamSession.WeightMeasured && ExamSession.HeightMeasured) { SaveAnthro(); saved.Add("น้ำหนัก/ส่วนสูง"); }
+        else none.Add("น้ำหนัก/ส่วนสูง");
+        if (ExamSession.NeedsBP)
+        {
+            if (ExamSession.BPSaved) already.Add("ความดันโลหิต");
+            else if (ExamSession.Readings.Count > 0) { SaveBP(); saved.Add("ความดันโลหิต"); }
+            else none.Add("ความดันโลหิต");
+        }
+        if (ExamSession.NeedsBlood)
+        {
+            if (ExamSession.BloodSaved) already.Add("ผลตรวจเลือด");
+            else if (ExamSession.ResultReady) { SaveBlood(); saved.Add("ผลตรวจเลือด"); }
+            else none.Add("ผลตรวจเลือด");
+        }
+        ExamSession.Event("save-all button: saved [" + string.Join(", ", saved) + "] already [" + string.Join(", ", already) + "] no data [" + string.Join(", ", none) + "]");
+        var t = new System.Text.StringBuilder();
+        if (saved.Count > 0) t.Append("<color=#28A862><b>บันทึกแล้ว:</b></color> ").Append(string.Join(", ", saved));
+        if (already.Count > 0) { if (t.Length > 0) t.Append("\n"); t.Append("<color=#6B7685>บันทึกไว้ก่อนแล้ว:</color> ").Append(string.Join(", ", already)); }
+        if (none.Count > 0) { if (t.Length > 0) t.Append("\n"); t.Append("<color=#E05A38>ยังไม่มีค่าให้บันทึก:</color> ").Append(string.Join(", ", none)); }
+        if (saved.Count == 0 && already.Count == 0) t.Insert(0, "ยังไม่มีข้อมูลที่วัดแล้วให้บันทึก\n");
+        return t.ToString();
+    }
+
     // ===================================================================== end the exam early
     /// <summary>The floating "สิ้นสุดการตรวจร่างกาย" button (after confirming): stops the exam with whatever was recorded;
     /// the analysis shows only the history and results that were actually saved.</summary>
