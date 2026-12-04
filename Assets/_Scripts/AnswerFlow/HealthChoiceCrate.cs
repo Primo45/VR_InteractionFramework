@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The crate on the centre table. Its transform is the inner bottom centre (x = width, z = depth, y up).
+/// One of the two crates on the centre table: "ควรทำ" (kind Good) and "ไม่ควรทำ" (kind Bad). Its transform is the inner bottom centre (x = width, z = depth, y up).
 /// Items released over it are taken in, made still, scaled to fit and arranged in a tidy grid
 /// (up to 3 layers), so nothing floats, pokes through the walls or sticks out of the crate.
 /// </summary>
 public class HealthChoiceCrate : MonoBehaviour
 {
-    public static HealthChoiceCrate Instance { get; private set; }
+    public enum Kind { Good, Bad }
+    public static HealthChoiceCrate Instance { get; private set; }       // the "ควรทำ" crate
+    public static readonly List<HealthChoiceCrate> All = new List<HealthChoiceCrate>();
+    public Kind kind = Kind.Good;
     public float width = 0.6f, depth = 0.5f, height = 0.3f;   // inner size (m)
     public float catchMargin = 0.12f, catchAbove = 0.5f;
     public bool locked;
@@ -16,8 +19,28 @@ public class HealthChoiceCrate : MonoBehaviour
     readonly List<HealthChoiceItem> items = new List<HealthChoiceItem>();
     public List<HealthChoiceItem> Items => new List<HealthChoiceItem>(items);
 
-    void Awake() { Instance = this; }
-    void OnDestroy() { if (Instance == this) Instance = null; }
+    void OnEnable() { if (!All.Contains(this)) All.Add(this); if (kind == Kind.Good || Instance == null) Instance = this; }
+    void OnDisable() { All.Remove(this); if (Instance == this) Instance = All.Find(c => c.kind == Kind.Good); }
+
+    /// <summary>Gives a just-released item to the crate it is over (nearest one first).</summary>
+    public static bool TryCatch(HealthChoiceItem it)
+    {
+        if (it == null) return false;
+        var c = it.GetComponent<Collider>();
+        Vector3 p = c ? c.bounds.center : it.transform.position;
+        var order = new List<HealthChoiceCrate>(All);
+        order.Sort((a, b) => Flat(a.transform.position - p).CompareTo(Flat(b.transform.position - p)));
+        foreach (var cr in order) if (cr && cr.TryAccept(it)) return true;
+        return false;
+    }
+
+    static float Flat(Vector3 v) { v.y = 0; return v.sqrMagnitude; }
+
+    public bool Contains(Vector3 worldPoint, float margin)
+    {
+        Vector3 p = transform.InverseTransformPoint(worldPoint);
+        return Mathf.Abs(p.x) <= width / 2 + margin && Mathf.Abs(p.z) <= depth / 2 + margin && p.y >= -0.06f && p.y <= height + catchAbove;
+    }
 
     public bool TryAccept(HealthChoiceItem it)
     {

@@ -5,8 +5,7 @@ using UnityEngine.UI;
 using Button = UnityEngine.UI.Button;
 
 /// <summary>
-/// Small floating toolbar during the physical exam (low in the view, never over the patient, the instruments or the
-/// station panel): view zoom buttons (for hand tracking; controllers use A/X and B/Y) and
+/// Tool board on the wall beside the stadiometer during the physical exam: view zoom buttons (for hand tracking; controllers use A/X and B/Y) and
 /// "สิ้นสุดการตรวจร่างกาย" — after a confirmation the exam ends with whatever was recorded and the analysis tablet opens.
 /// </summary>
 public class ExamToolbar : MonoBehaviour
@@ -80,7 +79,7 @@ public class ExamToolbar : MonoBehaviour
         if (mainPage) mainPage.SetActive(true);
     }
 
-    static string ConfirmText()
+    public static string ConfirmText()
     {
         var done = new List<string>(); var notDone = new List<string>();
         void Add(bool need, bool ok, string name) { if (!need) return; (ok ? done : notDone).Add(name); }

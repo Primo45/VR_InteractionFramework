@@ -118,7 +118,7 @@ public class RoundSummaryPanel : MonoBehaviour
         Set(txtStats,
             $"ประเมินสีปิงปองถูก  <b>{s.ColorCorrect} / {s.Cases}</b> เคส\n" +
             $"คะแนนสีปิงปองเฉลี่ย  <b><color={ScoreHex(s.AvgColorScore)}>{s.AvgColorScore}%</color></b>\n" +
-            $"คะแนนเลือกสิ่งของ 3อ. 3ส. เฉลี่ย  <b><color={ScoreHex(s.AvgHealthScore)}>{s.AvgHealthScore}%</color></b>\n" +
+            $"คะแนนจัดสิ่งของ 3อ. 3ส. เฉลี่ย  <b><color={ScoreHex(s.AvgHealthScore)}>{s.AvgHealthScore}%</color></b>\n" +
             $"ซักประวัติได้ข้อมูลสำคัญเฉลี่ย  <b><color={ScoreHex(s.AvgHistoryScore)}>{s.AvgHistoryScore}%</color></b>");
         Set(txtCriteria,
             "<b>เกณฑ์ผ่าน</b>\n" +
@@ -145,7 +145,7 @@ public class RoundSummaryPanel : MonoBehaviour
         if (withHistory > 0)
             for (int t = 0; t < topics.Length; t++) if (s.TopicMissCount[t] == 0) strong.Add(topics[t].Title);
         if (s.ColorCorrect >= minCorrectCases) strong.Add($"ประเมินสีถูก {s.ColorCorrect} เคส");
-        if (s.AvgHealthScore >= 80) strong.Add("เลือกสิ่งของ 3อ. 3ส. ได้เหมาะสม");
+        if (s.AvgHealthScore >= 80) strong.Add("จัดสิ่งของ 3อ. 3ส. ลงลังควรทำ / ไม่ควรทำ ได้ถูกต้อง");
         sb.Append("<b><color=#28A862>จุดแข็ง:</color></b> ").Append(strong.Count > 0 ? string.Join(", ", strong) : "–").Append('\n');
 
         // misses: topics where key information was most often not obtained
@@ -162,7 +162,7 @@ public class RoundSummaryPanel : MonoBehaviour
         var pain = new List<string>();
         if (s.QuickSaves > 0) pain.Add($"บันทึกหัวข้อหลังถามเพียงข้อเดียว ทั้งที่ยังมีข้อมูลสำคัญ {s.QuickSaves} ครั้ง");
         if (miss.Count > 0) pain.Add($"ควรถามให้ครบในหัวข้อ{topics[miss[0].t].Title}ก่อนกดบันทึก");
-        if (s.AvgHealthScore < minHealthAverage) pain.Add("เลือกสิ่งของที่ควรหลีกเลี่ยงตามหลัก 3อ. 3ส.");
+        if (s.AvgHealthScore < minHealthAverage) pain.Add("จัดสิ่งของลงลังควรทำ / ไม่ควรทำ ตามหลัก 3อ. 3ส. ยังไม่ถูกต้อง");
         if (!s.PassColor) pain.Add("ทบทวนเกณฑ์ค่าความดัน น้ำตาล และ BMI ของแต่ละกลุ่มสี");
         sb.Append("<b><color=#E0901F>Pain points:</color></b> ").Append(pain.Count > 0 ? string.Join(" · ", pain) : "ไม่พบ");
         return sb.ToString();

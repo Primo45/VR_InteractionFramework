@@ -181,17 +181,19 @@ public class ResultCaseController : MonoBehaviour
         if (patients != null) patients.Show(p);
     }
 
-    /// <summary>Summary of the items the player put in the crate in the 3อ. 3ส. room (empty if that step was skipped).</summary>
+    /// <summary>Summary of how the player sorted the items into the ควรทำ / ไม่ควรทำ crates (empty if that step was skipped).</summary>
     static string HealthChoiceText()
     {
         if (!HealthChoiceSession.HasResult) return "";
         var h = HealthChoiceSession.Evaluate();
         string col = h.Score >= 80 ? "#28A862" : h.Score >= 50 ? "#E0901F" : "#E05A38";
         var t = new StringBuilder();
-        t.Append($"<b>ผลการเลือกสิ่งของ 3อ. 3ส.</b>  <color={col}><b>{h.Score}%</b></color>  (เหมาะสม {h.Good} / ควรหลีกเลี่ยง {h.Bad})");
-        if (h.GoodNames.Count > 0) t.Append("\n<color=#28A862><b>เหมาะสม:</b></color> ").Append(string.Join(", ", h.GoodNames));
-        if (h.BadNames.Count > 0) t.Append("\n<color=#E05A38><b>ควรหลีกเลี่ยง:</b></color> ").Append(string.Join(", ", h.BadNames));
-        if (h.MissingGroups != null && h.MissingGroups.Count > 0) t.Append("\n<color=#E0901F><b>หมวดที่ยังไม่มีของที่เหมาะสม:</b></color> ").Append(string.Join(", ", h.MissingGroups));
+        t.Append($"<b>ผลการจัดสิ่งของ 3อ. 3ส.</b>  <color={col}><b>{h.Score}%</b></color>  (จัดถูก {h.Good} / จัดผิด {h.Bad})");
+        if (h.DoRightNames.Count > 0) t.Append("\n<color=#28A862><b>จัดลงลังควรทำถูก:</b></color> ").Append(string.Join(", ", h.DoRightNames));
+        if (h.NotDoRightNames.Count > 0) t.Append("\n<color=#28A862><b>จัดลงลังไม่ควรทำถูก:</b></color> ").Append(string.Join(", ", h.NotDoRightNames));
+        if (h.DoWrongNames.Count > 0) t.Append("\n<color=#E05A38><b>ใส่ลังควรทำ แต่ควรหลีกเลี่ยง:</b></color> ").Append(string.Join(", ", h.DoWrongNames));
+        if (h.NotDoWrongNames.Count > 0) t.Append("\n<color=#E05A38><b>ใส่ลังไม่ควรทำ แต่เป็นสิ่งที่ควรทำ:</b></color> ").Append(string.Join(", ", h.NotDoWrongNames));
+        if (h.MissingGroups != null && h.MissingGroups.Count > 0) t.Append("\n<color=#E0901F><b>หมวดที่ยังไม่ได้จัด:</b></color> ").Append(string.Join(", ", h.MissingGroups));
         return t.ToString();
     }
 

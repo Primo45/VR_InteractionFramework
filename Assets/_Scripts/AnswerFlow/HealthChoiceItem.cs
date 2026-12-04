@@ -3,7 +3,7 @@ using BNG;
 
 /// <summary>
 /// One pickable item (3อ. 3ส. tables and post-its). Rests until grabbed; when released over the crate
-/// the crate takes it and arranges it inside; taken out again it gets its normal size back.
+/// the crate under it (ควรทำ / ไม่ควรทำ) takes it and arranges it inside; taken out again it gets its normal size back.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class HealthChoiceItem : MonoBehaviour
@@ -38,7 +38,7 @@ public class HealthChoiceItem : MonoBehaviour
         if (catchWindow > 0f)
         {
             catchWindow -= Time.deltaTime;
-            if (!inCrate && HealthChoiceCrate.Instance && HealthChoiceCrate.Instance.TryAccept(this)) catchWindow = 0f;
+            if (!inCrate && HealthChoiceCrate.TryCatch(this)) catchWindow = 0f;
         }
         wasHeld = held;
         if (!held && !inCrate && transform.position.y < floorY) ReturnHome();

@@ -1,0 +1,23 @@
+# Fix5: wall board + end buttons (Scene 04)
+
+- stadiometer column at (2.06, -1.75, 8.16), room centre ~ (1.19, -2.51, 6.56)
+- wall-like renderers: 2
+- wall 'Wall_Upper' 0.47 m from the column, direction (0.00, 0.00, 1.00)
+- wall extent along it, relative to the column: -5.11 .. 0.99 m
+- panel Station1_Panel in front of the wall (0.06 m): along -1.91..-1.10, height 1.01..1.87
+- board 0.85 m wide, -0.60 m along the wall from the column, centre 1.45 m high
+- board 0.85 x 0.31 m at (1.46, -1.75, 8.60), facing (0.00, 0.00, -1.00) (finger poke + laser: VRCanvas True)
+- Station1_Panel: panel 900x820 px (0.81 x 0.74 m), end button 0.40 x 0.07 m below it + confirmation over the panel
+- Station2_BP_Panel: panel 1000x1000 px (0.90 x 0.90 m), end button 0.40 x 0.07 m below it + confirmation over the panel
+- Station3_Blood_Panel: panel 1000x1060 px (0.90 x 0.95 m), end button 0.40 x 0.07 m below it + confirmation over the panel
+- Station4_Analyzer_Panel: panel 800x1000 px (0.72 x 0.90 m), end button 0.40 x 0.07 m below it + confirmation over the panel
+- Station5_EMR_Panel: panel 800x520 px (0.72 x 0.47 m), end button 0.40 x 0.07 m below it + confirmation over the panel
+- capture fix5_board_front.png
+- capture fix5_board_wall.png
+- capture fix5_board_player.png
+- capture fix5_panel_Station1_Panel.png
+- capture fix5_panel_Station1_Panel_confirm.png
+- capture fix5_panel_Station2_BP_Panel.png
+- capture fix5_panel_Station2_BP_Panel_confirm.png
+- capture fix5_panel_Station3_Blood_Panel.png
+- capture fix5_panel_Station3_Blood_Panel_confirm.png
