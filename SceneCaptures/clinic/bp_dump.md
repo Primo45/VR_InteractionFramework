@@ -1,0 +1,82 @@
+# BP panel layout
+
+- Station2_BP_Panel pos (-2.62, -1.50) size (1000.00, 1000.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-500.00, y:-500.00, width:1000.00, height:1000.00)
+  - Bg pos (0.00, 0.00) size (1000.00, 1000.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-500.00, y:-500.00, width:1000.00, height:1000.00)
+  - Header pos (0.00, 0.00) size (1000.00, 88.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-500.00, y:412.00, width:1000.00, height:88.00)
+    - Title pos (36.00, -10.00) size (928.00, 70.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-464.00, y:420.00, width:928.00, height:70.00) font 40 auto False wrap Normal overflow Overflow text "<b>สถานีที่ 2 · วัดความดันโลหิต</b>"
+  - LCD pos (40.00, -110.00) size (920.00, 190.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:200.00, width:920.00, height:190.00)
+    - Text pos (20.00, -10.00) size (880.00, 170.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-440.00, y:210.00, width:880.00, height:170.00) font 76 auto True wrap Normal overflow Overflow text "--- / ---"
+  - CuffLabel [off] pos (40.00, -315.00) size (920.00, 50.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:135.00, width:920.00, height:50.00) font 34 auto False wrap Normal overflow Overflow text "เลือกขนาดผ้าพันแขน"
+  - Glow_Btn_CuffS [off] pos (26.00, -356.00) size (243.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-474.00, y:21.00, width:243.00, height:123.00)
+  - Btn_CuffS [off] pos (40.00, -370.00) size (215.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:35.00, width:215.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (215.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-460.00, y:35.00, width:215.00, height:95.00)
+    - Label pos (10.00, 0.00) size (195.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-450.00, y:35.00, width:195.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "S เด็ก"
+  - Glow_Btn_CuffM [off] pos (261.00, -356.00) size (243.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-239.00, y:21.00, width:243.00, height:123.00)
+  - Btn_CuffM [off] pos (275.00, -370.00) size (215.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-225.00, y:35.00, width:215.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (215.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-225.00, y:35.00, width:215.00, height:95.00)
+    - Label pos (10.00, 0.00) size (195.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-215.00, y:35.00, width:195.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "M ผู้ใหญ่"
+  - Glow_Btn_CuffL [off] pos (496.00, -356.00) size (243.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-4.00, y:21.00, width:243.00, height:123.00)
+  - Btn_CuffL [off] pos (510.00, -370.00) size (215.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:10.00, y:35.00, width:215.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (215.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:10.00, y:35.00, width:215.00, height:95.00)
+    - Label pos (10.00, 0.00) size (195.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:20.00, y:35.00, width:195.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "L แขนใหญ่"
+  - Glow_Btn_CuffXL [off] pos (731.00, -356.00) size (243.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:231.00, y:21.00, width:243.00, height:123.00)
+  - Btn_CuffXL [off] pos (745.00, -370.00) size (215.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:245.00, y:35.00, width:215.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (215.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:245.00, y:35.00, width:215.00, height:95.00)
+    - Label pos (10.00, 0.00) size (195.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:255.00, y:35.00, width:195.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "XL"
+  - Glow_Btn_Rest pos (26.00, -471.00) size (478.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-474.00, y:-94.00, width:478.00, height:123.00)
+  - Btn_Rest pos (40.00, -485.00) size (450.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:-80.00, width:450.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (450.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-460.00, y:-80.00, width:450.00, height:95.00)
+    - Label pos (10.00, 0.00) size (430.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-450.00, y:-80.00, width:430.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "ให้นั่งพัก 5 นาที"
+  - Glow_Btn_Position pos (496.00, -471.00) size (478.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-4.00, y:-94.00, width:478.00, height:123.00)
+  - Btn_Position pos (510.00, -485.00) size (450.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:10.00, y:-80.00, width:450.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (450.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:10.00, y:-80.00, width:450.00, height:95.00)
+    - Label pos (10.00, 0.00) size (430.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:20.00, y:-80.00, width:430.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "จัดท่านั่ง / แขนระดับหัวใจ"
+  - Glow_Btn_Wrap [off] pos (26.00, -581.00) size (478.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-474.00, y:-204.00, width:478.00, height:123.00)
+  - Btn_Wrap [off] pos (40.00, -595.00) size (450.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:-190.00, width:450.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (450.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-460.00, y:-190.00, width:450.00, height:95.00)
+    - Label pos (10.00, 0.00) size (430.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-450.00, y:-190.00, width:430.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "พันผ้าที่ต้นแขน"
+  - Glow_Btn_StartBP [off] pos (496.00, -581.00) size (478.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-4.00, y:-204.00, width:478.00, height:123.00)
+  - Btn_StartBP [off] pos (510.00, -595.00) size (450.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:10.00, y:-190.00, width:450.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (450.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:10.00, y:-190.00, width:450.00, height:95.00)
+    - Label pos (10.00, 0.00) size (430.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:20.00, y:-190.00, width:430.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "เริ่มวัด (Start)"
+  - Glow_Btn_SaveBP pos (26.00, -691.00) size (478.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-474.00, y:-314.00, width:478.00, height:123.00)
+  - Btn_SaveBP pos (40.00, -705.00) size (450.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:-300.00, width:450.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (450.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-460.00, y:-300.00, width:450.00, height:95.00)
+    - Label pos (10.00, 0.00) size (430.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-450.00, y:-300.00, width:430.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "บันทึกค่าเฉลี่ย"
+  - Glow_Btn_BackToChair2 pos (496.00, -691.00) size (478.00, 123.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-4.00, y:-314.00, width:478.00, height:123.00)
+  - Btn_BackToChair2 pos (510.00, -705.00) size (450.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:10.00, y:-300.00, width:450.00, height:95.00)
+    - PokeCollider pos (0.00, 0.00) size (450.00, 95.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:10.00, y:-300.00, width:450.00, height:95.00)
+    - Label pos (10.00, 0.00) size (430.00, 95.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:20.00, y:-300.00, width:430.00, height:95.00) font 34 auto True wrap Normal overflow Overflow text "ให้ผู้ป่วยกลับมานั่งเก้าอี้"
+  - Status pos (40.00, -820.00) size (920.00, 150.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:-470.00, width:920.00, height:150.00) font 32 auto True wrap Normal overflow Overflow text ""
+  - HandHint pos (40.00, -315.00) size (920.00, 150.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:35.00, width:920.00, height:150.00) font 29 auto True wrap Normal overflow Overflow text "<b>หยิบผ้าพันแขนขนาดที่เหมาะสมจากเครื่องวัด</b> พันที่ต้นแขนซ้ายของผู้ป่วย\nแล้วกดปุ่ม <b>START</b> ที่ตัวเครื่อง"
+  - EndExamBar pos (48.00, -893.00) size (444.44, 80.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-452.00, y:-473.00, width:444.44, height:80.00)
+    - Glow_Btn_EndExam pos (-9.60, 9.60) size (463.64, 99.20) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-461.60, y:-482.60, width:463.64, height:99.20)
+    - Btn_EndExam pos (-9.00, 0.00) size (444.44, 80.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-461.00, y:-473.00, width:444.44, height:80.00)
+      - PokeCollider pos (0.00, 0.00) size (444.44, 80.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-461.00, y:-473.00, width:444.44, height:80.00)
+      - Label pos (8.00, 0.00) size (428.44, 80.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-453.00, y:-473.00, width:428.44, height:80.00) font 36.8 auto True wrap Normal overflow Overflow text "<b>สิ้นสุดการตรวจร่างกาย</b>"
+  - SaveExamBar pos (521.00, -893.00) size (444.44, 80.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:21.00, y:-473.00, width:444.44, height:80.00)
+    - Glow_Btn_SaveExam pos (-9.60, 9.60) size (463.64, 99.20) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:11.40, y:-482.60, width:463.64, height:99.20)
+    - Btn_SaveExam pos (-9.00, 0.00) size (444.44, 80.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:12.00, y:-473.00, width:444.44, height:80.00)
+      - PokeCollider pos (0.00, 0.00) size (444.44, 80.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:12.00, y:-473.00, width:444.44, height:80.00)
+      - Label pos (8.00, 0.00) size (428.44, 80.00) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:20.00, y:-473.00, width:428.44, height:80.00) font 36.8 auto True wrap Normal overflow Overflow text "<b>บันทึกข้อมูล</b>"
+    - SaveFeedback pos (-9.00, 36.53) size (711.11, 120.00) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 1.00) rect (x:-0.05, y:-475.53, width:468.55, height:79.07) font 25.59999 auto True wrap Normal overflow Overflow text ""
+  - EndExamConfirm [off] pos (0.00, 0.00) size (1000.00, 1095.56) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-500.00, y:-595.56, width:1000.00, height:1095.56)
+    - Bg pos (0.00, 0.00) size (1000.00, 1095.56) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-500.00, y:-595.56, width:1000.00, height:1095.56)
+    - Text pos (50.00, -30.00) size (900.00, 635.42) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-450.00, y:-165.42, width:900.00, height:635.42) font 24.44444 auto True wrap Normal overflow Overflow text ""
+    - Glow_Btn_ConfirmEnd pos (40.00, -972.22) size (445.00, 103.33) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-460.00, y:-575.56, width:445.00, height:103.33)
+    - Btn_ConfirmEnd pos (50.00, -982.22) size (425.00, 83.33) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-450.00, y:-565.56, width:425.00, height:83.33)
+      - PokeCollider pos (0.00, 0.00) size (425.00, 83.33) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:-450.00, y:-565.56, width:425.00, height:83.33)
+      - Label pos (8.00, 0.00) size (409.00, 83.33) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:-442.00, y:-565.56, width:409.00, height:83.33) font 35 auto True wrap Normal overflow Overflow text "<b>ยืนยันสิ้นสุดการตรวจ</b>"
+    - Glow_Btn_Cancel pos (515.00, -972.22) size (445.00, 103.33) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:15.00, y:-575.56, width:445.00, height:103.33)
+    - Btn_Cancel pos (525.00, -982.22) size (425.00, 83.33) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:25.00, y:-565.56, width:425.00, height:83.33)
+      - PokeCollider pos (0.00, 0.00) size (425.00, 83.33) amin (0.50, 0.50) amax (0.50, 0.50) pivot (0.50, 0.50) rect (x:25.00, y:-565.56, width:425.00, height:83.33)
+      - Label pos (8.00, 0.00) size (409.00, 83.33) amin (0.00, 1.00) amax (0.00, 1.00) pivot (0.00, 1.00) rect (x:33.00, y:-565.56, width:409.00, height:83.33) font 35 auto True wrap Normal overflow Overflow text "<b>กลับไปตรวจต่อ</b>"
+
+## overlaps (active elements)
+- Status (x:-460.00, y:-470.00, width:920.00, height:150.00) × Btn_EndExam (x:-461.00, y:-473.00, width:444.44, height:80.00)
+- Status (x:-460.00, y:-470.00, width:920.00, height:150.00) × Label (x:-453.00, y:-473.00, width:428.44, height:80.00)
+- Status (x:-460.00, y:-470.00, width:920.00, height:150.00) × Btn_SaveExam (x:12.00, y:-473.00, width:444.44, height:80.00)
+- Status (x:-460.00, y:-470.00, width:920.00, height:150.00) × Label (x:20.00, y:-473.00, width:428.44, height:80.00)
+- Status (x:-460.00, y:-470.00, width:920.00, height:150.00) × SaveFeedback (x:-0.05, y:-475.53, width:468.55, height:79.07)
+- Btn_SaveExam (x:12.00, y:-473.00, width:444.44, height:80.00) × SaveFeedback (x:-0.05, y:-475.53, width:468.55, height:79.07)
+- Label (x:20.00, y:-473.00, width:428.44, height:80.00) × SaveFeedback (x:-0.05, y:-475.53, width:468.55, height:79.07)

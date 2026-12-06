@@ -1,0 +1,16 @@
+# Health room: cozy light (Scene 05)
+
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Room_Lights/Point Point Baked: 0.32 → 0.36, colour RGBA(1.000, 0.850, 0.680, 1.000) → RGBA(1.000, 0.800, 0.600, 1.000)
+- Area_Panels/PanelArea Rectangle Baked: 2.48 → 3.00, colour RGBA(1.000, 0.900, 0.780, 1.000) → RGBA(1.000, 0.860, 0.700, 1.000)
+- Area_Panels/PanelArea Rectangle Baked: 2.48 → 3.00, colour RGBA(1.000, 0.900, 0.780, 1.000) → RGBA(1.000, 0.860, 0.700, 1.000)
+- Area_Panels/PanelArea Rectangle Baked: 2.48 → 3.00, colour RGBA(1.000, 0.900, 0.780, 1.000) → RGBA(1.000, 0.860, 0.700, 1.000)
+- Area_Panels/PanelArea Rectangle Baked: 2.48 → 3.00, colour RGBA(1.000, 0.900, 0.780, 1.000) → RGBA(1.000, 0.860, 0.700, 1.000)
+- ambient / sun / ping-pong room lights unchanged (ambient sky RGBA(0.580, 0.580, 0.580, 1.000))
+- bake ok=True in 21s, lightmaps 3
