@@ -1,0 +1,23 @@
+# Gloves grab fix
+
+- child Glove_1_Cuff active True
+- child Glove_1_Finger_1 active True
+- child Glove_1_Finger_2 active True
+- child Glove_1_Finger_3 active True
+- child Glove_1_Finger_4 active True
+- child Glove_1_Palm active True
+- child Glove_1_Thumb active True
+- child Glove_2_Cuff active True
+- child Glove_2_Finger_1 active True
+- child Glove_2_Finger_2 active True
+- child Glove_2_Finger_3 active True
+- child Glove_2_Finger_4 active True
+- child Glove_2_Palm active True
+- child Glove_2_Thumb active True
+- child NameTag active True
+- rigidbody kinematic True gravity False, grabbable enabled True, grab type Inherit, remote True, distance 1.5
+- collider BoxCollider enabled True trigger False bounds (2.320, -2.414, 8.130) size (0.250, 0.048, 0.232)
+- glove meshes Glove_1_Cuff, Glove_1_Finger_1, Glove_1_Finger_2, Glove_1_Finger_3, Glove_1_Finger_4, Glove_1_Palm, Glove_1_Thumb, Glove_2_Cuff, Glove_2_Finger_1, Glove_2_Finger_2, Glove_2_Finger_3, Glove_2_Finger_4, Glove_2_Palm, Glove_2_Thumb: centre (2.320, -2.414, 8.130) size (0.230, 0.018, 0.212); pivot (2.343, -2.421, 8.197) (7.1 cm away)
+- pivot moved onto the gloves: (2.320, -2.414, 8.130)
+- grab box now centre (0.000, 0.000, 0.000) size (0.250, 0.060, 0.232) (covers both gloves)
+- Scene 04 saved

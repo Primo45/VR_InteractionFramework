@@ -34,9 +34,10 @@ public class BloodTool : MonoBehaviour
     Grabbable grab; Rigidbody rb; Renderer[] rends; Color[] baseColors;
     Vector3 homePos; Quaternion homeRot; Transform homeParent;
     bool wasHeld, wasNear, used, homeSet;
-    float backIn, aimedAt = -10f;
+    float backIn, aimedAt = -10f, gloveTry;
     Vector3 usedAt; Transform usedParent;          // where a used cotton ball / the needle lies when let go elsewhere
-    Transform nameTag;                             // the floating label: only while the instrument waits in its place
+    Transform nameTag;                             // the floating label: while the instrument waits in its place, and while it is held ("กำลังถือ …")
+    TMPro.TextMeshProUGUI nameText; string nameOrig; bool nameHeldShown;
 
     public bool IsHeld => debugHeld || (grab != null && grab.BeingHeld);
     public bool Used => used;
@@ -45,6 +46,7 @@ public class BloodTool : MonoBehaviour
     {
         grab = GetComponent<Grabbable>(); rb = GetComponent<Rigidbody>();
         nameTag = transform.Find("NameTag");
+        if (nameTag) { nameText = nameTag.GetComponentInChildren<TMPro.TextMeshProUGUI>(true); if (nameText) nameOrig = nameText.text; }
         rends = GetComponentsInChildren<Renderer>(true);
         baseColors = new Color[rends.Length];
         for (int i = 0; i < rends.Length; i++) if (rends[i] && rends[i].sharedMaterial && rends[i].sharedMaterial.HasProperty("_Color")) baseColors[i] = rends[i].sharedMaterial.color;
@@ -66,7 +68,13 @@ public class BloodTool : MonoBehaviour
         {
             c.NoteToolHeld(tool, this);
             if (!wasHeld) Picked(c);
-            if (tool == "gloves") { if (!wasHeld) { c.UseTool("gloves"); if (ExamSession.Gloves) Gone(); } }
+            if (tool == "gloves")
+            {
+                // tried again every 0.25 s while held (a single try at the moment of the grab was lost whenever the
+                // controller was busy, e.g. the patient was still walking)
+                if (!ExamSession.Gloves && Time.time >= gloveTry) { gloveTry = Time.time + 0.25f; c.UseTool("gloves"); }
+                if (ExamSession.Gloves) Gone();
+            }
             else Held(c);
         }
         else wasNear = false;
@@ -76,15 +84,49 @@ public class BloodTool : MonoBehaviour
         wasHeld = held;
         if (nameTag)
         {
-            bool show = !held && !used && (transform.position - homePos).sqrMagnitude < 0.03f * 0.03f;
+            bool atHome = !held && !used && (transform.position - homePos).sqrMagnitude < 0.03f * 0.03f;
+            bool show = atHome || (held && !used);
             if (nameTag.gameObject.activeSelf != show) nameTag.gameObject.SetActive(show);
+            if (nameText && held != nameHeldShown)
+            {
+                nameHeldShown = held;
+                nameText.text = held ? "กำลังถือ: " + ExamStationsController.ToolName(tool) : nameOrig;
+            }
+            if (!held && nameTagLocalSet && tagBob && !tagBob.enabled) { nameTag.localPosition = nameTagLocal; nameTag.localRotation = Quaternion.identity; tagBob.enabled = true; }
         }
+        heldNow = held;
     }
 
     // ------------------------------------------------------------------ picked up / held / let go
+    Vector3 nameTagLocal; bool nameTagLocalSet, heldNow; GuideArrow tagBob;
+
+    void LateUpdate()
+    {
+        // while held: the label floats just above the instrument in the hand, upright and turned to the eyes,
+        // whatever way the hand is turned
+        if (!heldNow || !nameTag || !nameTag.gameObject.activeSelf) return;
+        if (!tagBob) tagBob = nameTag.GetComponent<GuideArrow>();
+        if (tagBob && tagBob.enabled) tagBob.enabled = false;
+        // above the hand's grip point (the transform follows the hand; the renderers' bounds can include parts that stay behind)
+        var cam0 = GazeFollowPanel.ViewCamera();
+        Vector3 p = transform.position + Vector3.up * 0.13f;
+        if (cam0) p += (cam0.transform.position - p).normalized * 0.05f;   // a little toward the eyes so the hand never covers it
+        nameTag.position = p;
+        var cam = GazeFollowPanel.ViewCamera();
+        if (cam) { var d = nameTag.position - cam.transform.position; d.y = 0; if (d.sqrMagnitude > 1e-4f) nameTag.rotation = Quaternion.LookRotation(d, Vector3.up); }
+    }
+    Vector3 BoundsCenter()
+    {
+        bool any = false; Bounds b = default;
+        foreach (var r in rends) if (r && r.enabled && !(r is ParticleSystemRenderer) && !r.GetComponentInParent<Canvas>(true)) { if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds); }
+        return any ? b.center : transform.position;
+    }
+
     void Picked(ExamStationsController c)
     {
         backIn = 0f;
+        if (nameTag && !nameTagLocalSet) { tagBob = nameTag.GetComponent<GuideArrow>(); nameTagLocal = nameTag.localPosition; nameTagLocalSet = true; }
+        if (c != null) c.OnToolPicked(tool, this);
         if (transform.parent != homeParent && (tool == "needle" || tool == "cotton" || tool.StartsWith("cuff_"))) transform.SetParent(homeParent, true);
         if (c == null) return;
         if (tool == "needle" && ExamSession.Drawn && !ExamSession.NeedleOut) c.UseTool("needle_out");

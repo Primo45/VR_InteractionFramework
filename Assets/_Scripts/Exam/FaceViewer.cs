@@ -14,6 +14,9 @@ public class FaceViewer : MonoBehaviour
     public float maxDistance = 0f;
     [Tooltip("Always slide this far (m) from the home spot towards the player, so the turned edges clear the wall behind.")]
     public float pullIn = 0f;
+    [Tooltip("If > 0: station mode. The panel stays at its home spot by its station and may slide at most this far (m) towards a player who stands further than slideFrom away; it never follows them around the room.")]
+    public float maxSlide = 0f;
+    public float slideFrom = 1.2f;
 
     Camera cam;
     bool snap;
@@ -21,13 +24,16 @@ public class FaceViewer : MonoBehaviour
 
     void OnEnable() { snap = true; if (!haveHome) { home = transform.position; haveHome = true; } }
 
+    /// <summary>Moves the spot the panel belongs to (editor tools / layout changes).</summary>
+    public void SetHome(Vector3 p) { home = p; haveHome = true; }
+
     void LateUpdate()
     {
         if (cam == null || !cam.isActiveAndEnabled) cam = GazeFollowPanel.ViewCamera();
         if (cam == null) return;
         var eye = cam.transform.position;
         float k = snap ? 1f : 1f - Mathf.Exp(-smooth * Time.deltaTime);
-        if (maxDistance > 0f || pullIn > 0f) transform.position = Vector3.Lerp(transform.position, Place(eye), k);
+        if (maxSlide > 0f || maxDistance > 0f || pullIn > 0f) transform.position = Vector3.Lerp(transform.position, Place(eye), k);
         transform.rotation = Quaternion.Slerp(transform.rotation, Look(eye), k);
         snap = false;
     }
@@ -50,6 +56,12 @@ public class FaceViewer : MonoBehaviour
         var d = home - eye; d.y = 0f;
         float m = d.magnitude;
         if (m < 1e-3f) return home;
+        if (maxSlide > 0f)
+        {
+            float s = Mathf.Clamp(m - slideFrom, 0f, maxSlide);
+            var q = home - d / m * s; q.y = home.y;
+            return q;
+        }
         float want = Mathf.Max(0.6f, m - pullIn);                 // pull in, but never closer than 0.6 m
         if (maxDistance > 0f) want = Mathf.Min(want, maxDistance);
         want = Mathf.Min(want, m);
@@ -60,7 +72,7 @@ public class FaceViewer : MonoBehaviour
     /// <summary>Editor / test helper: place and turn for an eye position at once.</summary>
     public void FaceNow(Vector3 eye)
     {
-        if (maxDistance > 0f || pullIn > 0f) transform.position = Place(eye);
+        if (maxSlide > 0f || maxDistance > 0f || pullIn > 0f) transform.position = Place(eye);
         transform.rotation = Look(eye);
     }
 }

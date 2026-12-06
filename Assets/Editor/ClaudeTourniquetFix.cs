@@ -58,6 +58,34 @@ public static class ClaudeTourniquetFix
         Write(log, "tourniquet_fix.md");
     }
 
+    // A bigger grab box that also reaches higher above the table: the strap is only 2 mm thick and lies flat, so a
+    // hand coming down onto it finds it easily. Not saved: the scene is only marked changed (save it with Ctrl+S).
+    [MenuItem("Tools/Claude Look/Exam: tourniquet bigger grab box (Scene 04)")]
+    static void BiggerBox()
+    {
+        var log = new StringBuilder("# Tourniquet bigger grab box\n\n");
+        if (Application.isPlaying) { Debug.LogWarning("Stop Play mode first"); return; }
+        var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        var t = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).FirstOrDefault(x => x.name == "Tool_Tourniquet");
+        var bc = t ? t.GetComponent<BoxCollider>() : null;
+        var mesh = t ? t.Find("Tourniquet") : null;
+        if (!bc || !mesh) { log.AppendLine("- Tool_Tourniquet / collider / strap not found"); Write(log, "tourniquet_box.md"); return; }
+        var b = mesh.GetComponent<Renderer>().bounds;
+        log.AppendLine($"- before: box world centre {bc.bounds.center:F3} size {bc.bounds.size:F3}; strap {b.center:F3} size {b.size:F3}");
+        Undo.RecordObject(bc, "tourniquet grab box");
+        // world: 31 cm along the strap, 11 cm across, from 2 cm under to 8 cm above the strap
+        Vector3 along = b.size.x >= b.size.z ? Vector3.right : Vector3.forward;
+        Vector3 across = along == Vector3.right ? Vector3.forward : Vector3.right;
+        Vector3 worldSize = along * 0.31f + across * 0.11f + Vector3.up * 0.10f;
+        Vector3 ls = t.InverseTransformVector(worldSize);
+        bc.size = new Vector3(Mathf.Abs(ls.x), Mathf.Abs(ls.y), Mathf.Abs(ls.z));
+        bc.center = t.InverseTransformPoint(b.center + Vector3.up * 0.03f);
+        EditorUtility.SetDirty(bc);
+        EditorSceneManager.MarkSceneDirty(scene);
+        log.AppendLine($"- after: box world centre {bc.bounds.center:F3} size {bc.bounds.size:F3} (not saved yet)");
+        Write(log, "tourniquet_box.md");
+    }
+
     // ------------------------------------------------------------------------------------------ play test
     static int step; static double next; static StringBuilder plog;
     const BindingFlags NP = BindingFlags.NonPublic | BindingFlags.Instance;
