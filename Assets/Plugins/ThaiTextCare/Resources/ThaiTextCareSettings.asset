@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 69cfaeedfca04a31b23683913de408f3, type: 3}
   m_Name: ThaiTextCareSettings
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: PhEngine.ThaiTextCare::PhEngine.ThaiTextCare.ThaiTextCareSettings
   dictionaryResourcePath: dictionary
   wordBreakType: 0
   customCharacter: 
