@@ -134,10 +134,21 @@ public class HistoryTakingPanel : MonoBehaviour
         if (readyBanner) readyBanner.SetActive(false);
         if (instrumentArrows) instrumentArrows.SetActive(true);
         if (nextPanel && ExamStationsController.Instance == null) nextPanel.SetActive(true);
+        // the patient's last answer does not stay over the head once the history is done
+        HideSpeech();
         // the folder is put away during the physical exam (it comes back in the analysis tablet)
         FolderClosed = true;
         if (ExamStationsController.Instance != null) gameObject.SetActive(false);
     }
+
+    void HideSpeech()
+    {
+        if (speechCo != null) { StopCoroutine(speechCo); speechCo = null; }
+        if (speechRoot) speechRoot.SetActive(false);
+    }
+
+    // the bubble lives outside this panel: when the panel is put away, its timer stops with it, so hide the bubble too
+    void OnDisable() { if (speechRoot) speechRoot.SetActive(false); speechCo = null; }
 
     void Say(string text)
     {

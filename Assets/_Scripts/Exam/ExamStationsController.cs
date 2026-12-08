@@ -161,6 +161,7 @@ public class ExamStationsController : MonoBehaviour
         Wire(btnRunTest, () => StartCoroutine(RunAnalyzer()));
         Wire(btnSaveBlood, SaveBlood);
         foreach (var pnl in new[] { panelAnthro, panelBP, panelBlood, panelAnalyzer, panelEMR }) if (pnl) pnl.SetActive(false);
+        if (!GetComponent<BloodStepGuide>()) gameObject.AddComponent<BloodStepGuide>();   // small red "next step" arrow for the blood draw
         if (autoPlaceStations) { try { AutoPlaceStations(); } catch (Exception e) { Debug.LogWarning("[Exam] station placement: " + e.Message); } }
         if (wipeGuide) wipeGuide.SetActive(false);
         if (analysisPanel) analysisPanel.gameObject.SetActive(false);
@@ -185,7 +186,13 @@ public class ExamStationsController : MonoBehaviour
         if (step == "gloves")
         {
             if (!HistorySession.AllSaved) { Gate(); return; }
-            if (!ExamSession.Gloves) BloodStep("gloves");
+            if (ExamSession.Gloves) return;
+            if (ExamSession.NeedsBlood) { BloodStep("gloves"); return; }
+            // a case without a blood draw: the gloves still go on (they are worn for the whole physical exam)
+            ExamSession.Gloves = true; HandTouch.SetGloves(true);
+            ExamSession.Event("gloves on (no blood draw in this case)");
+            Status(txtBloodStatus, "<color=#2E9E5B><b>OK</b></color> สวมถุงมือแล้ว");
+            RefreshAll();
             return;
         }
         if (!Gate()) return;
@@ -1073,7 +1080,8 @@ public class ExamStationsController : MonoBehaviour
     void GlovesOff()
     {
         if (!ExamSession.Gloves || ExamSession.GlovesOff) return;
-        if (!ExamSession.Disposed || !ExamSession.SwabBinned || !ExamSession.CottonBinned)
+        // after a blood draw the sharps and cotton go first; with no draw there is nothing to clear away
+        if (ExamSession.Drawn && (!ExamSession.Disposed || !ExamSession.SwabBinned || !ExamSession.CottonBinned))
         {
             if (Time.time > glovesMsg) { glovesMsg = Time.time + 3f; Status(txtBloodStatus, "<color=#E0901F>ทิ้งเข็มและสำลีให้เรียบร้อยก่อน แล้วจึงถอดถุงมือ</color>"); }
             return;
@@ -1249,6 +1257,8 @@ public class ExamStationsController : MonoBehaviour
     }
 
     string activeStation;
+    /// <summary>The station whose panel is open ("anthro", "bp", "blood", "analyzer" or null).</summary>
+    public string ActiveStation => activeStation;
 
     /// <summary>Exam phase = history saved and the folder put away.</summary>
     public static bool ExamPhase => HistorySession.AllSaved && HistoryTakingPanel.FolderClosed;

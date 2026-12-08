@@ -37,6 +37,13 @@ public static class ClaudeBloodDrawTest
 
     static void Note(string s) { log.Append("- ").Append(s).Append('\n'); }
     static void Check(string what, bool ok) => Note((ok ? "PASS " : "FAIL ") + what);
+    static void G(ExamStationsController c, string when, string expect)
+    {
+        var g = c.GetComponent<BloodStepGuide>();
+        if (!g) { Note("FAIL no red guide arrow component"); return; }
+        bool ok = g.Showing && g.Step.Contains(expect);
+        Note($"{(ok ? "PASS" : "FAIL")} red arrow {when}: \"{g.Step}\" (shown {g.Showing}, at {g.Target:F2}; expected \"{expect}\")");
+    }
     static void Save() { Directory.CreateDirectory("SceneCaptures"); File.WriteAllText("SceneCaptures/blood_draw_test.md", log.ToString()); }
 
     static IEnumerator<float> Steps()
@@ -63,6 +70,16 @@ public static class ClaudeBloodDrawTest
         Note($"case {ExamSession.PatientCode}, needs blood {ExamSession.NeedsBlood}");
         if (!ExamSession.NeedsBlood) yield break;
         for (int t = 0; t < HistorySession.TopicCount; t++) HistorySession.Save(t);
+        typeof(HistoryTakingPanel).GetProperty("FolderClosed")?.GetSetMethod(true)?.Invoke(null, new object[] { true });
+        { var cam0 = Camera.main; if (cam0 && c.anchorBlood) { var d0 = c.anchorBlood.position - cam0.transform.position; d0.y = 0; cam0.transform.root.position += d0; } }
+        yield return 1f;
+        G(c, "at the blood table, nothing done yet", "gloves");
+        { var gl = Object.FindObjectsByType<BloodTool>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(b => b.tool == "gloves"); if (gl) gl.debugHeld = true; }
+        yield return 0.8f;
+        { var gl = Object.FindObjectsByType<BloodTool>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(b => b.tool == "gloves"); if (gl) gl.debugHeld = false; }
+        Check("gloves go on when picked up", ExamSession.Gloves);
+        yield return 0.3f;
+        G(c, "gloves on, patient not at the bed", "bed");
 
         // patient to the bed
         c.btnGoBed.onClick.Invoke();
@@ -72,12 +89,16 @@ public static class ClaudeBloodDrawTest
         Check("patient sits at the bed with the arm out", c.AtBedPublic && c.HasPatientArm);
 
         c.UseTool("gloves"); yield return 0.3f;
+        G(c, "patient at the bed", "tourniquet");
         c.UseTool("tourniquet"); yield return 0.3f;
+        G(c, "tourniquet on", "cotton");
         c.UseTool("alcohol"); yield return 0.3f;
         Check("gloves, tourniquet, alcohol done", ExamSession.Gloves && ExamSession.Tourniquet && ExamSession.Alcohol);
 
         // pick the syringe up: no blood yet
+        G(c, "skin cleaned", "syringe");
         needle.debugHeld = true; yield return 0.3f;
+        G(c, "syringe in the hand", "target on the arm");
         Check("syringe is empty before the draw", fill == null || fill.Fill < 0.01f);
 
         // bring the needle tip to the target on the skin (a hand moves in small steps)
@@ -109,8 +130,10 @@ public static class ClaudeBloodDrawTest
         Check("status says the draw is done", status.Contains("เจาะเลือดเสร็จแล้ว"));
         Shot(c, needle, "SceneCaptures/blood_draw_done.png");
 
+        G(c, "blood drawn", "out of the arm");
         // take the syringe out of the arm
         needle.debugHeld = true; yield return 0.4f;
+        G(c, "syringe pulled out, in the hand", "sharps");
         Check("needle out of the arm when the syringe is picked up", ExamSession.NeedleOut);
         // move it away and let go somewhere: it goes back into the stainless tray (not left floating at the arm)
         needle.transform.position += Vector3.up * 0.25f;
@@ -118,6 +141,7 @@ public static class ClaudeBloodDrawTest
         needle.debugHeld = false; yield return 1.2f;
         Check("used syringe let go anywhere goes back into its tray", Vector3.Distance(needle.transform.position, home) < 0.02f);
         Check("blood still in the used syringe", fill != null && fill.Fill > 0.99f);
+        G(c, "used syringe back in its tray", "dry cotton");
 
         // pick it up again and put it into the sharps container
         needle.debugHeld = true; yield return 0.3f;
