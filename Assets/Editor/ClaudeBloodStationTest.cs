@@ -63,9 +63,38 @@ public static class ClaudeBloodStationTest
         yield return 0.5f;
         if (!ExamSession.NeedsBlood) Check("arrow gone once the player has been to the table (no blood needed)", !c.arrowBlood.activeSelf);
         else Check("arrow stays until the blood is drawn", c.arrowBlood.activeSelf);
+        Vector3 panelAtTable = c.panelBlood.transform.position;
         rig.position = start;
         yield return 1.0f;
         Check("canvas closes after walking away", !c.panelBlood.activeInHierarchy);
+
+        // the blood canvas stays on the wall (never slides out over the instruments)
+        var fv = c.panelBlood.GetComponent<FaceViewer>();
+        Check("blood canvas does not turn / slide toward the player", !fv || !fv.enabled);
+        Note($"blood canvas at the table {panelAtTable:F3}");
+
+        // ---- BP in a case without BP
+        foreach (var pr in PatientRecordDatabase.AllPatients) { ExamSession.Begin(pr.Code); if (!ExamSession.NeedsBP) break; }
+        for (int t = 0; t < HistorySession.TopicCount; t++) HistorySession.Save(t);
+        yield return 0.5f;
+        Note($"case {ExamSession.PatientCode}, needs BP {ExamSession.NeedsBP}");
+        Check("BP arrow + sign shown before going to the BP table", c.arrowBP && c.arrowBP.activeSelf);
+        if (c.anchorBP)
+        {
+            d = c.anchorBP.position - cam.transform.position; d.y = 0;
+            rig.position += d;
+            yield return 1.0f;
+            Check("BP canvas opens at the BP table", c.panelBP && c.panelBP.activeInHierarchy);
+            var bt = c.txtBPStatus ? c.txtBPStatus.text.Replace("\u200B", "") : "";
+            if (!ExamSession.NeedsBP) Check("BP canvas says this case needs no BP", bt.Contains("ไม่ต้องวัดความดัน"));
+            Check("red end-exam button on the BP canvas", c.panelBP.GetComponentInChildren<EndExamButton>(true));
+            Check("green save button on the BP canvas", c.panelBP.GetComponentInChildren<SaveExamButton>(true));
+            yield return 0.5f;
+            if (!ExamSession.NeedsBP) Check("BP arrow gone once the player has been there (no BP needed)", !c.arrowBP.activeSelf);
+            rig.position = start;
+            yield return 1.0f;
+            Check("BP canvas closes after walking away", !c.panelBP.activeInHierarchy);
+        }
     }
 }
 #endif
