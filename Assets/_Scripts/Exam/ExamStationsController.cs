@@ -1272,7 +1272,7 @@ public class ExamStationsController : MonoBehaviour
                     {
                         if (!a) continue;
                         if (k == "bp" && !ExamSession.NeedsBP) continue;
-                        if ((k == "blood" || k == "analyzer") && !ExamSession.NeedsBlood) continue;
+                        if (k == "analyzer" && !ExamSession.NeedsBlood) continue;     // the blood station itself opens in every case
                         var d = a.position - h; d.y = 0;
                         if (d.magnitude < best) { best = d.magnitude; want = k; }
                     }
@@ -1292,10 +1292,17 @@ public class ExamStationsController : MonoBehaviour
                 }
             }
         }
+        if (want == "blood" && activeStation != "blood" && !ExamSession.NeedsBlood)
+        {
+            bloodNotNeededSeen = true;
+            Status(txtBloodStatus, "<color=#E0901F><b>เคสนี้ไม่ต้องเจาะเลือด</b></color> — ในเวชระเบียนไม่มีผลตรวจเลือดของผู้ป่วยรายนี้\nข้ามไปตรวจรายการอื่นได้เลย");
+        }
         activeStation = want;
         Show(panelAnthro, want == "anthro"); Show(panelBP, want == "bp"); Show(panelBlood, want == "blood"); Show(panelAnalyzer, want == "analyzer");
         Show(panelEMR, false);
     }
+
+    bool bloodNotNeededSeen;
 
     Transform AnchorOf(string k) => k == "anthro" ? anchorAnthro : k == "bp" ? anchorBP : k == "blood" ? anchorBlood : k == "analyzer" ? anchorAnalyzer : null;
 
@@ -1327,7 +1334,10 @@ public class ExamStationsController : MonoBehaviour
         // an arrow + its sign shows only until that check has been done (measured), so a done station never invites the player again
         SetArrow(arrowAnthro, hist && !AnthroDone && !ExamSession.EndedEarly);
         SetArrow(arrowBP, hist && ExamSession.NeedsBP && !BPMeasured && !ExamSession.EndedEarly);
-        SetArrow(arrowBlood, hist && ExamSession.NeedsBlood && !ExamSession.Drawn && !ExamSession.EndedEarly);
+        // the blood station is shown in every case (the player decides whether this patient needs a blood test):
+        // a case that needs blood keeps its arrow until the blood is drawn; a case without one, until the player has
+        // been to the station and read that no blood test is needed
+        SetArrow(arrowBlood, hist && (ExamSession.NeedsBlood ? !ExamSession.Drawn : !bloodNotNeededSeen) && !ExamSession.EndedEarly);
         SetArrow(arrowAnalyzer, hist && ExamSession.NeedsBlood && ExamSession.Labeled && !(ExamSession.ResultReady || ExamSession.BloodSaved) && !ExamSession.EndedEarly);
         SetArrow(arrowEMR, false);
         if (hist && ExamSession.Finished && (!spawner || !spawner.Moving))
