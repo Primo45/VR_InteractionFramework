@@ -957,24 +957,36 @@ public class ExamStationsController : MonoBehaviour
             at.position = site + n * 0.006f - u * 0.012f;
             at.rotation = Quaternion.LookRotation((u * 0.94f - n * 0.34f).normalized, n);
             needle.PlaceAt(at, false, Bone(HumanBodyBones.RightLowerArm));
-            needle.transform.position += (site + n * 0.016f) - needle.Tip();     // the needle body rests on the skin, its tip in the vein
+            if (needle.HasNeedleTip)
+                needle.transform.position += (site - n * 0.004f) - needle.Tip();  // the syringe: needle tip 4 mm under the skin (in the vein), the body outside
+            else
+                needle.transform.position += (site + n * 0.016f) - needle.Tip();  // the needle body rests on the skin, its tip in the vein
             Destroy(at.gameObject);
         }
         if (needleLaser) needleLaser.enabled = false;
         NeedleAimed = false;
+        // the blood comes into the syringe while the plunger is drawn back (2.2 s)
+        var fill = needle ? needle.GetComponent<SyringeFill>() : null;
+        if (fill)
+        {
+            const float secs = 2.2f;
+            for (float t = 0f; t < secs; t += Time.deltaTime) { fill.SetFill(Mathf.SmoothStep(0f, 1f, t / secs)); yield return null; }
+            fill.SetFill(1f);
+        }
+        else yield return new WaitForSeconds(2.2f);
+        // the draw is done: the blood sample tube is ready to be picked up
         if (tubeVisual)
         {
             tubeVisual.SetActive(true);
             if (tubeAtSet) tubeVisual.transform.SetPositionAndRotation(tubeAtSet.position, tubeAtSet.rotation);
             if (tubeTool) tubeTool.SaveHome();
         }
-        yield return new WaitForSeconds(2.2f);
         ExamSession.Drawn = true;
         ExamSession.BloodSteps.Add("draw");
         ExamSession.Event("blood drawn (needle aimed at the target on the skin)");
         if (needle) { var g = needle.GetComponent<BNG.Grabbable>(); if (g) g.enabled = true; }
         busy = false; drawing = false;
-        Status(txtBloodStatus, "<color=#2E9E5B><b>OK</b></color> ได้ตัวอย่างเลือดแล้ว\n<b>คลายสายรัด แล้วจับเข็มดึงออก</b> → กดสำลีแห้งที่จุดเจาะ → ทิ้งเข็มลงถังของมีคม");
+        Status(txtBloodStatus, "<color=#2E9E5B><b>เจาะเลือดเสร็จแล้ว</b></color> — ได้เลือดในกระบอกฉีดยา และ<b>หลอดเก็บเลือดพร้อมให้หยิบ</b>ที่ชั้นวางหลอด\n<b>คลายสายรัด แล้วจับเข็มดึงออก</b> → กดสำลีแห้งที่จุดเจาะ → ทิ้งเข็มลงถังของมีคม (สีเหลือง)");
         RefreshAll();
     }
 

@@ -38,6 +38,7 @@ public class BloodTool : MonoBehaviour
     Vector3 usedAt; Transform usedParent;          // where a used cotton ball / the needle lies when let go elsewhere
     Transform nameTag;                             // the floating label: while the instrument waits in its place, and while it is held ("กำลังถือ …")
     TMPro.TextMeshProUGUI nameText; string nameOrig; bool nameHeldShown;
+    Transform tipPoint;                            // needle: the very tip of the needle (the syringe), if the instrument has one
 
     public bool IsHeld => debugHeld || (grab != null && grab.BeingHeld);
     public bool Used => used;
@@ -46,6 +47,7 @@ public class BloodTool : MonoBehaviour
     {
         grab = GetComponent<Grabbable>(); rb = GetComponent<Rigidbody>();
         nameTag = transform.Find("NameTag");
+        if (tool == "needle") tipPoint = transform.Find("NeedleTipPoint");
         if (nameTag) { nameText = nameTag.GetComponentInChildren<TMPro.TextMeshProUGUI>(true); if (nameText) nameOrig = nameText.text; }
         rends = GetComponentsInChildren<Renderer>(true);
         baseColors = new Color[rends.Length];
@@ -59,6 +61,8 @@ public class BloodTool : MonoBehaviour
     }
 
     public Vector3 HomePosition => homePos;
+    /// <summary>The needle has a real needle tip (the syringe): it touches the skin with the tip and goes in with it.</summary>
+    public bool HasNeedleTip => tipPoint != null;
 
     void Update()
     {
@@ -226,6 +230,7 @@ public class BloodTool : MonoBehaviour
     /// <summary>Centre of the instrument's grab box, from the transform (collider bounds lag a physics step behind).</summary>
     public Vector3 Tip()
     {
+        if (tipPoint) return tipPoint.position;
         var bc = GetComponent<BoxCollider>(); if (bc) return transform.TransformPoint(bc.center);
         var sc = GetComponent<SphereCollider>(); if (sc) return transform.TransformPoint(sc.center);
         var col = GetComponent<Collider>();
@@ -254,6 +259,7 @@ public class BloodTool : MonoBehaviour
     public void Restore()
     {
         used = false; cotton = Cotton.Dry;
+        var fill = GetComponent<SyringeFill>(); if (fill) fill.SetFill(0f);
         if (rends != null) for (int i = 0; i < rends.Length; i++) if (rends[i] && rends[i].sharedMaterial && rends[i].material.HasProperty("_Color")) rends[i].material.color = baseColors[i];
         if (grab) grab.enabled = true;
         gameObject.SetActive(true);
@@ -277,6 +283,8 @@ public class BloodTool : MonoBehaviour
     {
         if (IsHeld) return;
         // a used cotton ball / the withdrawn needle lies where it was used until it is put into the right bin
+        // the used syringe, let go anywhere but the sharps container, goes back into its stainless tray (never left floating at the arm)
+        if (tool == "needle" && tipPoint && ExamSession.NeedleOut && !ExamSession.Disposed) { Home(true); return; }
         if ((tool == "cotton" && (cotton == Cotton.UsedWipe || cotton == Cotton.UsedPress)) || (tool == "needle" && ExamSession.NeedleOut && !ExamSession.Disposed))
         {
             Settle(usedAt);
