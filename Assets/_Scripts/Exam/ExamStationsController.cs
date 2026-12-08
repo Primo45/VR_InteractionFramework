@@ -101,6 +101,18 @@ public class ExamStationsController : MonoBehaviour
     public float stationKeepRadius = 2.6f;
     public CaseAnalysisPanel analysisPanel;
 
+    [Header("Stations follow their equipment (moving furniture never leaves a station's area or arrow behind)")]
+    [Tooltip("At start, each station's standing spot (anchor) and guide arrow are placed from where its equipment actually is")]
+    public bool autoPlaceStations = true;
+    [Tooltip("Equipment of each station (found by name when empty)")]
+    public Transform equipAnthro, equipBP, equipBlood, equipAnalyzer;
+    [Tooltip("Where the player stands: this far in front of the equipment's front edge (m)")]
+    public float standOff = 0.55f;
+    [Tooltip("Guide arrow height above the top of its equipment (m)")]
+    public float arrowAbove = 0.35f;
+    [Tooltip("Blood / analyzer panels further than this from their equipment are moved onto the wall above it (m)")]
+    public float panelFollowDistance = 1.2f;
+
     [Tooltip("Seconds that stand for the 5-minute rest before measuring blood pressure")]
     public float restSeconds = 5f;
 
@@ -149,6 +161,7 @@ public class ExamStationsController : MonoBehaviour
         Wire(btnRunTest, () => StartCoroutine(RunAnalyzer()));
         Wire(btnSaveBlood, SaveBlood);
         foreach (var pnl in new[] { panelAnthro, panelBP, panelBlood, panelAnalyzer, panelEMR }) if (pnl) pnl.SetActive(false);
+        if (autoPlaceStations) { try { AutoPlaceStations(); } catch (Exception e) { Debug.LogWarning("[Exam] station placement: " + e.Message); } }
         if (wipeGuide) wipeGuide.SetActive(false);
         if (analysisPanel) analysisPanel.gameObject.SetActive(false);
 
@@ -1299,10 +1312,11 @@ public class ExamStationsController : MonoBehaviour
         UpdateWipeGuide();
         if (ExamSession.Gloves && !ExamSession.GlovesOff && wastePoint && HandTouch.Within(wastePoint.position, 0.2f)) UseTool("gloves_off");
         bool hist = HistorySession.AllSaved;
-        SetArrow(arrowAnthro, hist && !ExamSession.AnthroSaved && !ExamSession.EndedEarly);
-        SetArrow(arrowBP, hist && ExamSession.NeedsBP && !ExamSession.BPDone && !ExamSession.EndedEarly);
-        SetArrow(arrowBlood, hist && ExamSession.NeedsBlood && !(ExamSession.Labeled && ExamSession.Disposed) && !ExamSession.EndedEarly);
-        SetArrow(arrowAnalyzer, hist && ExamSession.NeedsBlood && ExamSession.Labeled && !ExamSession.BloodDone && !ExamSession.EndedEarly);
+        // an arrow + its sign shows only until that check has been done (measured), so a done station never invites the player again
+        SetArrow(arrowAnthro, hist && !AnthroDone && !ExamSession.EndedEarly);
+        SetArrow(arrowBP, hist && ExamSession.NeedsBP && !BPMeasured && !ExamSession.EndedEarly);
+        SetArrow(arrowBlood, hist && ExamSession.NeedsBlood && !ExamSession.Drawn && !ExamSession.EndedEarly);
+        SetArrow(arrowAnalyzer, hist && ExamSession.NeedsBlood && ExamSession.Labeled && !(ExamSession.ResultReady || ExamSession.BloodSaved) && !ExamSession.EndedEarly);
         SetArrow(arrowEMR, false);
         if (hist && ExamSession.Finished && (!spawner || !spawner.Moving))
         {
@@ -1313,6 +1327,129 @@ public class ExamStationsController : MonoBehaviour
     }
 
     static void SetArrow(GameObject a, bool on) { if (a && a.activeSelf != on) a.SetActive(on); }
+
+    /// <summary>Weight and height measured (or saved): the scale / stadiometer arrow is no longer needed.</summary>
+    static bool AnthroDone => ExamSession.AnthroSaved || (ExamSession.WeightMeasured && ExamSession.HeightMeasured);
+    /// <summary>Blood pressure measured (both readings or saved): the BP arrow is no longer needed.</summary>
+    static bool BPMeasured => ExamSession.BPSaved || ExamSession.Readings.Count >= 2;
+
+    // ------------------------------------------------------------------------------------------------ station placement
+    /// <summary>
+    /// Places every station from its equipment, so moving a table / scale / BP desk in the scene can never leave
+    /// the standing area (anchor) or the guide arrow behind: anchor = in front of the equipment (away from the wall
+    /// it stands against), arrow = above it. Blood and analyzer panels that are far from their equipment go onto the
+    /// wall above it. Logged once to the console.
+    /// </summary>
+    public void AutoPlaceStations()
+    {
+        var log = new System.Text.StringBuilder("[Exam] stations placed from their equipment:");
+        if (!equipAnthro) equipAnthro = FindNamed("Station_1_Weight_Height");
+        if (!equipBP) equipBP = FindNamed("BP_Monitor_Cuffs");
+        if (!equipBlood) equipBlood = FindNamed("Blood_Collection_Set");
+        if (!equipAnalyzer) equipAnalyzer = FindNamed("Blood_Analyzer") ?? tubeAtAnalyzer;
+        Vector3 roomCentre = Camera.main ? Camera.main.transform.position : transform.position;
+        // anthro and BP keep their hand-placed spots (a stadiometer/scale group is too spread out to place from its bounds);
+        // only a station whose spot was left far behind by moved furniture is re-placed
+        if (Stale(equipAnthro, anchorAnthro)) PlaceStation("anthro", equipAnthro, anchorAnthro, arrowAnthro, null, roomCentre, log);
+        if (Stale(equipBP, anchorBP)) PlaceStation("bp", equipBP, anchorBP, arrowBP, null, roomCentre, log);
+        PlaceStation("blood", equipBlood, anchorBlood, arrowBlood, panelBlood, roomCentre, log);
+        // the analyzer stands on the blood table: same standing spot and wall when they are together
+        if (equipAnalyzer && equipBlood && anchorAnalyzer && anchorBlood && Flat(equipAnalyzer.position - equipBlood.position) < 1.2f)
+        {
+            anchorAnalyzer.position = new Vector3(anchorBlood.position.x, anchorAnalyzer.position.y, anchorBlood.position.z);
+            if (arrowAnalyzer) { var ab = EquipBounds(equipAnalyzer); MoveArrow(arrowAnalyzer, new Vector3(ab.center.x, ArrowY(ab), ab.center.z)); }
+            if (panelAnalyzer && panelBlood && Flat(panelAnalyzer.transform.position - equipAnalyzer.position) > panelFollowDistance)
+                SetPanel(panelAnalyzer, panelBlood.transform.position, panelBlood.transform.rotation);
+            log.Append($" | analyzer: with the blood table, anchor {anchorAnalyzer.position:F2}");
+        }
+        else PlaceStation("analyzer", equipAnalyzer, anchorAnalyzer, arrowAnalyzer, panelAnalyzer, roomCentre, log);
+        Debug.Log(log.ToString());
+    }
+
+    void PlaceStation(string key, Transform equip, Transform anchor, GameObject arrow, GameObject panel, Vector3 roomCentre, System.Text.StringBuilder log)
+    {
+        if (!equip) { log.Append($" | {key}: no equipment"); return; }
+        var b = EquipBounds(equip);
+        // the wall the equipment stands against → the room side is its normal; no wall close by → towards the room centre
+        Vector3 n; Vector3 wallPoint;
+        if (!NearestWall(equip, b, out wallPoint, out n)) { n = roomCentre - b.center; n.y = 0; n = n.sqrMagnitude > 1e-4f ? n.normalized : Vector3.forward; wallPoint = b.center - n * 0.5f; }
+        float depth = Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(n.x), 0, Mathf.Abs(n.z))));
+        var stand = new Vector3(b.center.x, 0, b.center.z) + n * (depth + standOff);
+        if (anchor) anchor.position = new Vector3(stand.x, anchor.position.y, stand.z);
+        if (arrow) MoveArrow(arrow, new Vector3(b.center.x, ArrowY(b), b.center.z));
+        if (panel && Flat(panel.transform.position - b.center) > panelFollowDistance)
+        {
+            var along = Vector3.ProjectOnPlane(b.center - wallPoint, n); along.y = 0;
+            var p = wallPoint + along + n * 0.10f; p.y = b.max.y + 0.86f;
+            SetPanel(panel, p, Quaternion.LookRotation(-n, Vector3.up));
+            log.Append($" | {key} panel moved to the wall above it {p:F2}");
+        }
+        log.Append($" | {key}: equipment {b.center:F2}, stand {stand.x:F2},{stand.z:F2}, facing {n:F2}");
+    }
+
+    static float Flat(Vector3 v) { v.y = 0; return v.magnitude; }
+
+    /// <summary>The standing spot is more than staleDistance (horizontal) from the equipment: furniture was moved without it.</summary>
+    public float staleDistance = 3.0f;
+    bool Stale(Transform equip, Transform anchor) => equip && anchor && Flat(anchor.position - equip.position) > staleDistance;
+
+    /// <summary>Just above the equipment, but never higher than 2 m above its foot (tall stadiometer).</summary>
+    float ArrowY(Bounds b) => Mathf.Min(b.max.y + arrowAbove, b.min.y + 2.0f);
+
+    static Transform FindNamed(string n)
+    {
+        foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (t.name == n) return t;
+        return null;
+    }
+
+    static Bounds EquipBounds(Transform equip)
+    {
+        Bounds b = new Bounds(equip.position, Vector3.one * 0.15f); bool any = false;
+        foreach (var r in equip.GetComponentsInChildren<Renderer>(true))
+        {
+            if (!r.enabled || r is ParticleSystemRenderer || r is LineRenderer || r.GetComponentInParent<Canvas>(true)) continue;
+            if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+        }
+        // a lone point (e.g. the analyzer tube slot): use its parent's meshes when they are a single small object
+        if (!any && equip.parent)
+            foreach (var r in equip.parent.GetComponentsInChildren<Renderer>(true))
+                if (r.enabled && !r.GetComponentInParent<Canvas>(true) && r.bounds.size.magnitude < 1f && (r.bounds.center - equip.position).magnitude < 0.4f) { if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds); }
+        return b;
+    }
+
+    bool NearestWall(Transform equip, Bounds b, out Vector3 point, out Vector3 normal)
+    {
+        point = normal = Vector3.zero; float best = 1.6f; bool found = false;
+        var o = new Vector3(b.center.x, b.max.y + 0.2f, b.center.z);
+        for (int a = 0; a < 360; a += 15)
+        {
+            var dir = Quaternion.Euler(0, a, 0) * Vector3.forward;
+            foreach (var h in Physics.RaycastAll(o, dir, best, ~0, QueryTriggerInteraction.Ignore))
+            {
+                var c = h.collider;
+                if (c.attachedRigidbody || c is CharacterController || c.GetComponentInParent<Canvas>(true) || c.transform.IsChildOf(equip) || c.transform.IsChildOf(transform)) continue;
+                if (equip.parent && c.transform.IsChildOf(equip.parent)) continue;
+                if (Mathf.Abs(h.normal.y) > 0.3f || h.distance >= best) continue;
+                best = h.distance; point = h.point; normal = h.normal; found = true;
+            }
+        }
+        normal.y = 0; if (found) normal.Normalize();
+        return found;
+    }
+
+    static void MoveArrow(GameObject arrow, Vector3 p)
+    {
+        bool was = arrow.activeSelf;
+        if (was) arrow.SetActive(false);          // GuideArrow remembers its start position when enabled
+        arrow.transform.position = p;
+        if (was) arrow.SetActive(true);
+    }
+
+    static void SetPanel(GameObject panel, Vector3 p, Quaternion r)
+    {
+        panel.transform.SetPositionAndRotation(p, r);
+        var fv = panel.GetComponent<FaceViewer>(); if (fv) fv.SetHome(p);
+    }
 
     /// <summary>Play test helper: does every required exam the right way, instantly.</summary>
     public void DebugCompleteAll()
