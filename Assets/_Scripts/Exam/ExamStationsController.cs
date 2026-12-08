@@ -162,6 +162,9 @@ public class ExamStationsController : MonoBehaviour
         Wire(btnSaveBlood, SaveBlood);
         foreach (var pnl in new[] { panelAnthro, panelBP, panelBlood, panelAnalyzer, panelEMR }) if (pnl) pnl.SetActive(false);
         if (!GetComponent<BloodStepGuide>()) gameObject.AddComponent<BloodStepGuide>();   // small red "next step" arrow for the blood draw
+        // the infectious-waste bin: lid opens when the player comes to it, things let go above it go in
+        foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (t.name == "Medical_Waste_Bin" && !t.GetComponent<InfectiousWasteBin>()) { t.gameObject.AddComponent<InfectiousWasteBin>(); break; }
         if (autoPlaceStations) { try { AutoPlaceStations(); } catch (Exception e) { Debug.LogWarning("[Exam] station placement: " + e.Message); } }
         if (wipeGuide) wipeGuide.SetActive(false);
         if (analysisPanel) analysisPanel.gameObject.SetActive(false);
@@ -1210,6 +1213,8 @@ public class ExamStationsController : MonoBehaviour
     // ===================================================================== common
     static void Lcd(TextMeshProUGUI t, string s) { if (t) t.text = s; }
     static void Status(TextMeshProUGUI t, string s) { if (t) t.text = s; }
+    /// <summary>A message on the blood-draw panel (from other blood-draw objects, e.g. the waste bin).</summary>
+    public void BloodHint(string msg) => Status(txtBloodStatus, msg);
 
     void SetDone(Button b, bool done, bool enabled = true)
     {

@@ -178,6 +178,9 @@ public class BloodTool : MonoBehaviour
             debugAimed = false;
             if (c.StartDraw()) return;
         }
+        // let go above the infectious-waste bin: it goes in (used cotton etc.); a needle is refused there
+        var bin = InfectiousWasteBin.Instance;
+        if (bin && bin.Inside(Tip()) && bin.Accept(this)) return;
         if (backIn <= 0f) backIn = 0.7f;
     }
 
