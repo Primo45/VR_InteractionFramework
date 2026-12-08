@@ -25,6 +25,13 @@ public class GazeFollowPanel : MonoBehaviour
     public bool avoidWalls = true;
     public float minDistance = 0.45f;
 
+    [Tooltip("Never behind or inside the patient: when the panel would overlap the patient's body (seen from the eyes), it comes in front of them, between the player and the patient")]
+    public bool stayInFrontOfPatient = false;
+    [Tooltip("Gap kept between the panel and the front of the patient's body (m)")]
+    public float patientGap = 0.12f;
+    [Tooltip("The patient's body. Found automatically (the shown case patient) if empty.")]
+    public Transform patientBody;
+
     public float minZoom = 0.7f, maxZoom = 1.7f, zoomStep = 0.15f;
     static float savedZoom = 1f;
 
@@ -97,6 +104,14 @@ public class GazeFollowPanel : MonoBehaviour
                 dist = Mathf.Min(dist, Mathf.Max(minDistance, (h.distance - 0.12f) * distance / Mathf.Max(0.01f, to.magnitude)));
             }
         }
+        float shrinkWant = 1f;
+        if (stayInFrontOfPatient)
+        {
+            float before = dist;
+            dist = InFrontOfPatient(head.position, dir, dist);
+            // brought nearer to stay in front of the patient: shrink by the same ratio, so it looks exactly as big as before
+            if (dist < before - 1e-3f) shrinkWant = dist / before;
+        }
         Vector3 target = head.position + dir * dist;
         target.y = head.position.y + heightOffset;
         float k = placed ? 1f - Mathf.Exp(-smooth * Time.deltaTime) : 1f;
@@ -106,10 +121,79 @@ public class GazeFollowPanel : MonoBehaviour
             var face = transform.position - head.position; face.y = 0;
             if (face.sqrMagnitude > 1e-4f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(face.normalized, Vector3.up), k);
         }
+        if (stayInFrontOfPatient && baseScale != Vector3.zero)
+        {
+            shrink = placed ? Mathf.Lerp(shrink, shrinkWant, k) : shrinkWant;
+            transform.localScale = baseScale * savedZoom * shrink;
+        }
         placed = true;
     }
 
     static float Yaw(Vector3 v) => Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg;
+
+    // ---------- stay in front of the patient ----------
+    Renderer[] patientRenderers; float nextPatientLook; float halfWidth = -1f; float shrink = 1f;
+
+    /// <summary>Shortens the distance so the panel is always between the eyes and the patient when the two overlap in view.</summary>
+    float InFrontOfPatient(Vector3 eye, Vector3 dir, float dist)
+    {
+        if (Time.time >= nextPatientLook || patientRenderers == null) { nextPatientLook = Time.time + 0.5f; patientRenderers = FindPatientRenderers(); halfWidth = -1f; }
+        if (patientRenderers == null || patientRenderers.Length == 0) return dist;
+        bool any = false; Bounds b = default;
+        foreach (var r in patientRenderers)
+        {
+            if (!r || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+            if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+        }
+        if (!any) return dist;
+        if (halfWidth < 0f) halfWidth = PanelHalfWidth();
+
+        Vector3 right = Vector3.Cross(Vector3.up, dir).normalized;
+        float nearest = float.MaxValue, minA = float.MaxValue, maxA = float.MinValue;
+        for (int i = 0; i < 4; i++)
+        {
+            var c = new Vector3(i < 2 ? b.min.x : b.max.x, eye.y, (i & 1) == 0 ? b.min.z : b.max.z) - eye;
+            float f = Vector3.Dot(c, dir), sd = Vector3.Dot(c, right);
+            if (f <= 0.01f) continue;
+            nearest = Mathf.Min(nearest, f);
+            float a = Mathf.Atan2(sd, f); minA = Mathf.Min(minA, a); maxA = Mathf.Max(maxA, a);
+        }
+        if (nearest == float.MaxValue) return dist;                       // patient is behind the player
+        float panelA = Mathf.Atan2(halfWidth, Mathf.Max(0.05f, dist)) + 0.05f;
+        if (maxA < -panelA || minA > panelA) return dist;                  // not overlapping in view
+        float front = nearest - patientGap;
+        return front < dist ? Mathf.Max(minDistance, front) : dist;
+    }
+
+    Renderer[] FindPatientRenderers()
+    {
+        Transform t = patientBody;
+        if (t == null)
+        {
+            var sw = FindFirstObjectByType<CasePatientSwitcher>();
+            if (sw != null && sw.Active != null) t = sw.Active.transform;
+            else if (sw != null) t = sw.transform;
+        }
+        if (t == null)
+        {
+            var sp = FindFirstObjectByType<CasePatientSpawner>();
+            if (sp != null) t = sp.transform;
+        }
+        if (t == null) return null;
+        var list = new System.Collections.Generic.List<Renderer>();
+        foreach (var r in t.GetComponentsInChildren<Renderer>())
+            if (!(r is ParticleSystemRenderer) && !(r is LineRenderer) && !r.transform.IsChildOf(transform)) list.Add(r);
+        return list.ToArray();
+    }
+
+    float PanelHalfWidth()
+    {
+        float w = 0f;
+        foreach (var rt in GetComponentsInChildren<RectTransform>(true))
+            if (rt.GetComponent<Canvas>() != null) w = Mathf.Max(w, rt.rect.width * Mathf.Abs(rt.lossyScale.x));
+        if (w <= 0f) foreach (var r in GetComponentsInChildren<Renderer>()) w = Mathf.Max(w, Mathf.Max(r.bounds.size.x, r.bounds.size.z));
+        return Mathf.Max(0.2f, w * 0.5f / Mathf.Max(0.1f, shrink));   // the full (not shrunk) size
+    }
 
     /// <summary>The camera the player sees through (VRIF: CenterEyeAnchor), else Camera.main.</summary>
     public static Camera ViewCamera()

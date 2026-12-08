@@ -48,5 +48,22 @@ public static class ClaudeResultBigger
         File.WriteAllText("SceneCaptures/result_bigger.md", log.ToString());
         Debug.Log("[Claude] result tablet bigger");
     }
+
+    [MenuItem("Tools/Claude Result/Tablet always in front of the patient (Scene 06)")]
+    static void InFront()
+    {
+        var scene = EditorSceneManager.GetActiveScene();
+        var pivot = GameObject.Find("ResultTabletPivot");
+        var follow = pivot ? pivot.GetComponent<GazeFollowPanel>() : null;
+        if (!follow) { Debug.LogError("[Claude] ResultTabletPivot / GazeFollowPanel not found — open Scene 06 first"); return; }
+        Undo.RecordObject(follow, "Tablet in front of the patient");
+        follow.stayInFrontOfPatient = true;
+        follow.patientGap = 0.15f;
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Directory.CreateDirectory("SceneCaptures");
+        File.WriteAllText("SceneCaptures/result_infront.md", $"# Tablet in front of the patient\n\n- stayInFrontOfPatient {follow.stayInFrontOfPatient}, gap {follow.patientGap} m, min distance {follow.minDistance} m\n- {scene.name} saved\n");
+        Debug.Log("[Claude] tablet stays in front of the patient");
+    }
 }
 #endif
