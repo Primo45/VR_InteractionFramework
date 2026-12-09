@@ -214,7 +214,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "ไม่มีญาติสายตรงเป็นโรคหัวใจก่อนวัยอันควร",
             BehaviorAndSocial = "อาชีพวิศวกร วิ่งสัปดาห์ละ 3-4 วัน รับประทานอาหารหลากหลาย ดื่มแอลกอฮอล์นาน ๆ ครั้ง",
             CurrentMedications = "ไม่มียาที่ใช้ประจำ",
-            PhysicalExamAndLabs = "ส่วนสูง: 175 cm  |  น้ำหนัก: 66 kg  |  BMI: 21.6 kg/m² (ปกติ)\nระดับไขมันในเลือด: TC 165 | LDL-C 88 (คำนวณ) | HDL-C 55 | TG 110 | Non-HDL-C 110 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 175 cm  |  น้ำหนัก: 66 kg  |  BMI: 21.6 kg/m² (ปกติ)\nความดันโลหิต (เฉลี่ย): 113/73 mmHg\nระดับไขมันในเลือด: TC 165 | LDL-C 88 (คำนวณ) | HDL-C 55 | TG 110 | Non-HDL-C 110 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.White
         },
         new PatientRecord
@@ -229,7 +229,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "มารดาเป็นเบาหวานชนิดที่ 2 และไขมันในเลือดสูง",
             BehaviorAndSocial = "ทำงานสำนักงานหน้าคอมพิวเตอร์ ไม่ค่อยออกกำลังกาย ไม่สูบบุหรี่",
             CurrentMedications = "ไม่มียาลดไขมันในเลือด",
-            PhysicalExamAndLabs = "ส่วนสูง: 160 cm  |  น้ำหนัก: 59 kg  |  BMI: 23.0 kg/m² (น้ำหนักเกิน)\nระดับไขมันในเลือด: TC 208 | LDL-C 124 (คำนวณ) | HDL-C 47 | TG 185 | Non-HDL-C 161 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 160 cm  |  น้ำหนัก: 59 kg  |  BMI: 23.0 kg/m² (น้ำหนักเกิน)\nความดันโลหิต (เฉลี่ย): 125/81 mmHg\nระดับไขมันในเลือด: TC 208 | LDL-C 124 (คำนวณ) | HDL-C 47 | TG 185 | Non-HDL-C 161 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.LightGreen
         },
         new PatientRecord
@@ -244,7 +244,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "พี่ชายมีไขมันในเลือดสูง",
             BehaviorAndSocial = "ปั่นจักรยานวันละ 30 นาที สัปดาห์ละ 5 วัน เคยสูบบุหรี่ (เลิกแล้ว)",
             CurrentMedications = "ยาลดไขมันในเลือดตามแพทย์สั่ง",
-            PhysicalExamAndLabs = "ส่วนสูง: 172 cm  |  น้ำหนัก: 71 kg  |  BMI: 24.0 kg/m² (น้ำหนักเกิน)\nระดับไขมันในเลือด: TC 150 | LDL-C 76 (คำนวณ) | HDL-C 50 | TG 120 | Non-HDL-C 100 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 172 cm  |  น้ำหนัก: 71 kg  |  BMI: 24.0 kg/m² (น้ำหนักเกิน)\nความดันโลหิต (เฉลี่ย): 117/75 mmHg\nระดับไขมันในเลือด: TC 150 | LDL-C 76 (คำนวณ) | HDL-C 50 | TG 120 | Non-HDL-C 100 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.DarkGreen
         },
         new PatientRecord
@@ -259,7 +259,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "มารดามีไขมันในเลือดสูง",
             BehaviorAndSocial = "อาชีพแม่ค้าขายอาหาร ชิมอาหารทอดและอาหารใส่กะทิบ่อย ไม่ค่อยออกกำลังกาย",
             CurrentMedications = "ไม่มี",
-            PhysicalExamAndLabs = "ส่วนสูง: 160 cm  |  น้ำหนัก: 69 kg  |  BMI: 27.0 kg/m² (อ้วนระดับ 1)\nระดับไขมันในเลือด: TC 232 | LDL-C 152 (คำนวณ) | HDL-C 44 | TG 180 | Non-HDL-C 188 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 160 cm  |  น้ำหนัก: 69 kg  |  BMI: 27.0 kg/m² (อ้วนระดับ 1)\nความดันโลหิต (เฉลี่ย): 133/85 mmHg\nระดับไขมันในเลือด: TC 232 | LDL-C 152 (คำนวณ) | HDL-C 44 | TG 180 | Non-HDL-C 188 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.Yellow
         },
         new PatientRecord
@@ -274,7 +274,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "บิดาเป็นโรคหลอดเลือดสมองเมื่ออายุ 62 ปี",
             BehaviorAndSocial = "รับประทานอาหารสะดวกซื้อ อาหารแปรรูป และของทอด สูบบุหรี่วันละ 8-10 มวน",
             CurrentMedications = "ยาลดไขมันในเลือดตามแพทย์สั่ง แต่ใช้ไม่สม่ำเสมอ",
-            PhysicalExamAndLabs = "ส่วนสูง: 168 cm  |  น้ำหนัก: 88 kg  |  BMI: 31.2 kg/m² (อ้วนระดับ 2)\nระดับไขมันในเลือด: TC 265 | LDL-C 178 (คำนวณ) | HDL-C 38 | TG 245 | Non-HDL-C 227 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 168 cm  |  น้ำหนัก: 88 kg  |  BMI: 31.2 kg/m² (อ้วนระดับ 2)\nความดันโลหิต (เฉลี่ย): 148/95 mmHg\nระดับไขมันในเลือด: TC 265 | LDL-C 178 (คำนวณ) | HDL-C 38 | TG 245 | Non-HDL-C 227 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.Orange
         },
         new PatientRecord
@@ -289,7 +289,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "มารดามีประวัติเป็นโรคหลอดเลือดสมอง",
             BehaviorAndSocial = "ไม่ออกกำลังกาย ไม่สูบบุหรี่ ดื่มแอลกอฮอล์นาน ๆ ครั้ง",
             CurrentMedications = "ยาลดไขมันในเลือดตามแพทย์สั่ง หยุดยาเองเป็นช่วง ๆ",
-            PhysicalExamAndLabs = "ส่วนสูง: 155 cm  |  น้ำหนัก: 79 kg  |  BMI: 32.9 kg/m² (อ้วนระดับ 2)\nระดับไขมันในเลือด: TC 345 | LDL-C 215 (วัดโดยตรง) | HDL-C 32 | TG 500 | Non-HDL-C 313 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 155 cm  |  น้ำหนัก: 79 kg  |  BMI: 32.9 kg/m² (อ้วนระดับ 2)\nความดันโลหิต (เฉลี่ย): 150/93 mmHg\nระดับไขมันในเลือด: TC 345 | LDL-C 215 (วัดโดยตรง) | HDL-C 32 | TG 500 | Non-HDL-C 313 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.Red
         },
         new PatientRecord
@@ -304,7 +304,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "บิดาเสียชีวิตจากโรคหัวใจ",
             BehaviorAndSocial = "เลิกสูบบุหรี่หลังเป็นโรคหลอดเลือดสมอง และพยายามลดอาหารเค็มและอาหารมัน",
             CurrentMedications = "ยาลดไขมันในเลือดและยาป้องกันโรคหลอดเลือดตามแพทย์สั่ง",
-            PhysicalExamAndLabs = "ส่วนสูง: 165 cm  |  น้ำหนัก: 75 kg  |  BMI: 27.5 kg/m² (อ้วนระดับ 1)\nระดับไขมันในเลือด: TC 188 | LDL-C 108 (คำนวณ) | HDL-C 38 | TG 210 | Non-HDL-C 150 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 165 cm  |  น้ำหนัก: 75 kg  |  BMI: 27.5 kg/m² (อ้วนระดับ 1)\nความดันโลหิต (เฉลี่ย): 132/81 mmHg\nระดับไขมันในเลือด: TC 188 | LDL-C 108 (คำนวณ) | HDL-C 38 | TG 210 | Non-HDL-C 150 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.Black
         },
         new PatientRecord
@@ -319,7 +319,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "บิดามีไขมันในเลือดสูง",
             BehaviorAndSocial = "ใช้หน้าจอเป็นเวลานาน ดื่มกาแฟใส่น้ำตาลทุกวัน ไม่สูบบุหรี่",
             CurrentMedications = "ไม่มี",
-            PhysicalExamAndLabs = "ส่วนสูง: 162 cm  |  น้ำหนัก: 72 kg  |  BMI: 27.4 kg/m² (อ้วนระดับ 1)\nระดับไขมันในเลือด: TC 205 | LDL-C 128 (คำนวณ) | HDL-C 44 | TG 165 | Non-HDL-C 161 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 162 cm  |  น้ำหนัก: 72 kg  |  BMI: 27.4 kg/m² (อ้วนระดับ 1)\nความดันโลหิต (เฉลี่ย): 124/79 mmHg\nระดับไขมันในเลือด: TC 205 | LDL-C 128 (คำนวณ) | HDL-C 44 | TG 165 | Non-HDL-C 161 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.LightGreen
         },
         new PatientRecord
@@ -334,7 +334,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "พี่สาวเป็นเบาหวานและมีไขมันในเลือดสูง",
             BehaviorAndSocial = "เดินทุกเช้า ทำอาหารรับประทานเองที่บ้าน ไม่สูบบุหรี่ ไม่ดื่มแอลกอฮอล์",
             CurrentMedications = "ยาลดไขมันในเลือดและยาเบาหวานตามแพทย์สั่ง",
-            PhysicalExamAndLabs = "ส่วนสูง: 160 cm  |  น้ำหนัก: 64 kg  |  BMI: 25.0 kg/m² (อ้วนระดับ 1)\nระดับไขมันในเลือด: TC 135 | LDL-C 62 (คำนวณ) | HDL-C 54 | TG 95 | Non-HDL-C 81 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 160 cm  |  น้ำหนัก: 64 kg  |  BMI: 25.0 kg/m² (อ้วนระดับ 1)\nความดันโลหิต (เฉลี่ย): 119/75 mmHg\nระดับไขมันในเลือด: TC 135 | LDL-C 62 (คำนวณ) | HDL-C 54 | TG 95 | Non-HDL-C 81 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.DarkGreen
         },
         new PatientRecord
@@ -349,7 +349,7 @@ public static class PatientRecordDatabase
             FamilyHistory = "มารดาเป็นโรคหัวใจและเบาหวาน",
             BehaviorAndSocial = "เคยสูบบุหรี่ (เลิกแล้ว) ภรรยาช่วยจัดยาให้",
             CurrentMedications = "ยาลดไขมันในเลือดและยาโรคหัวใจตามแพทย์สั่ง",
-            PhysicalExamAndLabs = "ส่วนสูง: 170 cm  |  น้ำหนัก: 76 kg  |  BMI: 26.3 kg/m² (อ้วนระดับ 1)\nระดับไขมันในเลือด: TC 182 | LDL-C 96 (คำนวณ) | HDL-C 36 | TG 250 | Non-HDL-C 146 mg/dL",
+            PhysicalExamAndLabs = "ส่วนสูง: 170 cm  |  น้ำหนัก: 76 kg  |  BMI: 26.3 kg/m² (อ้วนระดับ 1)\nความดันโลหิต (เฉลี่ย): 127/77 mmHg\nระดับไขมันในเลือด: TC 182 | LDL-C 96 (คำนวณ) | HDL-C 36 | TG 250 | Non-HDL-C 146 mg/dL",
             CorrectColor = PingPongJarTrigger.JarColor.Black
         },
 
