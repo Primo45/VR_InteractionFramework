@@ -1,0 +1,21 @@
+# Blood station test
+
+- case HT01, needs blood False (a case without a blood test, the one that lost its station)
+- PASS history done, exam phase
+- (arrows live under InstrumentArrows, switched on by the history folder; the test checks the arrow itself)
+- PASS blood arrow + sign shown before going to the table
+- PASS blood canvas opens at the blood table
+- PASS canvas says this case needs no blood draw
+- PASS red end-exam button still on the blood canvas
+- PASS arrow gone once the player has been to the table (no blood needed)
+- PASS canvas closes after walking away
+- PASS blood canvas does not turn / slide toward the player
+- blood canvas at the table (0.500, -1.522, 3.639)
+- case DL01, needs BP False
+- PASS BP arrow + sign shown before going to the BP table
+- PASS BP canvas opens at the BP table
+- PASS BP canvas says this case needs no BP
+- PASS red end-exam button on the BP canvas
+- PASS green save button on the BP canvas
+- PASS BP arrow gone once the player has been there (no BP needed)
+- FAIL BP canvas closes after walking away

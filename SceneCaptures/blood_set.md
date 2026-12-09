@@ -1,0 +1,244 @@
+# Blood set
+
+- Blood_Collection_Set pos (0.563, -2.425, 4.010) lpos (-4.778, -0.667, 4.459) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : 
+  - Patient_Label_Sheet pos (0.644, -2.414, 3.748) lpos (0.081, 0.011, -0.263) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Patient_Label_Sheet) MeshRenderer(Med_White) 
+  - Tray_Base pos (0.534, -2.419, 3.823) lpos (-0.029, 0.006, -0.188) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tray_Base) MeshRenderer(Med_TrayBlue) 
+  - Tray_Wall_B pos (0.534, -2.402, 3.716) lpos (-0.029, 0.023, -0.295) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tray_Wall_B) MeshRenderer(Med_TrayBlue) 
+  - Tray_Wall_F pos (0.534, -2.402, 3.930) lpos (-0.029, 0.023, -0.080) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tray_Wall_F) MeshRenderer(Med_TrayBlue) 
+  - Tray_Wall_L pos (0.691, -2.402, 3.823) lpos (0.128, 0.023, -0.188) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tray_Wall_L) MeshRenderer(Med_TrayBlue) 
+  - Tray_Wall_R pos (0.377, -2.402, 3.823) lpos (-0.186, 0.023, -0.188) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tray_Wall_R) MeshRenderer(Med_TrayBlue) 
+  - Tube_1 pos (0.509, -2.362, 3.763) lpos (-0.054, 0.063, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_1) MeshRenderer(Med_ClearPlastic) 
+  - Tube_1_Blood pos (0.509, -2.382, 3.763) lpos (-0.054, 0.043, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_1_Blood) MeshRenderer(Med_Blood) 
+  - Tube_1_Cap pos (0.509, -2.305, 3.763) lpos (-0.054, 0.120, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_1_Cap) MeshRenderer(Med_Cap_Lavender) 
+  - Tube_1_Label pos (0.509, -2.352, 3.770) lpos (-0.054, 0.073, -0.241) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_1_Label) MeshRenderer(Med_White) 
+  - Tube_2 pos (0.479, -2.362, 3.763) lpos (-0.084, 0.063, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_2) MeshRenderer(Med_ClearPlastic) 
+  - Tube_2_Blood pos (0.479, -2.382, 3.763) lpos (-0.084, 0.043, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_2_Blood) MeshRenderer(Med_Blood) 
+  - Tube_2_Cap pos (0.479, -2.305, 3.763) lpos (-0.084, 0.120, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_2_Cap) MeshRenderer(Med_Cap_Grey) 
+  - Tube_2_Label pos (0.479, -2.352, 3.770) lpos (-0.084, 0.073, -0.241) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_2_Label) MeshRenderer(Med_White) 
+  - Tube_3 pos (0.449, -2.362, 3.763) lpos (-0.114, 0.063, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_3) MeshRenderer(Med_ClearPlastic) 
+  - Tube_3_Blood pos (0.449, -2.382, 3.763) lpos (-0.114, 0.043, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_3_Blood) MeshRenderer(Med_Blood) 
+  - Tube_3_Cap pos (0.449, -2.305, 3.763) lpos (-0.114, 0.120, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_3_Cap) MeshRenderer(Med_Cap_Gold) 
+  - Tube_3_Label pos (0.449, -2.352, 3.770) lpos (-0.114, 0.073, -0.241) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_3_Label) MeshRenderer(Med_White) 
+  - Tube_4 pos (0.419, -2.362, 3.763) lpos (-0.144, 0.063, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_4) MeshRenderer(Med_ClearPlastic) 
+  - Tube_4_Blood pos (0.419, -2.382, 3.763) lpos (-0.144, 0.043, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_4_Blood) MeshRenderer(Med_Blood) 
+  - Tube_4_Cap pos (0.419, -2.305, 3.763) lpos (-0.144, 0.120, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_4_Cap) MeshRenderer(Med_Red) 
+  - Tube_4_Label pos (0.419, -2.352, 3.770) lpos (-0.144, 0.073, -0.241) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_4_Label) MeshRenderer(Med_White) 
+  - Tube_Rack pos (0.464, -2.392, 3.763) lpos (-0.099, 0.033, -0.248) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tube_Rack) MeshRenderer(Med_White) 
+    - NameTag pos (0.464, -2.247, 3.733) lpos (0.000, 0.030, 0.145) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.464, -2.227, 3.837) lpos (-190.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.464, -2.227, 3.833) lpos (8.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Tool_Gloves pos (0.713, -2.414, 4.170) lpos (0.150, 0.011, 0.160) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.000, 0.000) s(0.250, 0.060, 0.232) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable BloodTool(gloves) GrabGlow 
+    - Glove_1_Cuff pos (0.781, -2.415, 4.255) lpos (-0.085, -0.001, 0.069) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Cuff) MeshRenderer(Med_GloveBlue) 
+    - Glove_1_Finger_1 pos (0.809, -2.414, 4.103) lpos (0.067, 0.000, 0.097) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Finger_1) MeshRenderer(Med_GloveBlue) 
+    - Glove_1_Finger_2 pos (0.791, -2.414, 4.095) lpos (0.075, 0.000, 0.079) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Finger_2) MeshRenderer(Med_GloveBlue) 
+    - Glove_1_Finger_3 pos (0.773, -2.414, 4.098) lpos (0.072, 0.000, 0.061) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Finger_3) MeshRenderer(Med_GloveBlue) 
+    - Glove_1_Finger_4 pos (0.756, -2.414, 4.105) lpos (0.065, 0.000, 0.044) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Finger_4) MeshRenderer(Med_GloveBlue) 
+    - Glove_1_Palm pos (0.781, -2.414, 4.180) lpos (-0.010, 0.000, 0.069) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Palm) MeshRenderer(Med_GloveBlue) 
+    - Glove_1_Thumb pos (0.731, -2.414, 4.175) lpos (-0.005, 0.000, 0.019) rot (0, 40, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_1_Thumb) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Cuff pos (0.681, -2.415, 4.255) lpos (-0.085, -0.001, -0.031) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Cuff) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Finger_1 pos (0.709, -2.414, 4.103) lpos (0.067, 0.000, -0.003) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Finger_1) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Finger_2 pos (0.691, -2.414, 4.095) lpos (0.075, 0.000, -0.021) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Finger_2) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Finger_3 pos (0.673, -2.414, 4.098) lpos (0.073, 0.000, -0.039) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Finger_3) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Finger_4 pos (0.656, -2.414, 4.105) lpos (0.065, 0.000, -0.056) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Finger_4) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Palm pos (0.681, -2.414, 4.180) lpos (-0.010, 0.000, -0.031) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Palm) MeshRenderer(Med_GloveBlue) 
+    - Glove_2_Thumb pos (0.631, -2.414, 4.175) lpos (-0.005, 0.000, -0.081) rot (0, 40, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Glove_2_Thumb) MeshRenderer(Med_GloveBlue) 
+    - NameTag pos (0.713, -2.345, 4.130) lpos (0.040, 0.069, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.713, -2.326, 4.235) lpos (-190.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.713, -2.326, 4.230) lpos (8.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Tool_Tourniquet pos (0.463, -2.422, 4.150) lpos (-0.100, 0.003, 0.140) rot (0, 180, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.030, 0.000) s(0.110, 0.100, 0.310) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable BloodTool(tourniquet) GrabGlow 
+    - Tourniquet pos (0.463, -2.422, 4.150) lpos (0.000, 0.000, 0.000) rot (270, 90, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Tourniquet) MeshRenderer(Med_ButtonBlue) 
+    - NameTag pos (0.463, -2.361, 4.110) lpos (0.000, 0.061, 0.040) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.463, -2.342, 4.215) lpos (-190.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.463, -2.342, 4.210) lpos (8.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Tool_AlcoholSwab [OFF] pos (0.424, -2.414, 3.823) lpos (-0.139, 0.011, -0.187) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.000, 0.000) s(0.050, 0.050, 0.050) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable BloodTool(alcohol) GrabGlow 
+    - NameTag pos (0.424, -2.368, 3.823) lpos (0.000, 0.046, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.424, -2.344, 3.932) lpos (-160.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.424, -2.344, 3.928) lpos (6.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+    - Alcohol_Swab_1 pos (0.424, -2.414, 3.823) lpos (0.000, 0.000, 0.000) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Alcohol_Swab_1) MeshRenderer(Med_White) 
+    - Alcohol_Swab_2 pos (0.424, -2.412, 3.821) lpos (0.002, 0.002, 0.000) rot (270, 351, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Alcohol_Swab_2) MeshRenderer(Med_White) 
+    - Alcohol_Swab_3 pos (0.424, -2.410, 3.819) lpos (0.004, 0.004, 0.000) rot (270, 343, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Alcohol_Swab_3) MeshRenderer(Med_White) 
+  - Tool_Needle pos (0.553, -2.406, 3.840) lpos (-0.010, 0.019, -0.171) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.006, 0.000) s(0.180, 0.080, 0.297) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable BloodTool(needle) GrabGlow 
+    - Butterfly_Body pos (0.634, -2.412, 3.873) lpos (-0.033, -0.006, 0.082) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Body) MeshRenderer(Med_ButterflyGreen) 
+    - Butterfly_Cap pos (0.664, -2.412, 3.873) lpos (-0.033, -0.006, 0.112) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Cap) MeshRenderer(Med_ClearPlastic) 
+    - Butterfly_Luer pos (0.434, -2.412, 3.883) lpos (-0.043, -0.006, -0.119) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Luer) MeshRenderer(Med_ButterflyGreen) 
+    - Butterfly_Needle pos (0.664, -2.412, 3.873) lpos (-0.033, -0.006, 0.112) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Needle) MeshRenderer(Med_Steel) 
+    - Butterfly_Tubing pos (1.934, -3.192, 4.003) lpos (-0.163, -0.786, 1.382) rot (270, 0, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Tubing) MeshRenderer(Med_ClearPlastic) 
+    - Butterfly_Wing_L pos (0.634, -2.414, 3.863) lpos (-0.023, -0.008, 0.082) rot (270, 343, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Wing_L) MeshRenderer(Med_ButterflyGreen) 
+    - Butterfly_Wing_R pos (0.634, -2.414, 3.883) lpos (-0.043, -0.008, 0.082) rot (270, 17, 0) scl (1.000, 1.000, 1.000) : MeshFilter(Butterfly_Wing_R) MeshRenderer(Med_ButterflyGreen) 
+    - Holder_Barrel pos (0.594, -2.406, 3.793) lpos (0.047, 0.000, 0.041) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Holder_Barrel) MeshRenderer(Med_ClearPlastic) 
+    - Holder_Flange pos (0.559, -2.406, 3.793) lpos (0.047, 0.000, 0.006) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Holder_Flange) MeshRenderer(Med_ClearPlastic) 
+    - Holder_Hub pos (0.631, -2.406, 3.793) lpos (0.047, 0.000, 0.079) rot (0, 270, 90) scl (1.000, 1.000, 1.000) : MeshFilter(Holder_Hub) MeshRenderer(Med_ClearPlastic) 
+    - NameTag pos (0.553, -2.268, 3.800) lpos (0.040, 0.138, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.553, -2.248, 3.904) lpos (-190.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.553, -2.248, 3.900) lpos (8.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Tool_Cotton [OFF] pos (0.424, -2.395, 3.891) lpos (-0.139, 0.030, -0.120) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.000, 0.000) s(0.050, 0.050, 0.050) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable BloodTool(cotton) GrabGlow 
+    - Cotton_Ball pos (0.424, -2.395, 3.891) lpos (0.000, 0.000, 0.000) rot (0, 0, 0) scl (0.035, 0.035, 0.035) : MeshFilter(Sphere) MeshRenderer(Cotton) 
+    - NameTag pos (0.424, -2.332, 3.891) lpos (0.000, 0.063, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.424, -2.308, 4.000) lpos (-160.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.424, -2.308, 3.996) lpos (6.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Cotton_Jar pos (0.243, -2.425, 4.200) lpos (-0.320, 0.000, 0.190) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : 
+    - Glass pos (0.243, -2.385, 4.200) lpos (0.000, 0.040, 0.000) rot (0, 90, 0) scl (0.090, 0.040, 0.090) : MeshFilter(Cylinder) MeshRenderer(Glass_Jar) 
+    - Base pos (0.243, -2.422, 4.200) lpos (0.000, 0.003, 0.000) rot (0, 90, 0) scl (0.092, 0.003, 0.092) : MeshFilter(Cylinder) MeshRenderer(Jar_Base) 
+    - Cotton_Ball_1 pos (0.243, -2.406, 4.181) lpos (0.019, 0.019, 0.000) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.015, 0.000) s(0.062, 0.080, 0.062) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable GrabGlow BloodTool(cotton) 
+      - Ball pos (0.243, -2.406, 4.181) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (0.032, 0.029, 0.031) : MeshFilter(Sphere) MeshRenderer(Cotton_White) 
+    - Cotton_Ball_2 pos (0.260, -2.406, 4.210) lpos (-0.010, 0.019, 0.017) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.015, 0.000) s(0.062, 0.080, 0.062) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable GrabGlow BloodTool(cotton) 
+      - Ball pos (0.260, -2.406, 4.210) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (0.032, 0.029, 0.031) : MeshFilter(Sphere) MeshRenderer(Cotton_White) 
+    - Cotton_Ball_3 pos (0.226, -2.406, 4.210) lpos (-0.010, 0.019, -0.017) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.015, 0.000) s(0.062, 0.080, 0.062) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable GrabGlow BloodTool(cotton) 
+      - Ball pos (0.226, -2.406, 4.210) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (0.032, 0.029, 0.031) : MeshFilter(Sphere) MeshRenderer(Cotton_White) 
+    - Cotton_Ball_4 pos (0.249, -2.342, 4.192) lpos (0.008, 0.083, 0.006) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.015, 0.000) s(0.062, 0.080, 0.062) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable GrabGlow BloodTool(cotton) 
+      - Ball pos (0.249, -2.342, 4.192) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (0.032, 0.029, 0.031) : MeshFilter(Sphere) MeshRenderer(Cotton_White) 
+    - Cotton_Ball_5 pos (0.233, -2.347, 4.212) lpos (-0.012, 0.078, -0.010) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : BoxCollider(c(0.000, 0.015, 0.000) s(0.062, 0.080, 0.062) trigFalse) Rigidbody(kinTrue gravFalse) Grabbable GrabGlow BloodTool(cotton) 
+      - Ball pos (0.233, -2.347, 4.212) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (0.032, 0.029, 0.031) : MeshFilter(Sphere) MeshRenderer(Cotton_White) 
+    - NameTag pos (0.243, -2.258, 4.160) lpos (0.040, 0.167, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.243, -2.238, 4.265) lpos (-190.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.243, -2.238, 4.260) lpos (8.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Alcohol_Bottle pos (0.393, -2.425, 3.980) lpos (-0.170, 0.000, -0.030) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : 
+    - Body pos (0.393, -2.370, 3.980) lpos (0.000, 0.055, 0.000) rot (0, 90, 0) scl (0.056, 0.055, 0.056) : MeshFilter(Cylinder) MeshRenderer(Bottle_White) 
+    - Label pos (0.393, -2.370, 3.980) lpos (0.000, 0.055, 0.000) rot (0, 90, 0) scl (0.058, 0.022, 0.058) : MeshFilter(Cylinder) MeshRenderer(Bottle_Label) 
+    - Neck pos (0.393, -2.303, 3.980) lpos (0.000, 0.122, 0.000) rot (0, 90, 0) scl (0.026, 0.012, 0.026) : MeshFilter(Cylinder) MeshRenderer(Bottle_White) 
+    - Cap pos (0.393, -2.285, 3.980) lpos (0.000, 0.140, 0.000) rot (0, 90, 0) scl (0.030, 0.009, 0.030) : MeshFilter(Cylinder) MeshRenderer(Bottle_Cap) 
+    - Mouth pos (0.393, -2.273, 3.980) lpos (0.000, 0.152, 0.000) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : 
+    - NameTag pos (0.393, -2.156, 3.940) lpos (0.040, 0.269, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.393, -2.137, 4.045) lpos (-190.000, 35.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.393, -2.137, 4.040) lpos (8.000, 0.000, 0.000) rot (0, 90, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - Alcohol_Tray pos (0.263, -2.425, 3.980) lpos (-0.300, 0.000, -0.030) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : 
+    - Tray_Bottom pos (0.263, -2.422, 3.980) lpos (0.000, 0.003, 0.000) rot (0, 0, 0) scl (0.160, 0.006, 0.110) : MeshFilter(Cube) MeshRenderer(Claude_Stainless) 
+    - Tray_Wall_N pos (0.263, -2.409, 4.035) lpos (0.000, 0.016, 0.055) rot (0, 0, 0) scl (0.160, 0.032, 0.004) : MeshFilter(Cube) MeshRenderer(Claude_Stainless) 
+    - Tray_Wall_S pos (0.263, -2.409, 3.925) lpos (0.000, 0.016, -0.055) rot (0, 0, 0) scl (0.160, 0.032, 0.004) : MeshFilter(Cube) MeshRenderer(Claude_Stainless) 
+    - Tray_Wall_E pos (0.343, -2.409, 3.980) lpos (0.080, 0.016, 0.000) rot (0, 0, 0) scl (0.004, 0.032, 0.110) : MeshFilter(Cube) MeshRenderer(Claude_Stainless) 
+    - Tray_Wall_W pos (0.183, -2.409, 3.980) lpos (-0.080, 0.016, 0.000) rot (0, 0, 0) scl (0.004, 0.032, 0.110) : MeshFilter(Cube) MeshRenderer(Claude_Stainless) 
+    - Tray_Rim pos (0.263, -2.393, 3.980) lpos (0.000, 0.032, 0.000) rot (0, 0, 0) scl (0.172, 0.003, 0.122) : MeshFilter(Cube) MeshRenderer(Claude_Stainless) 
+    - Alcohol_70 pos (0.263, -2.408, 3.980) lpos (0.000, 0.017, 0.000) rot (0, 0, 0) scl (0.150, 0.002, 0.100) : MeshFilter(Cube) MeshRenderer(Claude_Alcohol70) 
+    - AlcoholTray_Point pos (0.263, -2.405, 3.980) lpos (0.000, 0.020, 0.000) rot (0, 0, 0) scl (1.000, 1.000, 1.000) : 
+    - NameTag pos (0.263, -2.315, 3.980) lpos (0.000, 0.110, 0.000) rot (0, 0, 0) scl (0.001, 0.001, 0.001) : Canvas CanvasScaler GuideArrow 
+      - Bg pos (0.158, -2.296, 3.980) lpos (-190.000, 35.000, 0.000) rot (0, 0, 0) scl (0.001, 0.001, 0.001) : CanvasRenderer Image 
+        - Text pos (0.163, -2.296, 3.980) lpos (8.000, 0.000, 0.000) rot (0, 0, 0) scl (0.001, 0.001, 0.001) : ThaiTextNurse CanvasRenderer TextMeshProUGUI 
+  - TubeAtSet pos (0.464, -2.357, 3.763) lpos (-0.099, 0.068, -0.247) rot (0, 90, 0) scl (1.000, 1.000, 1.000) : 
+  - Stainless_Tray pos (0.881, -2.423, 3.939) lpos (0.318, 0.002, -0.071) rot (270, 0, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Stainless_Tray) MeshRenderer(Tray_StainlessSteel) 
+  - Syringe_10ml pos (0.817, -2.411, 3.939) lpos (0.255, 0.014, -0.071) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : 
+    - Syringe_Barrel pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Barrel) MeshRenderer(Syringe_ClearPlastic) 
+    - Syringe_Flange pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Flange) MeshRenderer(Syringe_ClearPlastic) 
+    - Syringe_HubRib0 pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_HubRib0) MeshRenderer(Syringe_HubGreen) 
+    - Syringe_HubRib1 pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_HubRib1) MeshRenderer(Syringe_HubGreen) 
+    - Syringe_HubRib2 pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_HubRib2) MeshRenderer(Syringe_HubGreen) 
+    - Syringe_HubRib3 pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_HubRib3) MeshRenderer(Syringe_HubGreen) 
+    - Syringe_Label_2 pos (0.879, -2.420, 3.940) lpos (0.000, 0.000, 0.001) rot (90, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Label_2) MeshRenderer(Syringe_PrintInk) 
+    - Syringe_Label_4 pos (0.867, -2.420, 3.940) lpos (0.000, 0.000, 0.000) rot (90, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Label_4) MeshRenderer(Syringe_PrintInk) 
+    - Syringe_Label_6 pos (0.854, -2.420, 3.940) lpos (0.000, 0.000, 0.000) rot (90, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Label_6) MeshRenderer(Syringe_PrintInk) 
+    - Syringe_Label_8 pos (0.842, -2.420, 3.940) lpos (0.000, 0.000, 0.000) rot (90, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Label_8) MeshRenderer(Syringe_PrintInk) 
+    - Syringe_Label_10 pos (0.830, -2.420, 3.940) lpos (0.000, 0.000, 0.000) rot (90, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Label_10) MeshRenderer(Syringe_PrintInk) 
+    - Syringe_Needle pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Needle) MeshRenderer(Syringe_NeedleSteel) 
+    - Syringe_NeedleHub pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_NeedleHub) MeshRenderer(Syringe_HubGreen) 
+    - Syringe_NeedleTip pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_NeedleTip) MeshRenderer(Syringe_NeedleSteel) 
+    - Syringe_PlungerRodA pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_PlungerRodA) MeshRenderer(Syringe_PlungerPlastic) 
+    - Syringe_PlungerRodB pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_PlungerRodB) MeshRenderer(Syringe_PlungerPlastic) 
+    - Syringe_PlungerSeat pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_PlungerSeat) MeshRenderer(Syringe_PlungerPlastic) 
+    - Syringe_PlungerThumb pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_PlungerThumb) MeshRenderer(Syringe_PlungerPlastic) 
+    - Syringe_Scale pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Scale) MeshRenderer(Syringe_PrintInk) 
+    - Syringe_Stopper pos (0.817, -2.411, 3.939) lpos (0.000, 0.000, 0.000) rot (0, 90, 0) scl (100.000, 100.000, 100.000) : MeshFilter(Syringe_Stopper) MeshRenderer(Syringe_Rubber) 
+
+## BloodTool everywhere
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Cotton_Jar/Cotton_Ball_5 tool=cotton reach=0.12 tip=0.015 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Cotton_Jar/Cotton_Ball_2 tool=cotton reach=0.12 tip=0.015 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Cotton_Jar/Cotton_Ball_3 tool=cotton reach=0.12 tip=0.015 active=True
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_L tool=cuff_L reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Gloves tool=gloves reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Tourniquet tool=tourniquet reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_XL tool=cuff_XL reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Cotton tool=cotton reach=0.17 tip=0.012 active=False
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Cotton_Jar/Cotton_Ball_1 tool=cotton reach=0.12 tip=0.015 active=True
+- ExamStations/BloodTube tool=tube reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_S tool=cuff_S reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Cotton_Jar/Cotton_Ball_4 tool=cotton reach=0.12 tip=0.015 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_Needle tool=needle reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_M tool=cuff_M reach=0.17 tip=0.012 active=True
+- Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Tool_AlcoholSwab tool=alcohol reach=0.17 tip=0.012 active=False
+
+## Controller links
+- spawner → CasePatient
+- nextPanel → NextPanel
+- scaleSpot → ExamStations/ScaleSpot
+- stadiometerSpot → ExamStations/StadiometerSpot
+- bedSeat → ExamStations/BedSeat
+- bedFeet → ExamStations/BedFeet
+- headPlate → ExamStations/Stadiometer_HeadPlate
+- cuffVisual → ExamStations/BP_Cuff_OnArm
+- tubeVisual → ExamStations/BloodTube
+- tourniquetVisual → ExamStations/Tourniquet_OnArm
+- tubeAtSet → Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/TubeAtSet
+- tubeAtAnalyzer → Medical_Equipment/Station_3_Blood_Draw/Blood_Analyzer/TubeAtAnalyzer
+- arrowAnthro → InstrumentArrows/Arrow_Station_1_Weight_Height
+- arrowBP → InstrumentArrows/Arrow_BP_Monitor_Cuffs
+- arrowBlood → InstrumentArrows/Arrow_Blood_Collection_Set
+- arrowAnalyzer → InstrumentArrows/Arrow_Blood_Analyzer
+- arrowEMR → InstrumentArrows/Arrow_07_EMR_Tablet_BMI
+- txtScaleLcd → ExamStations/Station1_Panel/LCD/Text
+- txtAnthroStatus → ExamStations/Station1_Panel/Status
+- btnStepOn → ExamStations/Station1_Panel/Btn_StepOn
+- btnHeight → ExamStations/Station1_Panel/Btn_Height
+- btnSaveAnthro → ExamStations/Station1_Panel/Btn_SaveAnthro
+- btnBackToChair → ExamStations/Station1_Panel/Btn_BackToChair
+- btnBackToChairOther.Array.data[0] → ExamStations/Station2_BP_Panel/Btn_BackToChair2
+- btnBackToChairOther.Array.data[1] → ExamStations/Station3_Blood_Panel/Btn_BackToChair3
+- txtBPLcd → ExamStations/Station2_BP_Panel/LCD/Text
+- txtBPStatus → ExamStations/Station2_BP_Panel/Status
+- btnCuffS → ExamStations/Station2_BP_Panel/Btn_CuffS
+- btnCuffM → ExamStations/Station2_BP_Panel/Btn_CuffM
+- btnCuffL → ExamStations/Station2_BP_Panel/Btn_CuffL
+- btnCuffXL → ExamStations/Station2_BP_Panel/Btn_CuffXL
+- btnRest → ExamStations/Station2_BP_Panel/Btn_Rest
+- btnPosition → ExamStations/Station2_BP_Panel/Btn_Position
+- btnWrap → ExamStations/Station2_BP_Panel/Btn_Wrap
+- btnStartBP → ExamStations/Station2_BP_Panel/Btn_StartBP
+- btnSaveBP → ExamStations/Station2_BP_Panel/Btn_SaveBP
+- txtBloodStatus → ExamStations/Station3_Blood_Panel/Status
+- btnGloves → ExamStations/Station3_Blood_Panel/Btn_Gloves
+- btnTourniquet → ExamStations/Station3_Blood_Panel/Btn_Tourniquet
+- btnAlcohol → ExamStations/Station3_Blood_Panel/Btn_Alcohol
+- btnDraw → ExamStations/Station3_Blood_Panel/Btn_Draw
+- btnRelease → ExamStations/Station3_Blood_Panel/Btn_Release
+- btnDispose → ExamStations/Station3_Blood_Panel/Btn_Dispose
+- btnGoBed → ExamStations/Station3_Blood_Panel/Btn_GoBed
+- btnLabels.Array.data[0] → ExamStations/Station3_Blood_Panel/Btn_Label0
+- btnLabels.Array.data[1] → ExamStations/Station3_Blood_Panel/Btn_Label1
+- btnLabels.Array.data[2] → ExamStations/Station3_Blood_Panel/Btn_Label2
+- txtLabels.Array.data[0] → ExamStations/Station3_Blood_Panel/Btn_Label0/Label
+- txtLabels.Array.data[1] → ExamStations/Station3_Blood_Panel/Btn_Label1/Label
+- txtLabels.Array.data[2] → ExamStations/Station3_Blood_Panel/Btn_Label2/Label
+- txtAnalyzerLcd → ExamStations/Station4_Analyzer_Panel/LCD/Text
+- txtAnalyzerStatus → ExamStations/Station4_Analyzer_Panel/Status
+- btnLoadTube → ExamStations/Station4_Analyzer_Panel/Btn_LoadTube
+- btnTestGlucose → ExamStations/Station4_Analyzer_Panel/Btn_TestGlucose
+- btnTestLipid → ExamStations/Station4_Analyzer_Panel/Btn_TestLipid
+- btnRunTest → ExamStations/Station4_Analyzer_Panel/Btn_RunTest
+- btnSaveBlood → ExamStations/Station4_Analyzer_Panel/Btn_SaveBlood
+- txtEMR → ExamStations/Station5_EMR_Panel/EMR
+- txtTabletBMI → Medical_Equipment/Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI/EMR_LiveBMI/Value
+- bmiPointer → BMI_Pointer
+- txtBmiHint → ExamStations/Station1_Panel/BmiHint
+- sharpsPoint → Medical_Equipment/Station_3_Blood_Draw/Sharps_Container/Sharps_Opening
+- wastePoint → ExamStations/WastePoint
+- heightSlider → ExamStations/Stadiometer_HeadPlate
+- tubeTool → ExamStations/BloodTube
+- cuffTools.Array.data[0] → Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_S
+- cuffTools.Array.data[1] → Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_M
+- cuffTools.Array.data[2] → Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_L
+- cuffTools.Array.data[3] → Medical_Equipment/Station_2_BP_EMR_Desk/BP_Monitor_Cuffs/Tool_Cuff_XL
+- wipeGuide → ExamStations/WipeGuide
+- wipeProgress → ExamStations/WipeGuide/Progress
+- alcoholBottleTop → Medical_Equipment/Station_3_Blood_Draw/Blood_Collection_Set/Alcohol_Tray/AlcoholTray_Point
+- needleLaser → ExamStations/NeedleLaser
+- aimReticle → ExamStations/ArmTargetReticle
+- aimReticleImage → ExamStations/ArmTargetReticle/Ring
+- cuffHomeMarker → CuffHomeMarker
+- toolbar → ExamToolbar
+- panelAnthro → ExamStations/Station1_Panel
+- panelBP → ExamStations/Station2_BP_Panel
+- panelBlood → ExamStations/Station3_Blood_Panel
+- panelAnalyzer → ExamStations/Station4_Analyzer_Panel
+- panelEMR → ExamStations/Station5_EMR_Panel
+- anchorAnthro → ExamStations/Anchor_Anthro
+- anchorBP → ExamStations/Anchor_BP
+- anchorBlood → ExamStations/Anchor_Blood
+- anchorAnalyzer → ExamStations/Anchor_Analyzer
+- analysisPanel → CaseAnalysis

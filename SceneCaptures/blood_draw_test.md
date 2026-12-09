@@ -1,0 +1,35 @@
+# Blood draw test (new syringe)
+
+- needle object Tool_Needle, has needle tip True, SyringeFill yes
+- PASS old butterfly / holder meshes are gone
+- syringe waits in the stainless tray at (0.817, -2.411, 3.939)
+- case DL01, needs blood True
+- PASS red arrow at the blood table, nothing done yet: "pick up the gloves" (shown True, at (0.71, -2.41, 4.17); expected "gloves")
+- PASS gloves go on when picked up
+- PASS red arrow gloves on, patient not at the bed: "invite the patient to the bed" (shown True, at (0.71, -1.14, 3.67); expected "bed")
+- PASS patient sits at the bed with the arm out
+- PASS red arrow patient at the bed: "pick up the tourniquet" (shown True, at (0.46, -2.42, 4.15); expected "tourniquet")
+- PASS red arrow tourniquet on: "pick up a cotton ball" (shown True, at (0.24, -2.39, 4.18); expected "cotton")
+- PASS gloves, tourniquet, alcohol done
+- PASS red arrow skin cleaned: "pick up the syringe" (shown True, at (0.88, -2.40, 3.94); expected "syringe")
+- PASS red arrow syringe in the hand: "needle → target on the arm" (shown True, at (1.61, -1.87, 5.20); expected "target on the arm")
+- PASS syringe is empty before the draw
+- needle tip 0.0 cm from the target when it touched
+- PASS blood is coming into the syringe during the draw
+- fill during the draw 0.54
+- PASS blood drawn
+- PASS syringe is full of blood
+- PASS blood column visible
+- PASS needle tip is in the vein (under the skin at the target)
+- needle tip 0.0 cm from the target after the draw
+- PASS blood tube is out, ready to pick up
+- PASS status says the draw is done
+- PASS red arrow blood drawn: "take the needle out of the arm" (shown True, at (1.52, -1.86, 5.20); expected "out of the arm")
+- PASS red arrow syringe pulled out, in the hand: "syringe → sharps container" (shown True, at (1.09, -2.19, 4.10); expected "sharps")
+- PASS needle out of the arm when the syringe is picked up
+- PASS used syringe let go anywhere goes back into its tray
+- PASS blood still in the used syringe
+- PASS red arrow used syringe back in its tray: "pick up a dry cotton ball" (shown True, at (0.24, -2.39, 4.18); expected "dry cotton")
+- PASS syringe thrown into the sharps container
+- PASS syringe gone from the hand/table after disposal
+- errors recorded in this run: none

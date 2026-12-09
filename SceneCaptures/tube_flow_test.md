@@ -1,0 +1,44 @@
+# Blood tube flow test
+
+- needle Tool_Needle, tube BloodTube, TubeBloodFill yes
+- PASS blood tube is see-through with a blood column inside
+- case DL09, needs blood True, test lipid
+- PASS patient sits at the bed with the arm out
+- PASS blood drawn
+- tube at (0.464, -2.357, 3.763), TubeAtSet (0.464, -2.357, 3.763), parent ExamStations, kinematic True
+- PASS blood tube stands in the tube rack after the draw
+- PASS blood tube comes out empty after the draw
+- PASS tube cannot go into the analyzer while empty
+- PASS no circle on the arm while the needle is in
+- PASS needle out
+- PASS circle on the arm where the dry cotton goes
+- circle at (1.610, -1.869, 5.192), 0.4 cm from the puncture site, colour RGBA(0.25, 0.70, 1.00, 0.95)
+- PASS red arrow needle out, nothing in the hand: "pick up a dry cotton ball" (shown True, at (0.24, -2.39, 4.18); expected "dry cotton")
+- PASS a dry cotton ball is there
+- PASS red arrow dry cotton in the hand: "press dry cotton on the site" (shown True, at (1.61, -1.87, 5.19); expected "press dry cotton")
+- circle colour with the cotton on the spot RGBA(0.25, 0.70, 1.00, 0.95)
+- PASS site pressed with dry cotton
+- PASS circle gone after the press
+- PASS cotton is now a used (bloody) cotton
+- tube fill 0.8 s after the press: 0.55
+- PASS blood is going into the tube
+- tube at (0.464, -2.357, 3.763) after the press
+- PASS tube full of blood
+- PASS blood column visible in the tube
+- PASS red arrow used cotton still in the hand: "used cotton → infectious-waste bin" (shown True, at (-0.04, -2.72, 4.14); expected "infectious-waste bin")
+- PASS red arrow used cotton let go (lies at the arm): "pick up the used cotton" (shown True, at (1.58, -1.87, 5.17); expected "used cotton")
+- PASS used cotton in the infectious-waste bin
+- PASS red arrow cotton binned: "pick up the used syringe" (shown True, at (0.87, -2.40, 3.94); expected "syringe")
+- PASS syringe in the sharps container
+- PASS red arrow syringe disposed: "label the blood tube (choose the right patient)" (shown True, at (0.50, -1.49, 3.67); expected "label")
+- PASS tube labelled
+- tube at (0.464, -2.357, 3.763) when labelled
+- PASS blood tube still in the tube rack, ready to pick up
+- PASS red arrow tube labelled: "pick up the blood tube" (shown True, at (0.46, -2.30, 3.76); expected "blood tube")
+- PASS red arrow tube in the hand: "tube → analyzer slot" (shown True, at (1.33, -2.16, 4.00); expected "analyzer")
+- PASS tube in the analyzer
+- PASS blood still visible in the tube in the analyzer
+- PASS red arrow test chosen: "run the analyzer" (shown True, at (0.50, -1.59, 3.67); expected "run the analyzer")
+- PASS analyzer gives the blood result
+- PASS red arrow result ready: "save the blood result" (shown True, at (0.50, -1.68, 3.67); expected "save the blood result")
+- errors recorded in this run: ติดฉลากหลอดเลือดผิดคน (P07 แทน DL09)
