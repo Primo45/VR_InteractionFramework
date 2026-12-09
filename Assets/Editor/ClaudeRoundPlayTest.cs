@@ -283,7 +283,7 @@ public static class ClaudeRoundPlayTest
             Q("sharps check", () => log.AppendLine($"  needle out {ExamSession.NeedleOut}, in sharps {ExamSession.Disposed}"), 0.1f);
             Q("dry cotton", () => { dry = Tool("cotton", b => b.gameObject.activeInHierarchy && b.cotton == BloodTool.Cotton.Dry && b != wet); dry.debugHeld = true; dry.transform.position += c.SitePoint() - dry.Tip(); }, 0.4f);
             Q("press check", () => log.AppendLine($"  cotton pressed {ExamSession.Released}, cotton {dry.cotton}"), 0.1f);
-            Q("cotton → bin", () => { dry.transform.position += c.wastePoint.position - dry.Tip(); }, 0.3f);
+            Q("cotton → bin", () => { dry.transform.position += c.wastePoint.position - dry.Tip(); }, 1.8f);   // the blood goes into the tube (1.6 s) after the press
             Q("label", () =>
             {
                 int k = 0;

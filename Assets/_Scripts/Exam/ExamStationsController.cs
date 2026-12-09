@@ -119,6 +119,8 @@ public class ExamStationsController : MonoBehaviour
     readonly string[] labelCodes = new string[3];
     bool busy;
     string pendingTest = "";
+    /// <summary>The test the player picked on the analyzer (before it is run).</summary>
+    public string PendingTest => pendingTest;
 
     static readonly Color Ok = new Color(0.16f, 0.66f, 0.38f), Warn = new Color(0.88f, 0.45f, 0.12f), Ink = new Color(0.12f, 0.15f, 0.2f);
 
@@ -162,6 +164,8 @@ public class ExamStationsController : MonoBehaviour
         Wire(btnSaveBlood, SaveBlood);
         foreach (var pnl in new[] { panelAnthro, panelBP, panelBlood, panelAnalyzer, panelEMR }) if (pnl) pnl.SetActive(false);
         if (!GetComponent<BloodStepGuide>()) gameObject.AddComponent<BloodStepGuide>();   // small red "next step" arrow for the blood draw
+        // the blood tube shows its blood: empty after the draw, filled once the site was pressed with dry cotton
+        if (tubeVisual) { tubeFill = tubeVisual.GetComponent<TubeBloodFill>(); if (!tubeFill) tubeFill = tubeVisual.AddComponent<TubeBloodFill>(); tubeFill.Init(); }
         // the infectious-waste bin: lid opens when the player comes to it, things let go above it go in
         foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (t.name == "Medical_Waste_Bin" && !t.GetComponent<InfectiousWasteBin>()) { t.gameObject.AddComponent<InfectiousWasteBin>(); break; }
@@ -373,14 +377,25 @@ public class ExamStationsController : MonoBehaviour
                     ? "<b>เช็ดวนเป็นวงกลม จากจุดเจาะออกด้านนอก</b>"
                     : "<b>จุ่มสำลีในถาดแอลกอฮอล์ (ถาดสแตนเลส) ก่อน</b>";
         }
-        // the target circle on the skin: from the moment the patient sits at the bed until the blood is drawn
-        bool target = aimReticle && AtBed && HasPatientArm && ExamSession.NeedsBlood && !ExamSession.Drawn && !show;
+        // the target circle on the skin: from the moment the patient sits at the bed until the blood is drawn,
+        // and again after the needle is out: where to press the dry cotton to stop the bleeding
+        bool press = aimReticle && AtBed && HasPatientArm && ExamSession.NeedsBlood && ExamSession.Drawn && ExamSession.NeedleOut && !ExamSession.Released && !ExamSession.EndedEarly;
+        bool target = (aimReticle && AtBed && HasPatientArm && ExamSession.NeedsBlood && !ExamSession.Drawn && !show) || press;
         if (aimReticle && aimReticle.activeSelf != target) aimReticle.SetActive(target);
         if (target)
         {
             Vector3 site = Site(out var n, out var u);
             aimReticle.transform.SetPositionAndRotation(site + n * 0.004f, Quaternion.LookRotation(-n, u));
-            if (aimReticleImage) aimReticleImage.color = NeedleAimed ? new Color(0.2f, 0.95f, 0.35f, 0.95f) : new Color(1f, 0.55f, 0.1f, 0.9f);
+            if (aimReticleImage)
+            {
+                if (press)
+                {
+                    // light blue = put the cotton here; green = the cotton in the hand is on the spot
+                    bool cottonOn = heldTool == "cotton" && Time.time < heldUntil && heldItem && (heldItem.cotton == BloodTool.Cotton.Dry || heldItem.cotton == BloodTool.Cotton.Wet) && NearSite(heldItem.Tip(), 0.06f);
+                    aimReticleImage.color = cottonOn ? new Color(0.2f, 0.95f, 0.35f, 0.95f) : new Color(0.25f, 0.7f, 1f, 0.95f);
+                }
+                else aimReticleImage.color = NeedleAimed ? new Color(0.2f, 0.95f, 0.35f, 0.95f) : new Color(1f, 0.55f, 0.1f, 0.9f);
+            }
         }
     }
 
@@ -904,7 +919,7 @@ public class ExamStationsController : MonoBehaviour
             case "gloves": ExamSession.Gloves = true; HandTouch.SetGloves(true); break;
             case "tourniquet": ExamSession.Tourniquet = true; if (tourniquetVisual) AttachTourniquet(); break;
             case "alcohol": ExamSession.Alcohol = true; break;
-            case "release": ExamSession.Released = true; if (tourniquetVisual) tourniquetVisual.SetActive(false); break;
+            case "release": ExamSession.Released = true; if (tourniquetVisual) tourniquetVisual.SetActive(false); StartCoroutine(FillTube()); break;
             case "dispose": ExamSession.Disposed = true; break;
         }
         ExamSession.Event("blood step " + step);
@@ -988,15 +1003,50 @@ public class ExamStationsController : MonoBehaviour
         if (tubeVisual)
         {
             tubeVisual.SetActive(true);
-            if (tubeAtSet) tubeVisual.transform.SetPositionAndRotation(tubeAtSet.position, tubeAtSet.rotation);
-            if (tubeTool) tubeTool.SaveHome();
+            PutTubeInRack();
+            if (tubeFill) tubeFill.SetFill(0f);      // empty: the blood goes into it after the site is pressed
         }
         ExamSession.Drawn = true;
         ExamSession.BloodSteps.Add("draw");
         ExamSession.Event("blood drawn (needle aimed at the target on the skin)");
         if (needle) { var g = needle.GetComponent<BNG.Grabbable>(); if (g) g.enabled = true; }
         busy = false; drawing = false;
-        Status(txtBloodStatus, "<color=#2E9E5B><b>เจาะเลือดเสร็จแล้ว</b></color> — ได้เลือดในกระบอกฉีดยา และ<b>หลอดเก็บเลือดพร้อมให้หยิบ</b>ที่ชั้นวางหลอด\n<b>คลายสายรัด แล้วจับเข็มดึงออก</b> → กดสำลีแห้งที่จุดเจาะ → ทิ้งเข็มลงถังของมีคม (สีเหลือง)");
+        Status(txtBloodStatus, "<color=#2E9E5B><b>เจาะเลือดเสร็จแล้ว</b></color> — ได้เลือดในกระบอกฉีดยา\n<b>คลายสายรัด แล้วจับเข็มดึงออก</b> → กดสำลีแห้งที่จุดเจาะ (วงกลมบนแขน) → เลือดจะถูกใส่ลง<b>หลอดเก็บเลือด</b>ที่ชั้นวางหลอด → ทิ้งเข็มลงถังของมีคม (สีเหลือง)");
+        RefreshAll();
+    }
+
+    TubeBloodFill tubeFill;
+
+    /// <summary>The sample tube stands in the tube rack of the blood set. The tube has a Rigidbody: its body is moved
+    /// too (moving only the transform of a just-shown Rigidbody left the tube at the scene origin, out of reach).</summary>
+    void PutTubeInRack()
+    {
+        if (!tubeVisual || !tubeAtSet) return;
+        tubeVisual.transform.SetPositionAndRotation(tubeAtSet.position, tubeAtSet.rotation);
+        var rb = tubeVisual.GetComponent<Rigidbody>();
+        if (rb)
+        {
+            if (!rb.isKinematic) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+            rb.position = tubeAtSet.position; rb.rotation = tubeAtSet.rotation;
+        }
+        Physics.SyncTransforms();
+        if (tubeTool) tubeTool.SaveHome();
+    }
+    /// <summary>The blood tube has its blood in it (ready to be labelled and taken to the analyzer).</summary>
+    public bool TubeFilled => ExamSession.Released && (!tubeFill || tubeFill.Fill >= 0.99f);
+
+    /// <summary>After the site is pressed with dry cotton: the blood from the syringe goes into the sample tube (1.6 s).</summary>
+    IEnumerator FillTube()
+    {
+        if (tubeVisual && !tubeVisual.activeSelf) tubeVisual.SetActive(true);
+        if (tubeFill)
+        {
+            const float secs = 1.6f;
+            for (float t = 0f; t < secs; t += Time.deltaTime) { tubeFill.SetFill(Mathf.SmoothStep(0f, 1f, t / secs)); yield return null; }
+            tubeFill.SetFill(1f);
+        }
+        ExamSession.Event("blood put into the sample tube");
+        Status(txtBloodStatus, "<color=#2E9E5B><b>OK</b></color> กดสำลีห้ามเลือดแล้ว — ใส่เลือดลง<b>หลอดเก็บเลือด</b>แล้ว (ที่ชั้นวางหลอด)" + NextBloodHint());
         RefreshAll();
     }
 
@@ -1110,6 +1160,7 @@ public class ExamStationsController : MonoBehaviour
     {
         if (!ExamSession.Drawn || !ExamSession.Labeled) { Status(txtAnalyzerStatus, "ต้องมีหลอดเลือดที่ติดฉลากแล้วก่อน"); return; }
         if (ExamSession.TubeLoaded) return;
+        if (!TubeFilled) { Status(txtAnalyzerStatus, "หลอดยังไม่มีเลือด — กดสำลีแห้งห้ามเลือดที่จุดเจาะก่อน แล้วเลือดจะถูกใส่ลงหลอด"); return; }
         ExamSession.TubeLoaded = true; ExamSession.Event("tube loaded");
         if (tubeTool && tubeAtAnalyzer) tubeTool.PlaceAt(tubeAtAnalyzer);
         else if (tubeVisual && tubeAtAnalyzer) tubeVisual.transform.SetPositionAndRotation(tubeAtAnalyzer.position, tubeAtAnalyzer.rotation);

@@ -146,12 +146,13 @@ public class BloodStepGuide : MonoBehaviour
         if (!ExamSession.Labeled && c.btnLabels != null && c.btnLabels.Length > 1) return AtButton(c.btnLabels[1], "label the blood tube (choose the right patient)", out p, out step);
         if (!ExamSession.TubeLoaded)
         {
+            if (!c.TubeFilled) return false;     // the blood is still going into the tube
             var held = Held("tube");
             if (held && c.tubeAtAnalyzer) return At(c.tubeAtAnalyzer.position, "tube → analyzer slot", out p, out step);
             return Over(Tool("tube"), "pick up the blood tube", out p, out step);
         }
         // which test to run is the player's own decision: no arrow until one is chosen
-        if (!ExamSession.ResultReady) return !string.IsNullOrEmpty(ExamSession.TestChosen) && AtButton(c.btnRunTest, "run the analyzer", out p, out step);
+        if (!ExamSession.ResultReady) return !string.IsNullOrEmpty(c.PendingTest) && AtButton(c.btnRunTest, "run the analyzer", out p, out step);
         if (!ExamSession.BloodSaved) return AtButton(c.btnSaveBlood, "save the blood result", out p, out step);
         if (!ExamSession.GlovesOff && c.wastePoint) return At(c.wastePoint.position, "gloves off into the infectious-waste bin", out p, out step);
         return false;
