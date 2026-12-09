@@ -20,10 +20,18 @@ public static class ClaudeRoundPlayTest
     static readonly Queue<(string what, Action act, float wait)> examQueue = new Queue<(string, Action, float)>();
     static string OutDir => Path.Combine(Directory.GetParent(Application.dataPath).FullName, "SceneCaptures");
 
+    /// <summary>Short run: only the first two cases (case 1: the whole exam done right, case 2: a real blood draw with
+    /// some mistakes), then the log is written.</summary>
+    [MenuItem("Tools/Claude Props/Round play test - 2 cases")]
+    public static void Run2() { Run(2); }
+
     [MenuItem("Tools/Claude Look/Round: play test (10 cases)")]
-    public static void Run()
+    public static void Run() { Run(0); }
+
+    static void Run(int maxCases)
     {
         if (EditorApplication.isPlaying) return;
+        SessionState.SetInt("ClaudeRoundPTMax", maxCases);
         EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
         EditorSceneManager.OpenScene(Scene04, OpenSceneMode.Single);
         log.Clear(); log.AppendLine("# Round play test\n");
@@ -132,6 +140,8 @@ public static class ClaudeRoundPlayTest
                 var cam = Camera.main;
                 if (cam) ClaudeSceneCapture.Capture(Path.Combine(OutDir, $"round_play_s06_case{CaseRound.Number}.png"), cam.transform.position, cam.transform.rotation, 70f, null);
             }
+            int max = SessionState.GetInt("ClaudeRoundPTMax", 0);
+            if (max > 0 && CaseRound.Number >= max) { log.AppendLine($"\n- stopped after {max} cases (short run)"); Finish(); return; }
             if (CaseRound.IsLastCase)
             {
                 ctrl.NextPatient();
