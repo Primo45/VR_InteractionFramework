@@ -1,4 +1,10 @@
 using UnityEngine;
+#if UNITY_EDITOR
+using System.Collections;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.XR;
+#endif
 
 /// <summary>
 /// Attach this to a world-space Canvas so it smoothly follows the VR camera
@@ -29,10 +35,45 @@ public class CanvasFollowCamera : MonoBehaviour
     [Tooltip("Only follow the camera's Y-axis rotation (keeps canvas upright)")]
     public bool followYawOnly = true;
 
+#if UNITY_EDITOR
+    [SerializeField] private bool desktopMenuInput;
+
+    private IEnumerator Start()
+    {
+        FindTargetCamera();
+        if (!desktopMenuInput)
+            yield break;
+
+        // VRIF assigns its controller camera in Start. Let that finish before
+        // restoring the Game view camera for mouse raycasts in desktop playtests.
+        yield return null;
+        if (XRSettings.isDeviceActive || BNG.InputBridge.Instance.HMDActive)
+            yield break;
+
+        var canvas = GetComponent<Canvas>();
+        var camera = Camera.main;
+        var events = EventSystem.current;
+        if (canvas == null || camera == null || events == null)
+            yield break;
+
+        if (events.TryGetComponent<BNG.VRUISystem>(out var vrInput))
+            vrInput.enabled = false;
+
+        if (events.TryGetComponent<StandaloneInputModule>(out var legacyInput))
+            legacyInput.enabled = false;
+
+        canvas.worldCamera = camera;
+        if (!events.TryGetComponent<InputSystemUIInputModule>(out var mouseInput))
+            mouseInput = events.gameObject.AddComponent<InputSystemUIInputModule>();
+
+        mouseInput.enabled = true;
+    }
+#else
     private void Start()
     {
         FindTargetCamera();
     }
+#endif
 
     private void FindTargetCamera()
     {
