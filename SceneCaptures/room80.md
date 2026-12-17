@@ -1,0 +1,57 @@
+# Scene 04 room to 80 %
+
+- backup: Assets/_Scenes/_Backups/Scene_04_before_room80.unity
+- inside x -3..3, z 3.62..8.62  ->  x -2.4..2.4 (4.8 m), z 4.12..8.12 (4.0 m)
+- Sink_Cabinet: moved -0.55 x, +0.50 z
+- Medical_Waste_Bin: moved -0.55 x, +0.50 z
+- Exam_Table: moved -0.55 x, +0.50 z
+- Blood_Collection_Set: moved -0.55 x, +0.50 z
+- Blood_Analyzer: moved -0.55 x, +0.50 z
+- Sharps_Container: moved -0.55 x, +0.50 z
+- ExamBed: moved -0.55 x, +0.50 z
+- NewDoc_BP_SideTable: moved -0.04 x, +0.44 z
+- BP_Monitor_Cuffs: moved -0.04 x, +0.44 z
+- Doctor_Desk: moved +0.55 x, -0.15 z
+- Chair_Patient_1: moved +0.55 x, -0.15 z
+- Chair_Patient_2: moved +0.55 x, -0.15 z
+- 07_EMR_Tablet_BMI: moved +0.55 x, -0.15 z
+- Chair_Doctor: moved +0.60 x, -0.14 z
+- Door: moved +0.60 x, -0.50 z
+- Window_Blinds: moved -0.60 x, -0.40 z
+- Supply_Shelf: moved -0.60 x, -0.50 z
+- Station_1_Weight_Height: moved -0.35 x, -0.50 z
+- wall decor: 74 pieces (plan had 74)
+- wall decor: 74 pieces placed by the plan
+- XR Rig Advanced: with Doctor_Desk (-1.91, -2.27, 5.88) -> (-1.36, -2.27, 5.73)
+- CasePatient: with Chair_Patient_1 (-0.62, -3.20, 5.57) -> (-0.07, -3.20, 5.42)
+- HistoryFolder: with NewDoc_BP_SideTable (-1.05, -1.85, 4.58) -> (-1.09, -1.85, 5.02)
+- HistoryReadyBanner: with Doctor_Desk (-1.21, -1.49, 5.21) -> (-0.66, -1.49, 5.06)
+- BMI_Pointer: with Doctor_Desk (-1.24, -2.36, 6.06) -> (-0.69, -2.36, 5.91)
+- CaseAnalysis: with Doctor_Desk (-1.29, -1.75, 6.24) -> (-0.74, -1.75, 6.09)
+- CuffHomeMarker: with NewDoc_BP_SideTable (-1.65, -2.44, 4.70) -> (-1.69, -2.44, 5.14)
+- ExamToolbar: toward the middle (-1.69, -1.58, 8.60) -> (-1.35, -1.58, 8.10)
+- NextPanel: with Doctor_Desk (-1.12, -2.22, 5.83) -> (-0.57, -2.22, 5.68)
+- Arrow_Station_1_Weight_Height: with Station_1_Weight_Height (1.20, -1.12, 8.24) -> (0.85, -1.12, 7.74)
+- Arrow_BP_Monitor_Cuffs: with NewDoc_BP_SideTable (-1.78, -1.91, 4.55) -> (-1.82, -1.91, 4.99)
+- Arrow_Blood_Collection_Set: with Exam_Table (0.50, -1.93, 4.00) -> (-0.05, -1.93, 4.50)
+- Arrow_Blood_Analyzer: with Window_Blinds (2.55, -1.86, 6.20) -> (1.95, -1.86, 5.80)
+- Arrow_07_EMR_Tablet_BMI: with Doctor_Desk (-1.32, -1.93, 6.36) -> (-0.77, -1.93, 6.21)
+- ScaleSpot: with Station_1_Weight_Height (0.91, -3.14, 8.23) -> (0.56, -3.14, 7.73)
+- StadiometerSpot: with Station_1_Weight_Height (1.56, -3.20, 8.16) -> (1.21, -3.20, 7.66)
+- BedSeat: with ExamBed (1.85, -2.23, 4.88) -> (1.30, -2.23, 5.38)
+- BedFeet: with ExamBed (1.50, -3.20, 4.88) -> (0.95, -3.20, 5.38)
+- Stadiometer_HeadPlate: with Station_1_Weight_Height (1.56, -1.20, 8.16) -> (1.21, -1.20, 7.66)
+- Station1_Panel: with Station_1_Weight_Height (-0.05, -1.62, 8.50) -> (-0.40, -1.62, 8.00)
+- Station2_BP_Panel: with NewDoc_BP_SideTable (-2.62, -1.58, 4.70) -> (-2.66, -1.58, 5.14)
+- Station3_Blood_Panel: with Exam_Table (0.50, -1.52, 3.64) -> (-0.05, -1.52, 4.14)
+- Station4_Analyzer_Panel: with Exam_Table (0.50, -1.52, 3.64) -> (-0.05, -1.52, 4.14)
+- Station5_EMR_Panel: with Doctor_Desk (-1.32, -1.86, 6.56) -> (-0.77, -1.86, 6.41)
+- Anchor_Anthro: with Station_1_Weight_Height (1.05, -2.30, 7.45) -> (0.70, -2.30, 6.95)
+- Anchor_Blood: with ExamBed (1.05, -2.30, 5.30) -> (0.50, -2.30, 5.80)
+- Scale_ControlBox: with Station_1_Weight_Height (1.09, -2.20, 7.83) -> (0.74, -2.20, 7.33)
+- HeadPlate_Handle: with Station_1_Weight_Height (1.56, -1.18, 8.16) -> (1.21, -1.18, 7.66)
+- WastePoint: with ExamBed (1.05, -2.69, 6.12) -> (0.50, -2.69, 6.62)
+- Anchor_BP: with NewDoc_BP_SideTable (-1.00, -2.30, 4.75) -> (-1.04, -2.30, 5.19)
+- Anchor_Analyzer: with ExamBed (2.10, -2.30, 6.20) -> (1.55, -2.30, 6.70)
+- checks: 0 problem(s)
+- Scene_04_PhysicalExam saved

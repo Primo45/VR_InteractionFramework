@@ -1,0 +1,110 @@
+# Scene 04 room plan dump
+
+- shell x -3.03..3.03 y -3.20..-0.39 z 3.60..8.62
+- room/Doctor_Desk: x -1.69..-0.89 y -3.20..-2.00 z 5.12..6.72
+- room/Door: x -3.00..-2.86 y -3.19..-1.04 z 6.97..8.50
+- room/ExamBed: x 1.65..2.75 y -3.20..-2.32 z 3.72..5.73
+- room/Room_Shell: x -3.03..3.03 y -3.20..-0.39 z 3.60..8.62
+- room/Sink_Cabinet: x -1.57..-0.23 y -3.20..-0.90 z 3.63..4.26
+- room/Supply_Shelf: x 2.06..2.96 y -3.19..-1.40 z 8.22..8.54
+- room/Window_Blinds: x 2.83..2.99 y -2.16..-0.93 z 6.55..8.10
+- NewDoc_Chairs/Chair_Doctor: x -3.00..-2.29 y -3.20..-2.02 z 5.60..6.22
+- NewDoc_Chairs/Chair_Patient_1: x -0.94..-0.35 y -3.20..-2.30 z 5.29..5.86
+- NewDoc_Chairs/Chair_Patient_2: x -0.93..-0.36 y -3.20..-2.30 z 6.00..6.55
+- NewDoc_FrontWall/Wall_Upper: x -3.05..3.05 y -2.25..-0.39 z 8.63..8.75
+- NewDoc_FrontWall/Wall_Wainscot: x -3.05..3.05 y -3.20..-2.25 z 8.63..8.75
+- NewDoc_FrontWall/Rail: x -3.05..3.05 y -2.29..-2.25 z 8.60..8.63
+- NewDoc_FrontWall/Skirting: x -3.05..3.05 y -3.20..-3.09 z 8.61..8.63
+- NewDoc_BP_SideTable: x -2.28..-1.28 y -3.20..-2.45 z 4.43..4.98
+- Station_1_Weight_Height/Stadiometer: x 1.39..1.72 y -3.20..-1.09 z 8.04..8.52
+- Station_1_Weight_Height/Digital_Scale: x 0.68..1.14 y -3.20..-3.14 z 7.96..8.50
+- Station_2_BP_EMR_Desk/BP_Monitor_Cuffs: x -2.22..-1.32 y -2.45..-2.26 z 4.45..4.94
+- Station_2_BP_EMR_Desk/07_EMR_Tablet_BMI: x -1.38..-1.25 y -2.43..-2.28 z 6.23..6.49
+- Station_3_Blood_Draw/Exam_Table: x 0.13..1.63 y -3.20..-2.43 z 3.65..4.35
+- Station_3_Blood_Draw/Blood_Collection_Set: x 0.18..1.03 y -2.43..-2.28 z 3.71..4.29
+- Station_3_Blood_Draw/Blood_Analyzer: x 1.18..1.48 y -2.42..-2.21 z 3.85..4.15
+- Station_3_Blood_Draw/Sharps_Container: x 1.01..1.18 y -2.42..-2.18 z 3.99..4.16
+- Station_3_Blood_Draw/Medical_Waste_Bin: x -0.19..0.12 y -3.20..-2.72 z 3.97..4.34
+- light AreaLight_1 Rectangle Baked at (1.20, -0.44, 5.31)
+- light AreaLight_2 Rectangle Baked at (-1.30, -0.44, 5.31)
+- light AreaLight_3 Rectangle Baked at (1.20, -0.44, 7.31)
+- light AreaLight_4 Rectangle Baked at (-1.30, -0.44, 7.31)
+- light Task_Desk_BP Spot Baked at (-1.90, -0.65, 5.40)
+- light Task_BloodDraw_Table Spot Baked at (2.51, -0.65, 7.58)
+- light Task_Weight_Height Spot Baked at (1.70, -0.65, 7.49)
+- light Fill_Point Point Baked at (-1.30, -0.79, 6.11)
+- light Fill_Point Point Baked at (1.30, -0.79, 6.11)
+- decor piece 0: x -2.23..-1.77 y -1.90..-1.24 z 3.62..3.64 82v [M_white]
+- decor piece 1: x -2.78..-2.32 y -1.90..-1.24 z 3.62..3.64 82v [M_white]
+- decor piece 2: x -3.00..-2.98 y -2.00..-1.40 z 4.52..4.92 77v [M_white]
+- decor piece 3: x 2.70..2.94 y -0.85..-0.54 z 5.65..6.60 297v [M_white]
+- decor piece 4: x 1.82..1.90 y -2.45..-1.48 z 4.37..4.58 47v [M_white]
+- decor piece 5: x -3.00..-2.97 y -3.10..-1.10 z 6.39..6.45 103v [M_white]
+- decor piece 6: x 1.29..1.91 y -1.90..-1.15 z 3.63..3.70 121v [M_white]
+- decor piece 7: x 0.43..0.77 y -1.02..-0.68 z 3.64..3.68 130v [M_white]
+- decor piece 8: x -1.89..-1.61 y -3.20..-2.78 z 4.35..4.59 70v [M_white]
+- decor piece 9: x -2.19..-1.91 y -3.20..-2.78 z 4.35..4.59 70v [M_white]
+- decor piece 10: x 1.33..1.87 y -1.86..-1.18 z 3.70..3.70 4v [M_xray2]
+- decor piece 11: x -1.60..-1.60 y -1.25..-1.24 z 3.64..3.64 4v [M_poster_handwash]
+- decor piece 12: 4 verts all outside the room height
+- decor piece 13: x -2.22..-1.78 y -1.88..-1.25 z 3.64..3.64 4v [M_poster_health]
+- decor piece 14: x 2.69..2.70 y -0.95..-0.89 z 5.70..6.55 104v [M_gray]
+- decor piece 15: x -2.77..-2.33 y -1.88..-1.25 z 3.64..3.64 4v [M_poster_bmi]
+- decor piece 16: x -2.99..-2.99 y -1.95..-1.35 z 5.16..5.58 4v [M_poster_bp]
+- decor piece 17: x 0.45..0.76 y -1.00..-0.69 z 3.69..3.69 4v [M_clock_face]
+- decor piece 18: x -2.98..-2.98 y -1.99..-1.41 z 4.53..4.91 4v [M_eye_chart]
+- decor piece 19: x 2.70..2.70 y -0.77..-0.75 z 5.76..5.78 24v [M_led_green]
+- decor piece 20: x -2.85..-2.45 y -3.20..-2.82 z 3.77..4.17 243v [M_pot_white]
+- decor piece 21: x -2.82..-2.64 y -2.87..-2.37 z 3.84..3.95 80v [M_plant2]
+- decor piece 22: x -2.77..-2.66 y -2.87..-2.45 z 3.87..4.01 96v [M_plant2]
+- decor piece 23: x -2.69..-2.59 y -2.87..-2.18 z 3.96..4.03 92v [M_plant2]
+- decor piece 24: x -2.64..-2.57 y -2.87..-2.26 z 3.98..4.07 92v [M_plant2]
+- decor piece 25: x -2.74..-2.63 y -2.87..-2.15 z 3.68..3.95 92v [M_plant2]
+- decor piece 26: x -2.69..-2.64 y -2.87..-2.34 z 3.95..4.03 94v [M_plant2]
+- decor piece 27: x -2.63..-2.51 y -2.87..-2.10 z 3.98..4.02 74v [M_plant2]
+- decor piece 28: x -2.88..-2.65 y -2.87..-2.30 z 3.95..4.02 74v [M_plant2]
+- decor piece 29: x -2.69..-2.60 y -2.87..-2.42 z 3.97..3.98 74v [M_plant2]
+- decor piece 30: x -2.83..-2.47 y -2.86..-2.85 z 3.79..4.15 96v [M_soil]
+- decor piece 31: x -2.77..-2.66 y -2.87..-2.26 z 3.95..4.27 96v [M_plant]
+- decor piece 32: x -2.81..-2.64 y -2.87..-2.33 z 4.00..4.24 96v [M_plant]
+- decor piece 33: x -2.87..-2.66 y -2.87..-2.40 z 3.94..4.09 80v [M_plant]
+- decor piece 34: x -2.86..-2.65 y -2.87..-2.47 z 3.99..4.07 84v [M_plant]
+- decor piece 35: x -2.69..-2.61 y -2.87..-2.43 z 3.88..3.99 92v [M_plant]
+- decor piece 36: x -2.63..-2.48 y -2.87..-2.12 z 3.82..3.96 92v [M_plant]
+- decor piece 37: x -2.63..-2.46 y -2.87..-2.28 z 3.96..3.98 74v [M_plant]
+- decor piece 38: x -2.69..-2.51 y -2.87..-2.20 z 3.90..3.98 74v [M_plant]
+- decor piece 39: x -2.65..-2.60 y -2.87..-2.35 z 3.81..3.96 92v [M_plant]
+- decor piece 40: x 1.85..1.89 y -3.20..-3.15 z 4.11..4.15 92v [M_rubber]
+- decor piece 41: x 1.85..1.89 y -3.20..-3.15 z 4.60..4.64 99v [M_rubber]
+- decor piece 42: x 1.67..1.71 y -3.20..-3.15 z 4.35..4.39 96v [M_rubber]
+- decor piece 43: x 2.14..2.18 y -3.20..-3.15 z 4.20..4.24 90v [M_rubber]
+- decor piece 44: x 2.14..2.18 y -3.20..-3.15 z 4.51..4.55 90v [M_rubber]
+- decor piece 45: x 1.69..2.17 y -3.14..-3.11 z 4.12..4.54 346v [M_chrome]
+- decor piece 46: x 1.86..2.17 y -3.14..-3.11 z 4.21..4.62 230v [M_chrome]
+- decor piece 47: x 1.81..2.09 y -1.20..-1.15 z 4.37..4.38 68v [M_chrome]
+- decor piece 48: x 1.94..1.97 y -3.13..-1.18 z 4.36..4.39 60v [M_chrome]
+- decor piece 49: x 1.77..1.87 y -1.48..-1.26 z 4.36..4.39 204v [M_ivbag]
+- decor piece 50: x -1.85..-1.65 y -2.98..-2.88 z 4.59..4.59 4v [M_bin_infect]
+- decor piece 51: x -2.20..-1.60 y -2.78..-2.74 z 4.34..4.60 413v [M_red/M_blue]
+- decor piece 52: x -2.97..-2.97 y -3.10..-3.09 z 6.41..6.46 24v [M_black]
+- decor piece 53: x -2.97..-2.97 y -2.99..-2.99 z 6.42..6.45 24v [M_black]
+- decor piece 54: x -2.97..-2.97 y -2.90..-2.89 z 6.42..6.45 24v [M_black]
+- decor piece 55: x -2.97..-2.97 y -2.80..-2.79 z 6.42..6.45 24v [M_black]
+- decor piece 56: x -2.97..-2.97 y -2.70..-2.69 z 6.42..6.45 24v [M_black]
+- decor piece 57: x -2.97..-2.97 y -2.60..-2.59 z 6.41..6.46 24v [M_black]
+- decor piece 58: x -2.97..-2.97 y -2.49..-2.49 z 6.42..6.45 24v [M_black]
+- decor piece 59: x -2.97..-2.97 y -2.40..-2.39 z 6.42..6.45 24v [M_black]
+- decor piece 60: x -2.97..-2.97 y -2.30..-2.29 z 6.42..6.45 24v [M_black]
+- decor piece 61: x -2.97..-2.97 y -2.20..-2.19 z 6.42..6.45 24v [M_black]
+- decor piece 62: x -2.97..-2.97 y -2.10..-2.09 z 6.41..6.46 24v [M_black]
+- decor piece 63: x -2.97..-2.97 y -2.00..-1.99 z 6.42..6.45 24v [M_black]
+- decor piece 64: x -2.97..-2.97 y -1.90..-1.89 z 6.42..6.45 24v [M_black]
+- decor piece 65: x -2.97..-2.97 y -1.80..-1.79 z 6.42..6.45 24v [M_black]
+- decor piece 66: x -2.97..-2.97 y -1.70..-1.69 z 6.42..6.45 24v [M_black]
+- decor piece 67: x -2.97..-2.97 y -1.60..-1.59 z 6.41..6.46 24v [M_black]
+- decor piece 68: x -2.97..-2.97 y -1.50..-1.49 z 6.42..6.45 24v [M_black]
+- decor piece 69: x -2.97..-2.97 y -1.40..-1.39 z 6.42..6.45 24v [M_black]
+- decor piece 70: x -2.97..-2.97 y -1.30..-1.29 z 6.42..6.45 24v [M_black]
+- decor piece 71: x -2.97..-2.97 y -1.20..-1.19 z 6.42..6.45 24v [M_black]
+- decor piece 72: x -2.15..-1.95 y -2.98..-2.88 z 4.59..4.59 4v [M_bin_general]
+- decor piece 73: x -2.99..-2.85 y -1.55..-1.53 z 6.38..6.46 118v [M_blue]
